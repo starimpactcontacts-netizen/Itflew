@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
 import SupportChat from "@/components/SupportChat";
 import CookieBanner from "@/components/CookieBanner";
+import PublicOnly from "@/components/PublicOnly";
 
 // Closest open match to the Emaar-style flared Roman capitals.
 const display = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -38,14 +39,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={display.variable}>
       <body>
         <CartProvider>
-          <Header />
+          <PublicOnly><Header /></PublicOnly>
           {children}
-          <SiteChrome>
-            <Footer />
-          </SiteChrome>
-          <CartDrawer />
-          <SupportChat />
-          <CookieBanner />
+          <PublicOnly>
+            <SiteChrome>
+              <Footer />
+            </SiteChrome>
+            <CartDrawer />
+            <SupportChat />
+            <CookieBanner />
+          </PublicOnly>
         </CartProvider>
       </body>
     </html>

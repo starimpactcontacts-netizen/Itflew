@@ -1,0 +1,139 @@
+import type { Metadata } from "next";
+import { requireAdmin } from "@/lib/admin/session";
+import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/orders";
+import { logout, updateOrder } from "./actions";
+
+export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
+
+const TZ = "Europe/Stockholm";
+const money = (c: number) => `$${(c / 100).toFixed(2)}`;
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { timeZone: TZ, day: "numeric", month: "short", year: "numeric" });
+const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+const LABEL: Record<string, string> = { processing: "To ship", shipped: "Shipped", out_for_delivery: "Out for delivery", delivered: "Delivered", cancelled: "Cancelled" };
+const CARRIERS = ["", "USPS", "UPS", "FedEx", "DHL", "PostNord", "YunExpress", "Other"];
+
+function stats(orders: Order[], sinceMs: number) {
+  const list = orders.filter((o) => o.status !== "cancelled" && Date.now() - new Date(o.created_at).getTime() < sinceMs);
+  return { revenue: list.reduce((s, o) => s + (o.amount_total || 0), 0), orders: list.length, pods: list.reduce((s, o) => s + (o.quantity || 1), 0) };
+}
+
+function address(o: Order) {
+  const a = o.shipping?.address;
+  if (!a) return null;
+  return [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.state, a.country].filter(Boolean).join(", ");
+}
+
+export default async function AdminPage() {
+  const me = await requireAdmin();
+  const [{ orders, stripeOk, backfilled }, support, waitlist] = await Promise.all([loadOrders(), loadSupport(), waitlistCount()]);
+  const startOfToday = (() => {
+    const now = new Date();
+    const local = new Date(now.toLocaleString("en-US", { timeZone: TZ }));
+    return now.getTime() - (local.getHours() * 3600 + local.getMinutes() * 60 + local.getSeconds()) * 1000;
+  })();
+  const cards = [
+    ["Today", stats(orders, Date.now() - startOfToday)],
+    ["Last 7 days", stats(orders, 7 * 864e5)],
+    ["Last 30 days", stats(orders, 30 * 864e5)],
+    ["All time", stats(orders, Infinity)],
+  ] as const;
+  const toShip = orders.filter((o) => o.status === "processing");
+  const overdue = toShip.filter((o) => Date.now() - new Date(o.created_at).getTime() > 48 * 3600e3);
+
+  return (
+    <main className="ad">
+      <header className="ad-top">
+        <p className="ad-brand">IT FLEW! <span>Admin</span></p>
+        <form action={logout}><button className="ad-link">Sign out</button></form>
+      </header>
+
+      {!stripeOk && <p className="ad-warn">Couldn&apos;t reach Stripe just now, so this list only shows orders saved on the site. Refresh in a minute.</p>}
+      {backfilled > 0 && <p className="ad-note">Recovered {backfilled} paid {backfilled === 1 ? "order" : "orders"} from Stripe that hadn&apos;t been saved yet.</p>}
+
+      <section className="ad-stats">
+        {cards.map(([label, s]) => (
+          <div key={label} className="ad-stat">
+            <p>{label}</p>
+            <strong>{money(s.revenue)}</strong>
+            <span>{s.orders} {s.orders === 1 ? "order" : "orders"} · {s.pods} {s.pods === 1 ? "pod" : "pods"}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="ad-strip">
+        <div><strong>{toShip.length}</strong><span>to ship</span></div>
+        <div className={overdue.length ? "late" : ""}><strong>{overdue.length}</strong><span>past 48 hours</span></div>
+        <div><strong>{waitlist}</strong><span>on the email list</span></div>
+      </section>
+
+      <section className="ad-sec">
+        <h2>Orders</h2>
+        {orders.length === 0 && <p className="ad-empty">No orders yet.</p>}
+        <ul className="ad-orders">
+          {orders.map((o) => {
+            const late = o.status === "processing" && Date.now() - new Date(o.created_at).getTime() > 48 * 3600e3;
+            return (
+              <li key={o.payment_intent}>
+                <details open={o.status === "processing"}>
+                  <summary>
+                    <span className="ad-on">{o.order_number}</span>
+                    <span className="ad-who">{o.shipping?.name || o.email || "Customer"}</span>
+                    <span className="ad-amt">{money(o.amount_total)}</span>
+                    <span className={`ad-pill s-${o.status}${late ? " late" : ""}`}>{late ? "Overdue" : LABEL[o.status] ?? o.status}</span>
+                    <span className="ad-date">{day(o.created_at)} · {time(o.created_at)}</span>
+                  </summary>
+                  <div className="ad-body">
+                    <dl>
+                      <div><dt>Email</dt><dd>{o.email ? <a href={`mailto:${o.email}`}>{o.email}</a> : "—"}</dd></div>
+                      <div><dt>Ship to</dt><dd>{o.shipping?.name ? <>{o.shipping.name}<br /></> : null}{address(o) ?? "—"}</dd></div>
+                      {o.shipping?.phone && <div><dt>Phone</dt><dd>{o.shipping.phone}</dd></div>}
+                      <div><dt>Items</dt><dd>{o.quantity || 1} × Levitation Pod</dd></div>
+                      <div><dt>Payment</dt><dd><a href={`https://dashboard.stripe.com/payments/${o.payment_intent}`} target="_blank" rel="noopener noreferrer">View in Stripe</a></dd></div>
+                      {o.tracking_number && (
+                        <div><dt>Tracking</dt><dd>{o.carrier ? `${o.carrier} · ` : ""}{o.tracking_url ? <a href={o.tracking_url} target="_blank" rel="noopener noreferrer">{o.tracking_number}</a> : o.tracking_number}</dd></div>
+                      )}
+                      {o.shipped_at && <div><dt>Shipped</dt><dd>{day(o.shipped_at)}</dd></div>}
+                    </dl>
+                    <form action={updateOrder} className="ad-ship">
+                      <input type="hidden" name="payment_intent" value={o.payment_intent} />
+                      <label><span>Status</span>
+                        <select name="status" defaultValue={o.status === "processing" ? "shipped" : o.status}>
+                          {Object.entries(LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                        </select>
+                      </label>
+                      <label><span>Carrier</span>
+                        <select name="carrier" defaultValue={o.carrier ?? ""}>
+                          {CARRIERS.map((c) => <option key={c} value={c}>{c || "Choose…"}</option>)}
+                        </select>
+                      </label>
+                      <label><span>Tracking number</span><input name="tracking_number" defaultValue={o.tracking_number ?? ""} autoComplete="off" /></label>
+                      <label><span>Tracking link (optional)</span><input name="tracking_url" type="url" defaultValue={o.tracking_url ?? ""} placeholder="https://…" /></label>
+                      <button className="ad-btn">Save</button>
+                    </form>
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="ad-sec">
+        <h2>Support messages</h2>
+        {support.length === 0 && <p className="ad-empty">No messages yet.</p>}
+        <ul className="ad-msgs">
+          {support.map((m) => (
+            <li key={m.id}>
+              <p className="ad-msg-top"><a href={`mailto:${m.email}`}>{m.email}</a><span>{day(m.created_at)} · {time(m.created_at)}</span></p>
+              {m.topic && <p className="ad-topic">{m.topic}</p>}
+              <p className="ad-msg">{m.message}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="ad-foot">Signed in as {me}</p>
+    </main>
+  );
+}
