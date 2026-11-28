@@ -16,6 +16,16 @@ async function welcomeEligible(email: string | undefined) {
   }
 }
 
+async function promoPercent(code: string | undefined) {
+  if (!code || !/^[A-Z0-9-]{3,40}$/.test(code)) return 0;
+  try {
+    const { data } = await admin().rpc("check_promo", { p_code: code });
+    return typeof data === "number" ? data : 0;
+  } catch {
+    return 0;
+  }
+}
+
 const orderNumber = () => "IF" + Math.floor(100000 + Math.random() * 900000);
 
 // POST { qty, email?, id? } -> creates or updates the PaymentIntent. Price is always set here.
@@ -23,11 +33,13 @@ export async function POST(req: Request) {
   try {
     void ensureStripeSetup();
     if (!publishableKey()) return NextResponse.json({ hosted: true });
-    const body = (await req.json().catch(() => ({}))) as { qty?: number; email?: string; id?: string };
+    const body = (await req.json().catch(() => ({}))) as { qty?: number; email?: string; id?: string; promo?: string };
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : undefined;
-    const welcome = await welcomeEligible(email);
-    const p = priceFor(Number(body.qty) || 1, welcome);
-    const metadata = { qty: String(p.qty), welcome: welcome ? "1" : "0", product: "levitation-pod" };
+    const promo = typeof body.promo === "string" ? body.promo.trim().toUpperCase().slice(0, 40) : "";
+    const [welcome, pct] = await Promise.all([welcomeEligible(email), promoPercent(promo)]);
+    const p = priceFor(Number(body.qty) || 1, welcome, pct);
+    const usedPromo = p.discountKind === "promo" ? promo : "";
+    const metadata = { qty: String(p.qty), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, product: "levitation-pod" };
 
     let intent;
     if (body.id && /^pi_[A-Za-z0-9]+$/.test(body.id)) {
@@ -59,7 +71,9 @@ export async function POST(req: Request) {
       publishableKey: publishableKey(),
       orderNumber: intent.metadata.order_number,
       ...p,
-      welcome,
+      welcome: p.discountKind === "welcome",
+      promo: usedPromo || null,
+      promoError: promo && !pct ? "That code isn't valid or has already been used." : null,
     });
   } catch (e) {
     console.error("checkout intent", e);

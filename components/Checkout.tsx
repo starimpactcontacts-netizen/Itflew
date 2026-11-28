@@ -24,9 +24,13 @@ type Intent = {
   qty: number;
   subtotal: number;
   discount: number;
+  discountPercent?: number;
+  discountKind?: "promo" | "welcome" | null;
   shipping: number;
   total: number;
   welcome: boolean;
+  promo?: string | null;
+  promoError?: string | null;
   error?: string;
 };
 
@@ -125,17 +129,22 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const delivery = useDelivery();
   const [editQty, setEditQty] = useState(false);
   const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [codeMsg, setCodeMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [expressReady, setExpressReady] = useState(false);
   const top = useRef<HTMLDivElement>(null);
 
   const refresh = useCallback(
-    async (next: { qty?: number; email?: string }) => {
-      const i = await callIntent({ id: intent.id, qty: next.qty ?? qty, email: next.email ?? email });
+    async (next: { qty?: number; email?: string; promo?: string }) => {
+      const promo = next.promo ?? intent.promo ?? "";
+      const i = await callIntent({ id: intent.id, qty: next.qty ?? qty, email: next.email ?? email, promo });
       if (i.error) return setMsg(i.error);
       setIntent({ ...intent, ...i, clientSecret: intent.clientSecret });
       await (elements as StripeElements | null)?.fetchUpdates();
+      return i;
     },
     [intent, qty, email, elements, setIntent]
   );
@@ -179,7 +188,12 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const totals = (
     <dl className="co-totals">
       <div><dt>Subtotal</dt><dd>{money(intent.subtotal)}</dd></div>
-      {intent.discount > 0 && <div className="co-disc-row"><dt>Welcome offer (10%)</dt><dd>−{money(intent.discount)}</dd></div>}
+      {intent.discount > 0 && (
+        <div className="co-disc-row">
+          <dt>{intent.discountKind === "promo" ? `Code ${intent.promo} (${intent.discountPercent}%)` : "Welcome offer (10%)"}</dt>
+          <dd>−{money(intent.discount)}</dd>
+        </div>
+      )}
       <div><dt>Delivery</dt><dd>{intent.shipping ? money(intent.shipping) : "Free"}</dd></div>
       {(intent.discount > 0 || intent.shipping > 0) && <div className="co-grand"><dt>Total</dt><dd>{money(intent.total)}</dd></div>}
     </dl>
@@ -224,6 +238,33 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
         <section className="co-block">
           <h2 className="co-h2">Total</h2>
           {totals}
+          <div className="co-promo">
+            {intent.promo ? (
+              <p className="co-ok">
+                Code {intent.promo} applied: {intent.discountPercent}% off.{" "}
+                <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
+              </p>
+            ) : !codeOpen ? (
+              <button type="button" className="co-u co-muted" onClick={() => setCodeOpen(true)}>Have a promo code?</button>
+            ) : (
+              <form
+                className="co-promo-row"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const c = code.trim().toUpperCase();
+                  if (!c) return;
+                  setCodeMsg("");
+                  const i = await refresh({ promo: c });
+                  if (i?.promoError) setCodeMsg(i.promoError);
+                  else if (i && i.discountKind !== "promo") setCodeMsg("Your welcome offer is already the bigger discount.");
+                }}
+              >
+                <input className="co-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Promo code" autoCapitalize="characters" autoComplete="off" aria-label="Promo code" />
+                <button className="co-apply">Apply</button>
+              </form>
+            )}
+            {codeMsg && <p className="co-err">{codeMsg}</p>}
+          </div>
           <DeliveryEstimate shipping={intent.shipping / 100} />
           <button className="co-primary" onClick={() => go("details")}>
             <span>Continue to checkout</span>

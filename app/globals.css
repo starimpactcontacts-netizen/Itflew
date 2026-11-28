@@ -937,3 +937,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   .ad-orders summary { grid-template-columns: 140px 1fr 110px 130px 190px; }
   .ad-date { grid-column: auto; text-align: right; }
 }
+.co-promo { margin: 6px 0 4px; }
+.co-promo-row { display: flex; gap: 12px; align-items: flex-end; }
+.co-apply { flex: 0 0 auto; height: 44px; padding: 0 18px; border: 1px solid #000; border-radius: 8px; background: #fff; color: #000; font: inherit; font-size: 15px; cursor: pointer; }
+.co-promo .co-err { margin: 8px 0 0; color: var(--red); font-size: 15px; }

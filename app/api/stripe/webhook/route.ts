@@ -69,6 +69,10 @@ export async function POST(req: Request) {
       console.error("webhook: order insert failed", error);
       return NextResponse.json({ error: "db" }, { status: 500 }); // Stripe will retry
     }
+    if (pi.metadata.promo) {
+      const { error: promoError } = await db.rpc("redeem_promo", { p_code: pi.metadata.promo, p_payment_intent: pi.id });
+      if (promoError) console.error("webhook: promo redeem failed", promoError);
+    }
   }
 
   return NextResponse.json({ received: true });
