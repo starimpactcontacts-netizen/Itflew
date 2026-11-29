@@ -941,3 +941,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .co-promo-row { display: flex; gap: 12px; align-items: flex-end; }
 .co-apply { flex: 0 0 auto; height: 44px; padding: 0 18px; border: 1px solid #000; border-radius: 8px; background: #fff; color: #000; font: inherit; font-size: 15px; cursor: pointer; }
 .co-promo .co-err { margin: 8px 0 0; color: var(--red); font-size: 15px; }
+.ad-heard { list-style: none; margin: 0; padding: 14px 16px; background: #fff; border: 1px solid #e6e6e6; border-radius: 10px; display: grid; gap: 10px; }
+.ad-heard li { display: grid; grid-template-columns: 130px 1fr 28px; gap: 12px; align-items: center; font-size: 15px; }
+.ad-heard-bar { height: 8px; background: #f0f0f0; border-radius: 999px; overflow: hidden; }
+.ad-heard-bar i { display: block; height: 100%; background: #000; }
+.ad-heard strong { text-align: right; font-weight: 400; }

@@ -17,6 +17,7 @@ export type Order = {
   shipping: { name?: string; phone?: string; address?: Record<string, string | null> } | null;
   created_at: string;
   shipped_at: string | null;
+  heard_from: string | null;
 };
 
 const PRODUCTS = ["levitation-pod", "invisible-thread"];
@@ -86,7 +87,7 @@ export async function loadOrders(): Promise<{ orders: Order[]; stripeOk: boolean
 
   const { data } = await db
     .from("orders")
-    .select("order_number,payment_intent,email,status,quantity,amount_total,currency,carrier,tracking_number,tracking_url,shipping,created_at,shipped_at")
+    .select("order_number,payment_intent,email,status,quantity,amount_total,currency,carrier,tracking_number,tracking_url,shipping,created_at,shipped_at,heard_from")
     .not("payment_intent", "is", null)
     .order("created_at", { ascending: false })
     .limit(1000);

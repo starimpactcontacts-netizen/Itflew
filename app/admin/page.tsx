@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin/session";
 import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/orders";
 import { logout, updateOrder } from "./actions";
+import { HEARD_OPTIONS, heardLabel } from "@/lib/email/heard";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -39,6 +40,8 @@ export default async function AdminPage() {
     ["All time", stats(orders, Infinity)],
   ] as const;
   const toShip = orders.filter((o) => o.status === "processing");
+  const heard = HEARD_OPTIONS.map(([k, l]) => [l, orders.filter((o) => o.heard_from === k).length] as const).filter(([, n]) => n > 0);
+  const heardTotal = heard.reduce((s, [, n]) => s + n, 0);
   const overdue = toShip.filter((o) => Date.now() - new Date(o.created_at).getTime() > 48 * 3600e3);
 
   return (
@@ -68,6 +71,19 @@ export default async function AdminPage() {
       </section>
 
       <section className="ad-sec">
+        <h2>How buyers found you</h2>
+        {heardTotal === 0 ? (
+          <p className="ad-empty">No answers yet. Buyers can answer with one tap in their order confirmation email.</p>
+        ) : (
+          <ul className="ad-heard">
+            {heard.map(([l, n]) => (
+              <li key={l}><span>{l}</span><span className="ad-heard-bar"><i style={{ width: `${(n / heardTotal) * 100}%` }} /></span><strong>{n}</strong></li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="ad-sec">
         <h2>Orders</h2>
         {orders.length === 0 && <p className="ad-empty">No orders yet.</p>}
         <ul className="ad-orders">
@@ -89,6 +105,7 @@ export default async function AdminPage() {
                       <div><dt>Ship to</dt><dd>{o.shipping?.name ? <>{o.shipping.name}<br /></> : null}{address(o) ?? "—"}</dd></div>
                       {o.shipping?.phone && <div><dt>Phone</dt><dd>{o.shipping.phone}</dd></div>}
                       <div><dt>Items</dt><dd>{o.quantity || 1} × Levitation Pod</dd></div>
+                      <div><dt>Found us</dt><dd>{heardLabel(o.heard_from) ?? "—"}</dd></div>
                       <div><dt>Payment</dt><dd><a href={`https://dashboard.stripe.com/payments/${o.payment_intent}`} target="_blank" rel="noopener noreferrer">View in Stripe</a></dd></div>
                       {o.tracking_number && (
                         <div><dt>Tracking</dt><dd>{o.carrier ? `${o.carrier} · ` : ""}{o.tracking_url ? <a href={o.tracking_url} target="_blank" rel="noopener noreferrer">{o.tracking_number}</a> : o.tracking_number}</dd></div>
