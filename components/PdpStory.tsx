@@ -16,14 +16,17 @@ const SPECS = [
   ["Thread", "Ultra-fine, invisible on camera and up close"],
   ["Retraction", "Smooth and quiet, winds back into the pod"],
   ["Wear", "Clips inside a collar, jacket or pocket"],
-  ["Level", "Beginner friendly, pro approved"],
+  ["Best with", "Light objects: empty cans, cards, bills, rings, straws"],
+  ["Level", "Beginner friendly. Looks smooth after 10–15 minutes of practice"],
   ["In the box", "1 × Levitation Pod"],
 ];
 
 const FAQ = [
   ["Is it really invisible?", "Yes. The thread is ultra-fine, so on camera and from a few feet away it simply disappears. Watch the tutorial above and see for yourself."],
   ["I've never done magic. Can I do this?", "It's made for you. Clip it on, draw the thread, hook your object and lift. Most people land their first levitation within minutes using the tutorial."],
-  ["What can I make fly?", "Light everyday things: a can, a ring, a card, a bill, a pen. Lift it, float it, make it dance, then let the thread wind back so there's nothing left to find."],
+  ["What can I make fly?", "Light everyday things: an empty can, a ring, a card, a bill, a straw. Lift it, float it, make it dance, then let the thread wind back so there's nothing left to find. The thread is ultra-fine so it stays invisible, which means it's made for light objects, not full drinks."],
+  ["How do I get the best results?", "Give it 10–15 minutes of practice in front of a mirror and you'll look like a pro. Perform against a busy or dark background and avoid bright light directly behind you, and the thread disappears completely."],
+  ["What if the thread snaps?", "It happens to every invisible thread now and then, even for professionals. Just draw out a fresh length from the pod, tie it off and you're ready again in under a minute. Message us anytime and we'll walk you through it."],
   ["How long does delivery take?", "We dispatch within 24–48 hours. Delivery time depends on where you are: standard shipping takes 7–12 business days, and orders to major cities usually arrive within 5–7 days of dispatch. Your exact dates show in the bag before you enter any details. Shipping is a flat $7 per order."],
   ["What if it's not for me?", "Return unused pods within 30 days for a full refund. No forms, just email support@itflew.com."],
   ["Is this the telekinesis prank trick?", "Yes. The Levitation Pod is the trick behind the viral telekinesis prank videos: clip it to your jacket, attach it to a can and lift your hands. People see the can move toward you with nothing touching it."],
