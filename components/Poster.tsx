@@ -7,7 +7,7 @@ const CY = 330; // burst centre sits just above the reel
 const R = 1200;
 
 // storm blues and icy whites from the hero art
-const COLORS = ["#b22423", "#ffffff", "#1f3a6b", "#ffffff"];
+const COLORS = ["#a3605b", "#f6f3ee", "#5b6b86", "#f6f3ee"];
 
 function rays() {
   const step = (Math.PI * 2) / RAYS;

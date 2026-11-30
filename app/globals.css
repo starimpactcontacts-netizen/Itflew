@@ -1082,3 +1082,6 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   .collection-head { padding-top: 22vw; }
   .collection-body { padding-bottom: 21vw; }
 }
+/* muted, luxurious take on the American palette */
+.poster { background: #f6f3ee; }
+.poster-hand { filter: saturate(.62) brightness(1.06) contrast(.96); }
