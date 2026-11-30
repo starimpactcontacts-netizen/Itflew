@@ -61,6 +61,7 @@ export default function PdpBuy() {
     <div className="dr">
       <h1 className="dr-name">{ITR.name}</h1>
       <p className="dr-sub">Small pod, one thread, endless tricks</p>
+      <p className="dr-stock"><i aria-hidden />In stock · Ships within 48 hours</p>
 
       <div className="dr-opts">
         <button className="dr-link" onClick={() => setPick(!pick)} aria-expanded={pick}>

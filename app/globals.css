@@ -980,3 +980,5 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .hd-count { right: 8px; bottom: 9px; font-size: 9px; }
 @media (min-width: 900px) { .header-dior .hd-brand img { width: 118px; } .header-dior .icon-btn { padding: 8px 11px; } }
 .header-dior.is-overlay .hd-brand img, .header-dior.is-overlay .icon-btn svg { filter: drop-shadow(0 1px 5px rgba(0, 0, 0, .45)); }
+.dr-stock { display: flex; align-items: center; gap: 9px; margin: 14px 0 0; font-size: clamp(15px, 4.1vw, 17px); color: #000; }
+.dr-stock i { width: 8px; height: 8px; border-radius: 50%; background: #000; flex: 0 0 auto; }
