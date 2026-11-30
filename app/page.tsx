@@ -80,6 +80,14 @@ export default function Home() {
         <Snow />
       </section>
 
+      {/* EMBLEM: open cage, the bird is out */}
+      <section className="emblem">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/emblem.svg" alt="" width={72} height={68} className="emblem-mark" />
+        <p className="emblem-line">Make anything fly.<br />No magic skills needed.</p>
+        <Link href="/products/levitation-pod" className="emblem-link">Discover</Link>
+      </section>
+
       {/* PRODUCT — Rabanne-style contained card */}
       <Collection />
 
