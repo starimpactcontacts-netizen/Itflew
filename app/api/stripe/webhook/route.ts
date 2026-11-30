@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { createClient as createAdmin } from "@supabase/supabase-js";
 import { stripe, webhookSecret } from "@/lib/stripe/server";
 import { SUPABASE_URL } from "@/lib/supabase/config";
+import { sendOrderConfirmation } from "@/lib/email/send";
 
 export const runtime = "nodejs";
 
@@ -69,6 +70,16 @@ export async function POST(req: Request) {
       console.error("webhook: order insert failed", error);
       return NextResponse.json({ error: "db" }, { status: 500 }); // Stripe will retry
     }
+    await sendOrderConfirmation(db, pi.id, email.toLowerCase(), {
+      orderNumber: pi.metadata.order_number ?? pi.id,
+      name: (shipping as { name?: string } | null)?.name ?? null,
+      quantity: Number(pi.metadata.qty) || 1,
+      total: pi.amount_received || pi.amount,
+      address: (shipping as { address?: Record<string, string | null> } | null)?.address ?? null,
+      createdAt: new Date(pi.created * 1000),
+      promo: pi.metadata.promo || null,
+      welcome: pi.metadata.welcome === "1",
+    });
     if (pi.metadata.promo) {
       const { error: promoError } = await db.rpc("redeem_promo", { p_code: pi.metadata.promo, p_payment_intent: pi.id });
       if (promoError) console.error("webhook: promo redeem failed", promoError);
