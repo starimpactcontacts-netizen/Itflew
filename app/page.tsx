@@ -46,8 +46,8 @@ const jsonLd = [
 
 const HERO_W = 1696;
 const HERO_H = 2528;
-const HERO_WIDE_W = 1376;
-const HERO_WIDE_H = 768;
+const HERO_WIDE_W = 2752;
+const HERO_WIDE_H = 1536;
 
 export default function Home() {
   return (
