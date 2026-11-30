@@ -44,38 +44,28 @@ const jsonLd = [
   },
 ];
 
+const HERO_W = 928;
+const HERO_H = 1151;
+
 export default function Home() {
   return (
     <main>
       {/* HERO */}
-      <section className="hero">
+      <section className="hero hero-v5">
         <div className="hero-frame">
-          <div className="hero-art">
+          <h1 className="sr-only">It Flew! The original telekinesis trick store</h1>
           <Image
-            src="/hero-v4.webp"
-            alt="It Flew! An engraved hand levitating a can with Levitation Pod"
-            width={1042}
-            height={1389}
+            src="/hero-v5.webp"
+            alt="It Flew! A masked figure pushing out a telekinesis shockwave in the snow"
+            width={HERO_W}
+            height={HERO_H}
             priority
             unoptimized
             className="hero-img"
           />
-          </div>
-          <div className="hero-copy">
-            <h1 className="hero-mark">
-              <Image
-                src="/it-wordmark.webp"
-                alt="It Flew! Levitation Pod"
-                width={954}
-                height={840}
-                priority
-                unoptimized
-              />
-            </h1>
-            <Link href="/products/levitation-pod" className="hero-link">
-              <span className="hero-link-text">Shop now</span>
-            </Link>
-          </div>
+          <Link href="/products/levitation-pod" className="hero-link hero-shop">
+            <span className="hero-link-text">Shop now</span>
+          </Link>
         </div>
         <Snow />
       </section>
