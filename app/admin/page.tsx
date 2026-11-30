@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin/session";
 import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/orders";
-import { logout, updateOrder } from "./actions";
+import { logout, sendConfirmation, updateOrder } from "./actions";
 import { HEARD_OPTIONS, heardLabel } from "@/lib/email/heard";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
@@ -112,6 +112,14 @@ export default async function AdminPage() {
                       )}
                       {o.shipped_at && <div><dt>Shipped</dt><dd>{day(o.shipped_at)}</dd></div>}
                     </dl>
+                    <form action={sendConfirmation} className="ad-confirm">
+                      <input type="hidden" name="payment_intent" value={o.payment_intent} />
+                      {o.confirmation_sent_at ? (
+                        <p>Order confirmation sent {day(o.confirmation_sent_at)}. <button className="ad-link-dark">Send again</button></p>
+                      ) : (
+                        <button className="ad-btn ad-btn-line">Send order confirmation</button>
+                      )}
+                    </form>
                     <form action={updateOrder} className="ad-ship">
                       <input type="hidden" name="payment_intent" value={o.payment_intent} />
                       <label><span>Status</span>

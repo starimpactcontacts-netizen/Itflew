@@ -946,3 +946,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .ad-heard-bar { height: 8px; background: #f0f0f0; border-radius: 999px; overflow: hidden; }
 .ad-heard-bar i { display: block; height: 100%; background: #000; }
 .ad-heard strong { text-align: right; font-weight: 400; }
+.ad-confirm { margin-top: 14px; padding-top: 14px; border-top: 1px solid #eee; }
+.ad-confirm p { margin: 0; font-size: 15px; color: #555; }
+.ad-btn-line { width: 100%; background: #fff; color: #000; border: 1px solid #000; }
+.ad-link-dark { background: none; border: 0; padding: 0; font: inherit; color: #000; border-bottom: 1px solid currentColor; cursor: pointer; }

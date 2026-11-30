@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { admin } from "@/lib/supabase/admin";
 import { endSession, requireAdmin, startSession } from "@/lib/admin/session";
+import { confirmationFor, sendEmail } from "@/lib/email/send";
 
 export type LoginState = { error: string } | null;
 
@@ -51,5 +52,32 @@ export async function updateOrder(form: FormData) {
   const patch: Record<string, unknown> = { status, carrier, tracking_number: number, tracking_url: url, updated_at: new Date().toISOString() };
   if (status === "shipped") patch.shipped_at = new Date().toISOString();
   await admin().from("orders").update(patch).eq("payment_intent", pi);
+  revalidatePath("/admin");
+}
+
+// Manually send the order confirmation for one order (for orders placed before auto-send, or a resend).
+export async function sendConfirmation(form: FormData) {
+  await requireAdmin();
+  const pi = String(form.get("payment_intent") ?? "");
+  const nameOverride = String(form.get("name") ?? "").trim().slice(0, 80);
+  if (!pi) return;
+  const db = admin();
+  const { data: o } = await db
+    .from("orders")
+    .select("order_number,email,shipping,quantity,amount_total,created_at,payment_intent")
+    .eq("payment_intent", pi)
+    .maybeSingle();
+  if (!o?.email) return;
+  const ship = (o.shipping ?? {}) as { name?: string; address?: Record<string, string | null> };
+  const email = confirmationFor({
+    orderNumber: o.order_number,
+    name: nameOverride || ship.name || null,
+    quantity: o.quantity || 1,
+    total: o.amount_total,
+    address: ship.address ?? null,
+    createdAt: new Date(o.created_at),
+  });
+  await sendEmail(o.email, email, `order-confirmation-manual-${pi}-${Date.now()}`);
+  await db.from("orders").update({ confirmation_sent_at: new Date().toISOString() }).eq("payment_intent", pi);
   revalidatePath("/admin");
 }
