@@ -19,14 +19,14 @@ const jsonLd = [
     url: SITE,
     logo: `${SITE}/wordmark-black.png`,
     description:
-      "It Flew! is a magic brand based in Stockholm, Sweden. We make the Levitation Pod, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic.",
-    slogan: "Make anything fly.",
+      "The original telekinesis trick store. It Flew! is a magic brand based in Stockholm, Sweden. We make the Levitation Pod, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic.",
+    slogan: "The original telekinesis trick store.",
     email: CONTACT_EMAIL,
     address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
     location: { "@type": "Place", name: "Stockholm, Sweden", address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" } },
     areaServed: "Worldwide",
     knowsAbout: ["levitation magic", "telekinesis prank", "magic tricks for beginners"],
-    sameAs: ["https://www.instagram.com/itflewmagic"],
+    sameAs: ["https://www.instagram.com/itflewmagic", "https://www.tiktok.com/@itflew.com"],
     contactPoint: [
       { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL, availableLanguage: ["English", "Swedish"], url: `${SITE}/contact` },
       { "@type": "ContactPoint", contactType: "orders and returns", email: ORDERS_EMAIL, availableLanguage: ["English", "Swedish"] },

@@ -56,7 +56,7 @@ export default function PdpStory() {
       description: ITR.blurb,
       sku: "levitation-pod",
       category: "Magic tricks",
-      brand: { "@type": "Brand", name: "It Flew!", sameAs: ["https://www.instagram.com/itflewmagic"] },
+      brand: { "@type": "Brand", name: "It Flew!", sameAs: ["https://www.instagram.com/itflewmagic", "https://www.tiktok.com/@itflew.com"] },
       image: ["https://itflew.com/product/reel-angle-v2.webp", "https://itflew.com/product/reel-front-v2.webp", "https://itflew.com/product/reel-jacket-v2.webp"],
       offers: {
         "@type": "Offer",
