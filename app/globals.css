@@ -1054,3 +1054,31 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 }
 .collection-head { padding-top: 38vw; }
 @media (min-width: 900px) { .collection-head { padding-top: 15vw; } .collection-body { padding-bottom: 14vw; } }
+
+/* Now Showing paper: one 4:3 collage everywhere.
+   Phone: shown at full width, its top tears pinned to the top and its bottom tears to the bottom, white in between.
+   Laptop: covers the section. */
+.collection {
+  background-color: #f9f9f9;
+  background-image: url(/collection-paper-43.webp), url(/collection-paper-43.webp);
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% auto, 100% auto;
+  background-position: top center, bottom center;
+}
+.collection-head { padding-top: 27vw; }
+.collection-body { padding-bottom: 26vw; }
+@media (min-width: 900px) {
+  .collection { background-image: url(/collection-paper-43.webp); background-size: cover; background-position: center; }
+  .collection-head { padding-top: 15vw; }
+  .collection-body { padding-bottom: 13vw; }
+}
+.collection { background-image: url(/collection-paper-top.webp), url(/collection-paper-bottom.webp); }
+@media (min-width: 900px) {
+  .collection { background-image: url(/collection-paper-43.webp); }
+  .collection-head { padding-top: 21vw; }
+}
+@media (min-width: 900px) {
+  .collection { background-image: url(/collection-paper-top.webp), url(/collection-paper-bottom.webp); background-size: 100% auto, 100% auto; background-position: top center, bottom center; }
+  .collection-head { padding-top: 22vw; }
+  .collection-body { padding-bottom: 21vw; }
+}
