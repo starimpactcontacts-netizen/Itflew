@@ -122,6 +122,7 @@ export default async function AdminPage() {
                     </form>
                     <form action={updateOrder} className="ad-ship">
                       <input type="hidden" name="payment_intent" value={o.payment_intent} />
+                      <label><span>Customer name</span><input name="name" defaultValue={o.shipping?.name ?? ""} autoComplete="off" /></label>
                       <label><span>Status</span>
                         <select name="status" defaultValue={o.status === "processing" ? "shipped" : o.status}>
                           {Object.entries(LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}

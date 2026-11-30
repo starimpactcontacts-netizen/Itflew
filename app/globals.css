@@ -933,7 +933,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 @media (min-width: 900px) {
   .ad-stats { grid-template-columns: repeat(4, 1fr); }
   .ad-sec, .ad-stats, .ad-strip, .ad-top, .ad-foot { padding-left: 6vw; padding-right: 6vw; }
-  .ad-ship { grid-template-columns: 1fr 1fr 1.4fr 1.6fr auto; align-items: end; }
+  .ad-ship { grid-template-columns: 1.3fr 1fr 1fr 1.3fr 1.5fr auto; align-items: end; }
   .ad-orders summary { grid-template-columns: 140px 1fr 110px 130px 190px; }
   .ad-date { grid-column: auto; text-align: right; }
 }

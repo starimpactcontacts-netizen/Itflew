@@ -50,6 +50,11 @@ export async function updateOrder(form: FormData) {
   if (url && !/^https:\/\//.test(url)) url = null;
   if (!url && number) url = (carrier && TRACK_URLS[carrier]?.(encodeURIComponent(number))) || `https://t.17track.net/en#nums=${encodeURIComponent(number)}`;
   const patch: Record<string, unknown> = { status, carrier, tracking_number: number, tracking_url: url, updated_at: new Date().toISOString() };
+  const name = String(form.get("name") ?? "").trim().slice(0, 80);
+  if (name) {
+    const { data: cur } = await admin().from("orders").select("shipping").eq("payment_intent", pi).maybeSingle();
+    patch.shipping = { ...((cur?.shipping as Record<string, unknown> | null) ?? {}), name };
+  }
   if (status === "shipped") patch.shipped_at = new Date().toISOString();
   await admin().from("orders").update(patch).eq("payment_intent", pi);
   revalidatePath("/admin");
