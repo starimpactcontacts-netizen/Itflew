@@ -46,6 +46,8 @@ const jsonLd = [
 
 const HERO_W = 1696;
 const HERO_H = 2528;
+const HERO_WIDE_W = 1376;
+const HERO_WIDE_H = 768;
 
 export default function Home() {
   return (
@@ -54,15 +56,19 @@ export default function Home() {
       <section className="hero hero-v5">
         <div className="hero-frame">
           <h1 className="sr-only">It Flew! The original telekinesis trick store</h1>
-          <Image
-            src="/hero-v6.webp"
-            alt="It Flew! A masked figure pushing out a telekinesis shockwave in the snow"
-            width={HERO_W}
-            height={HERO_H}
-            priority
-            unoptimized
-            className="hero-img"
-          />
+          {/* phones get the 2:3 art, laptops and desktops get the wide version of the same scene */}
+          <picture>
+            <source media="(min-width: 900px)" srcSet="/hero-v6-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/hero-v6.webp"
+              alt="It Flew! A masked figure pushing out a telekinesis shockwave in the snow"
+              width={HERO_W}
+              height={HERO_H}
+              fetchPriority="high"
+              className="hero-img"
+            />
+          </picture>
           <Link href="/products/levitation-pod" className="hero-link hero-shop">
             <span className="hero-link-text">Shop now</span>
           </Link>
