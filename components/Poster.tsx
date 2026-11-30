@@ -7,7 +7,7 @@ const CY = 330; // burst centre sits just above the reel
 const R = 1200;
 
 // storm blues and icy whites from the hero art
-const COLORS = ["#4a6b96", "#eef3f9", "#8aa6c8", "#eef3f9"];
+const COLORS = ["#b22423", "#ffffff", "#1f3a6b", "#ffffff"];
 
 function rays() {
   const step = (Math.PI * 2) / RAYS;
@@ -17,20 +17,6 @@ function rays() {
     const p = (a: number) => `${(CX + R * Math.cos(a)).toFixed(1)},${(CY + R * Math.sin(a)).toFixed(1)}`;
     return <polygon key={i} points={`${CX},${CY} ${p(a0)} ${p(a1)}`} fill={COLORS[i % 4]} />;
   });
-}
-
-function Star({ x, y }: { x: number; y: number }) {
-  const pts = Array.from({ length: 10 }, (_, i) => {
-    const r = i % 2 ? 9 : 22;
-    const a = (i * Math.PI) / 5 - Math.PI / 2;
-    return `${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`;
-  }).join(" ");
-  return (
-    <g>
-      <circle cx={x} cy={y} r="40" fill="#2f4f78" />
-      <polygon points={pts} fill="#eef3f9" stroke="#ffffff" strokeWidth="2.5" strokeLinejoin="round" />
-    </g>
-  );
 }
 
 export default function Poster({ priority = false, className = "" }: { priority?: boolean; className?: string }) {
@@ -61,14 +47,6 @@ export default function Poster({ priority = false, className = "" }: { priority?
         priority={priority}
         unoptimized
       />
-      {/* navy frame with corner stars (CSS, so it stays crisp at any card shape) */}
-      <div className="poster-frame" aria-hidden>
-        {["tl", "tr", "bl", "br"].map((c) => (
-          <svg key={c} className={`poster-star ${c}`} viewBox="-40 -40 80 80">
-            <Star x={0} y={0} />
-          </svg>
-        ))}
-      </div>
     </div>
   );
 }

@@ -12,7 +12,6 @@ type Slide = { key: string; tag?: string; name: React.ReactNode; desc: string; p
 const SLIDES: Slide[] = [
   {
     key: "thread",
-    tag: "New",
     name: <>Fly<br />Thread</>,
     desc: "Make anything fly.",
     price: ITR.price,

@@ -1034,7 +1034,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .collection .rail-thumb { background: #fff; }
 /* poster recoloured to the hero palette: storm-blue frame, lighter glove */
 .poster-frame { border-color: #2f4f78; }
-.poster { background: #eef3f9; }
+.poster { background: #fff; }
 .poster-hand { filter: brightness(1.18) saturate(.85); }
 
 /* Now Showing on torn-paper collage (blue tears top-left and bottom, white middle) */
