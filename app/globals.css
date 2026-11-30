@@ -1036,3 +1036,21 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .poster-frame { border-color: #2f4f78; }
 .poster { background: #eef3f9; }
 .poster-hand { filter: brightness(1.18) saturate(.85); }
+
+/* Now Showing on torn-paper collage (blue tears top-left and bottom, white middle) */
+.collection { background: #fafafa url(/collection-paper.webp) center / cover no-repeat; }
+.collection-head, .collection-body { background: transparent; color: #000; }
+.collection-head { padding-top: 34vw; }
+.collection-body { padding-bottom: 44vw; }
+.collection .shop-all, .collection .pager, .collection .slide-name, .collection .slide-price { color: #000; }
+.collection .shop-all { border-color: #000; }
+.collection .slide-desc { color: #444; }
+.collection .rail-progress { background: rgba(0, 0, 0, .15); }
+.collection .rail-thumb { background: #000; }
+@media (min-width: 900px) {
+  .collection { background-size: 100% 100%; }
+  .collection-head { padding-top: 120px; }
+  .collection-body { padding-bottom: 150px; }
+}
+.collection-head { padding-top: 38vw; }
+@media (min-width: 900px) { .collection-head { padding-top: 15vw; } .collection-body { padding-bottom: 14vw; } }
