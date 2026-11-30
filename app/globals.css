@@ -1004,3 +1004,16 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   .hero-v5 .hero-img { width: 100%; height: auto; max-height: none; object-fit: cover; }
   .hero-v5 .hero-shop { left: 56px; bottom: 48px; font-size: 30px; }
 }
+
+/* Dior-style caption over the bottom of the hero */
+.hero-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; padding: 120px 6vw 9cqw; text-align: center; color: #fff;
+  background: linear-gradient(to top, rgba(8, 14, 28, .55), rgba(8, 14, 28, 0)); }
+.hero-kicker { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 16px; color: #fff; }
+.hero-title-dior { margin: 12px 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 9.4cqw, 64px); line-height: 1.1; color: #fff; text-wrap: balance; }
+.hero-cta { display: inline-block; margin-top: 22px; font-family: Arial, Helvetica, sans-serif; font-size: 17px; color: #fff; border-bottom: 1.5px solid currentColor; padding-bottom: 4px; }
+@media (min-width: 900px) {
+  .hero-caption { padding: 160px 6vw 64px; }
+  .hero-kicker { font-size: 17px; }
+  .hero-title-dior { font-size: 60px; }
+  .hero-cta { font-size: 18px; margin-top: 26px; }
+}

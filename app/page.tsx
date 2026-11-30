@@ -69,9 +69,11 @@ export default function Home() {
               className="hero-img"
             />
           </picture>
-          <Link href="/products/levitation-pod" className="hero-link hero-shop">
-            <span className="hero-link-text">Shop now</span>
-          </Link>
+          <div className="hero-caption">
+            <p className="hero-kicker">Holiday Season</p>
+            <p className="hero-title-dior">The Gift That Flies</p>
+            <Link href="/products/levitation-pod" className="hero-cta">Shop now</Link>
+          </div>
         </div>
         <Snow />
       </section>
