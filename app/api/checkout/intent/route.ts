@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     const [welcome, pct] = await Promise.all([welcomeEligible(email), promoPercent(promo)]);
     const p = priceFor(Number(body.qty) || 1, welcome, pct);
     const usedPromo = p.discountKind === "promo" ? promo : "";
-    const metadata = { qty: String(p.qty), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, product: "levitation-pod" };
+    const metadata = { qty: String(p.qty), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, product: "fly-thread" };
 
     let intent;
     if (body.id && /^pi_[A-Za-z0-9]+$/.test(body.id)) {
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
         automatic_payment_methods: { enabled: true },
         excluded_payment_method_types: ["paypal", "amazon_pay"],
         receipt_email: email && EMAIL.test(email) ? email : undefined,
-        description: `Levitation Pod × ${p.qty}`,
+        description: `Fly Thread × ${p.qty}`,
         statement_descriptor_suffix: "ITFLEW",
         metadata: { ...metadata, order_number: orderNumber() },
       });

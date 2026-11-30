@@ -21,7 +21,7 @@ export type Order = {
   confirmation_sent_at: string | null;
 };
 
-const PRODUCTS = ["levitation-pod", "invisible-thread"];
+const PRODUCTS = ["fly-thread", "levitation-pod", "invisible-thread"];
 
 // Every paid It Flew! payment in Stripe (the account is shared with other stores, so filter by product).
 async function stripePaid(): Promise<Stripe.PaymentIntent[]> {

@@ -5,29 +5,29 @@ import { ITR, formatPrice } from "@/lib/products";
 import { CONTACT_EMAIL, ORDERS_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: { absolute: "About It Flew! | Makers of the Levitation Pod" },
+  title: { absolute: "About It Flew! | Makers of Fly Thread" },
   description:
-    "It Flew! is a magic brand based in Stockholm, Sweden. We made the Levitation Pod, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic. Contact, returns and support inside.",
+    "It Flew! is a magic brand based in Stockholm, Sweden. We made Fly Thread, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic. Contact, returns and support inside.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About It Flew!",
-    description: "A Stockholm, Sweden magic brand. We made the Levitation Pod so anyone, even a total beginner, can make things fly.",
+    description: "A Stockholm, Sweden magic brand. We made Fly Thread so anyone, even a total beginner, can make things fly.",
     url: "/about",
   },
 };
 
 const WHY: [string, string][] = [
-  ["The tutorial comes with it", "You get the pod and you learn the trick. A video tutorial and four illustrated steps take you from opening the box to your first levitation."],
-  ["Ships within 48 hours", "Every order is dispatched in 24–48 hours with flat $7 shipping, however many pods you buy. You see your delivery dates before you enter any details."],
-  ["30 days to change your mind", "Return unused pods within 30 days of delivery for a full refund of the item price. If one arrives damaged, we replace it free."],
+  ["The tutorial comes with it", "You get the reel and you learn the trick. A video tutorial and four illustrated steps take you from opening the box to your first levitation."],
+  ["Ships within 48 hours", "Every order is dispatched in 24–48 hours with flat $7 shipping, however many reels you buy. You see your delivery dates before you enter any details."],
+  ["30 days to change your mind", "Return unused reels within 30 days of delivery for a full refund of the item price. If one arrives damaged, we replace it free."],
   ["Checkout you can trust", "Payments run through Stripe with bank-level encryption. Apple Pay and all major cards are accepted, and we never see or store your card."],
   ["Real people answer", "Questions before or after you buy go to the It Flew! team, by chat on any page or by email. No bots, no ticket maze."],
-  ["One product, done properly", "We make the Levitation Pod and nothing else. Every photo, video and instruction on this site is about the exact pod you receive."],
+  ["One product, done properly", "We make Fly Thread and nothing else. Every photo, video and instruction on this site is about the exact reel you receive."],
 ];
 
 const DIRECT: [string, string, string][] = [
-  ["What arrives", "The It Flew! Levitation Pod shown on this site", "Depends on the seller"],
-  ["Learning the trick", "Video tutorial and step-by-step cards", "Often the pod alone"],
+  ["What arrives", "The It Flew! Fly Thread shown on this site", "Depends on the seller"],
+  ["Learning the trick", "Video tutorial and step-by-step cards", "Often the reel alone"],
   ["Help when you're stuck", "The It Flew! team, by chat or email", "A marketplace help form"],
   ["Returns", "30 days, handled by us", "Varies by seller"],
 ];
@@ -56,13 +56,13 @@ export default function About() {
       <section className="ab-hero">
         <h1>About It Flew!</h1>
         <p>
-          It Flew! is a magic brand based in Stockholm, Sweden. We make the Levitation Pod, the trick behind the viral telekinesis prank, so that anyone can make things fly.
+          It Flew! is a magic brand based in Stockholm, Sweden. We make Fly Thread, the trick behind the viral telekinesis prank, so that anyone can make things fly.
         </p>
       </section>
 
       <section className="ab-story">
         <div className="ab-photo">
-          <Image src="/product/reel-angle-v2.webp" alt="The It Flew! Levitation Pod" width={1896} height={2528} unoptimized />
+          <Image src="/product/reel-angle-v2.webp" alt="The It Flew! Fly Thread" width={1896} height={2528} unoptimized />
         </div>
         <div className="ab-copy">
           <h2>Magic without the learning curve</h2>
@@ -70,7 +70,7 @@ export default function About() {
             Most magic asks you to learn sleights, practise for weeks and memorise routines. We wanted the opposite: a trick anyone can pull off the first time they try, even if they have never done magic in their life.
           </p>
           <p>
-            That is why we made the Levitation Pod. You do not have to be a magician. Clip the pod to your jacket, attach the thread to a can, and let it fly. That is the whole trick, and it is the same one behind the telekinesis prank videos everyone is sharing.
+            That is why we made Fly Thread. You do not have to be a magician. Clip the reel to your jacket, attach the thread to a can, and let it fly. That is the whole trick, and it is the same one behind the telekinesis prank videos everyone is sharing.
           </p>
           <p>
             The best part is the reaction. Someone stares at the can moving on its own, then at you, and says it out loud: it flew. That moment is why we exist, so we made it our name.
@@ -114,7 +114,7 @@ export default function About() {
 
       <section className="ab-community">
         <h2>Follow It Flew!</h2>
-        <p>See the pod in action, new tricks and what people are making fly at @itflewmagic.</p>
+        <p>See the reel in action, new tricks and what people are making fly at @itflewmagic.</p>
         <a href="https://www.instagram.com/itflewmagic" target="_blank" rel="noopener noreferrer">Follow @itflewmagic</a>
       </section>
 
@@ -123,7 +123,7 @@ export default function About() {
         <dl>
           <div><dt>Company</dt><dd>It Flew!</dd></div>
           <div><dt>Based in</dt><dd>Stockholm, Sweden</dd></div>
-          <div><dt>What we sell</dt><dd>One product: the Levitation Pod</dd></div>
+          <div><dt>What we sell</dt><dd>One product: Fly Thread</dd></div>
           <div><dt>Ships to</dt><dd>Worldwide, dispatched within 48 hours</dd></div>
           <div><dt>Support</dt><dd><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
           <div><dt>Orders &amp; returns</dt><dd><a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a></dd></div>
@@ -135,7 +135,7 @@ export default function About() {
 
       <section className="ab-end">
         <h2>Ready to make something fly?</h2>
-        <Link href="/products/levitation-pod" className="ab-buy">
+        <Link href="/products/fly-thread" className="ab-buy">
           <span>Shop {ITR.name}</span>
           <span>{formatPrice(ITR.price)}</span>
         </Link>

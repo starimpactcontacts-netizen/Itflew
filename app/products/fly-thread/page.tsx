@@ -5,14 +5,14 @@ import PdpStory from "@/components/PdpStory";
 import { ITR } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Levitation Pod: Make Anything Float",
-  description: "The Levitation Pod by It Flew! of Stockholm, Sweden: the trick behind the viral telekinesis prank. Clip it to your jacket, attach the can, let it fly. No magic skills needed. $19, tutorial included.",
-  alternates: { canonical: "/products/levitation-pod" },
+  title: { absolute: "Fly Thread – Telekinesis Trick | It Flew!" },
+  description: "Fly Thread by It Flew! of Stockholm, Sweden: the trick behind the viral telekinesis prank. Clip it to your jacket, attach the can, let it fly. No magic skills needed. $19, tutorial included.",
+  alternates: { canonical: "/products/fly-thread" },
   openGraph: {
-    title: "Levitation Pod | It Flew!",
+    title: "Fly Thread – Telekinesis Trick | It Flew!",
     description: "The trick behind the viral telekinesis prank. Clip it on, attach the can, let it fly. No magic skills needed.",
-    url: "/products/levitation-pod",
-    images: [{ url: "/product/levitation-pod-share.jpg", width: 1200, height: 1200, alt: "It Flew! Levitation Pod" }],
+    url: "/products/fly-thread",
+    images: [{ url: "/product/fly-thread-share.jpg", width: 1200, height: 1200, alt: "It Flew! Fly Thread telekinesis trick" }],
   },
 };
 

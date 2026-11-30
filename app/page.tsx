@@ -19,8 +19,8 @@ const jsonLd = [
     url: SITE,
     logo: `${SITE}/wordmark-black.png`,
     description:
-      "The original telekinesis trick store. It Flew! is a magic brand based in Stockholm, Sweden. We make the Levitation Pod, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic.",
-    slogan: "The original telekinesis trick store.",
+      "The original viral telekinesis trick store. It Flew! is a magic brand based in Stockholm, Sweden. We make Fly Thread, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic.",
+    slogan: "The original viral telekinesis trick store.",
     email: CONTACT_EMAIL,
     address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
     location: { "@type": "Place", name: "Stockholm, Sweden", address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" } },
@@ -55,7 +55,7 @@ export default function Home() {
       {/* HERO */}
       <section className="hero hero-v5">
         <div className="hero-frame">
-          <h1 className="sr-only">It Flew! The original telekinesis trick store</h1>
+          <h1 className="sr-only">It Flew! The original viral telekinesis trick store</h1>
           {/* phones get the 2:3 art, laptops and desktops get the wide version of the same scene */}
           <picture>
             <source media="(min-width: 900px)" srcSet="/hero-v6-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
@@ -72,7 +72,7 @@ export default function Home() {
           <div className="hero-caption">
             <p className="hero-kicker">Holiday Season</p>
             <p className="hero-title-dior">The Gift That Flies</p>
-            <Link href="/products/levitation-pod" className="hero-cta">Shop now</Link>
+            <Link href="/products/fly-thread" className="hero-cta">Shop now</Link>
           </div>
         </div>
         <Snow />
@@ -83,7 +83,7 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/emblem-black.svg" alt="" width={72} height={68} className="emblem-mark" />
         <p className="emblem-line">Make anything fly.<br />No magic skills needed.</p>
-        <Link href="/products/levitation-pod" className="emblem-link">Discover</Link>
+        <Link href="/products/fly-thread" className="emblem-link">Discover</Link>
       </section>
 
       {/* PRODUCT — Rabanne-style contained card */}

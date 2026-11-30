@@ -5,20 +5,20 @@ import { ITR } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
 const STEPS = [
-  ["Clip", "Clip the pod inside your collar or jacket. The thread runs out unseen."],
+  ["Clip", "Clip the reel inside your collar or jacket. The thread runs out unseen."],
   ["Draw", "Pinch the tip and draw a length of invisible thread off the spool."],
   ["Hook", "Secretly hook the thread to the can, then step back with open hands."],
   ["Lift", "Lift your hands slowly and the can rises straight to you. It flew."],
 ];
 
 const SPECS = [
-  ["Size", "6.5 cm / 2.56 in pod"],
+  ["Size", "6.5 cm / 2.56 in reel"],
   ["Thread", "Ultra-fine, invisible on camera and up close"],
-  ["Retraction", "Smooth and quiet, winds back into the pod"],
+  ["Retraction", "Smooth and quiet, winds back into the reel"],
   ["Wear", "Clips inside a collar, jacket or pocket"],
   ["Best with", "Light objects: empty cans, cards, bills, rings, straws"],
   ["Level", "Beginner friendly. Looks smooth after 10–15 minutes of practice"],
-  ["In the box", "1 × Levitation Pod"],
+  ["In the box", "1 × Fly Thread"],
 ];
 
 const FAQ = [
@@ -26,11 +26,11 @@ const FAQ = [
   ["I've never done magic. Can I do this?", "It's made for you. Clip it on, draw the thread, hook your object and lift. Most people land their first levitation within minutes using the tutorial."],
   ["What can I make fly?", "Light everyday things: an empty can, a ring, a card, a bill, a straw. Lift it, float it, make it dance, then let the thread wind back so there's nothing left to find. The thread is ultra-fine so it stays invisible, which means it's made for light objects, not full drinks."],
   ["How do I get the best results?", "Give it 10–15 minutes of practice in front of a mirror and you'll look like a pro. Perform against a busy or dark background and avoid bright light directly behind you, and the thread disappears completely."],
-  ["What if the thread snaps?", "It happens to every invisible thread now and then, even for professionals. Just draw out a fresh length from the pod, tie it off and you're ready again in under a minute. Message us anytime and we'll walk you through it."],
+  ["What if the thread snaps?", "It happens to every invisible thread now and then, even for professionals. Just draw out a fresh length from the reel, tie it off and you're ready again in under a minute. Message us anytime and we'll walk you through it."],
   ["How long does delivery take?", "We dispatch within 24–48 hours. Delivery time depends on where you are: standard shipping takes 7–12 business days, and orders to major cities usually arrive within 5–7 days of dispatch. Your exact dates show in the bag before you enter any details. Shipping is a flat $7 per order."],
-  ["What if it's not for me?", "Return unused pods within 30 days for a full refund. No forms, just email support@itflew.com."],
-  ["Is this the telekinesis prank trick?", "Yes. The Levitation Pod is the trick behind the viral telekinesis prank videos: clip it to your jacket, attach it to a can and lift your hands. People see the can move toward you with nothing touching it."],
-  ["Who is behind It Flew!?", "It Flew! is a small magic brand based in Stockholm, Sweden. We sell one product, the Levitation Pod, and we answer every message ourselves. Reach us at support@itflew.com, orders@itflew.com or contact@itflew.com, or use the chat on any page."],
+  ["What if it's not for me?", "Return unused reels within 30 days for a full refund. No forms, just email support@itflew.com."],
+  ["Is this the telekinesis prank trick?", "Yes. Fly Thread is the trick behind the viral telekinesis prank videos: clip it to your jacket, attach it to a can and lift your hands. People see the can move toward you with nothing touching it."],
+  ["Who is behind It Flew!?", "It Flew! is a small magic brand based in Stockholm, Sweden. We sell one product, Fly Thread, and we answer every message ourselves. Reach us at support@itflew.com, orders@itflew.com or contact@itflew.com, or use the chat on any page."],
   ["Is checkout secure?", "Payments are processed by Stripe with bank-level encryption. We never see or store your card details. Apple Pay and all major cards are accepted."],
 ];
 
@@ -54,7 +54,7 @@ export default function PdpStory() {
       "@type": "Product",
       name: ITR.name,
       description: ITR.blurb,
-      sku: "levitation-pod",
+      sku: "fly-thread",
       category: "Magic tricks",
       brand: { "@type": "Brand", name: "It Flew!", sameAs: ["https://www.instagram.com/itflewmagic", "https://www.tiktok.com/@itflew.com"] },
       image: ["https://itflew.com/product/reel-angle-v2.webp", "https://itflew.com/product/reel-front-v2.webp", "https://itflew.com/product/reel-jacket-v2.webp"],
@@ -64,7 +64,7 @@ export default function PdpStory() {
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
-        url: "https://itflew.com/products/levitation-pod",
+        url: "https://itflew.com/products/fly-thread",
         seller: { "@id": "https://itflew.com/#organization" },
         shippingDetails: {
           "@type": "OfferShippingDetails",
@@ -90,7 +90,7 @@ export default function PdpStory() {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "It Flew!", item: "https://itflew.com" },
-        { "@type": "ListItem", position: 2, name: "Levitation Pod", item: "https://itflew.com/products/levitation-pod" },
+        { "@type": "ListItem", position: 2, name: "Fly Thread", item: "https://itflew.com/products/fly-thread" },
       ],
     },
     {
@@ -130,7 +130,7 @@ export default function PdpStory() {
       </section>
 
       <section className="ps-sec">
-        <h2 className="ps-h2">Small pod. Big moments.</h2>
+        <h2 className="ps-h2">Small reel. Big moments.</h2>
         <dl className="ps-specs">
           {SPECS.map(([k, v]) => (
             <div key={k}>

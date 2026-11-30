@@ -13,22 +13,22 @@ const SLIDES: Slide[] = [
   {
     key: "thread",
     tag: "New",
-    name: <>Levitation<br />Pod</>,
+    name: <>Fly<br />Thread</>,
     desc: "Make anything fly.",
     price: ITR.price,
-    href: "/products/levitation-pod",
+    href: "/products/fly-thread",
     media: <Poster />,
   },
   {
     key: "jacket",
     name: <>No One<br />Sees It</>,
     desc: "Hides inside your jacket.",
-    href: "/products/levitation-pod?view=jacket",
+    href: "/products/fly-thread?view=jacket",
     media: (
       <Image
         className="cover jacket"
         src="/itr-jacket.webp"
-        alt="Levitation Pod clipped inside a jacket, its invisible thread running down the lining"
+        alt="Fly Thread clipped inside a jacket, its invisible thread running down the lining"
         width={1072}
         height={1008}
         unoptimized

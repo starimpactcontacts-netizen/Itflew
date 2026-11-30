@@ -8,14 +8,14 @@ export type Product = {
 };
 
 export const ITR: Product = {
-  slug: "levitation-pod",
-  name: "Levitation Pod",
-  short: "Small Levitation Pod",
+  slug: "fly-thread",
+  name: "Fly Thread",
+  short: "Small Fly Thread",
   price: 19,
   blurb:
-    "A pocket-sized pod loaded with invisible thread. Clip it on, pull it out, and make rings, bills and cards rise from your fingertips — then let it all vanish back into the pod.",
+    "A pocket-sized reel loaded with invisible thread. Clip it on, pull it out, and make rings, bills and cards rise from your fingertips — then let it all vanish back into the reel.",
   details: [
-    "Compact pod — fits a pocket or clips under a jacket",
+    "Compact reel — fits a pocket or clips under a jacket",
     "Loaded with ultra-fine invisible thread",
     "Smooth, quiet retraction",
     "Levitations, animations and vanishes",

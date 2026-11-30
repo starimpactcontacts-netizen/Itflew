@@ -38,7 +38,7 @@ export default function Header() {
   if (path.startsWith("/checkout")) {
     return (
       <header className="header is-solid co-header">
-        <button className="co-back" onClick={() => (window.history.length > 1 ? router.back() : router.push("/products/levitation-pod"))}>
+        <button className="co-back" onClick={() => (window.history.length > 1 ? router.back() : router.push("/products/fly-thread"))}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M15 4l-8 8 8 8" /></svg>
           Back
         </button>
@@ -60,7 +60,7 @@ export default function Header() {
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M4 9h16M4 15h16" /></svg>
           )}
         </button>
-        <Link href="/products/levitation-pod" className="icon-btn" aria-label="Shop" onClick={() => setMenu(false)}>
+        <Link href="/products/fly-thread" className="icon-btn" aria-label="Shop" onClick={() => setMenu(false)}>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
         </Link>
       </div>
@@ -68,7 +68,7 @@ export default function Header() {
         <Image src={solid && !dark ? "/wordmark-black.png" : "/wordmark-white.png"} alt="It Flew!" width={672} height={140} priority />
       </Link>
       <div className="hd-side hd-right">
-        <Link href="/products/levitation-pod" className="icon-btn hd-heart" aria-label="Wishlist" onClick={() => setMenu(false)}>
+        <Link href="/products/fly-thread" className="icon-btn hd-heart" aria-label="Wishlist" onClick={() => setMenu(false)}>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
         </Link>
         <button className="icon-btn" aria-label="Track your order" onClick={() => { setMenu(false); setTrack(true); }}>
@@ -83,7 +83,7 @@ export default function Header() {
       {track && <TrackPanel onClose={() => setTrack(false)} />}
       {menu && (
         <div className="menu">
-          <Link href="/products/levitation-pod" onClick={() => setMenu(false)}>Shop Levitation Pod</Link>
+          <Link href="/products/fly-thread" onClick={() => setMenu(false)}>Shop Fly Thread</Link>
           <Link href="/#how" onClick={() => setMenu(false)}>How it works</Link>
           <Link href="/about" onClick={() => setMenu(false)}>About It Flew!</Link>
           <Link href="/#list" onClick={() => setMenu(false)}>Join the list</Link>

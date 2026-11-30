@@ -16,14 +16,14 @@ import PublicOnly from "@/components/PublicOnly";
 const display = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: { default: "It Flew! | Levitation Pod", template: "%s | It Flew!" },
-  description: "The original telekinesis trick store. It Flew! makes the Levitation Pod, the trick behind the viral telekinesis prank. Clip it to your jacket, attach the can and let it fly. No magic skills needed.",
+  title: { default: "It Flew! | The Original Viral Telekinesis Trick Store", template: "%s | It Flew!" },
+  description: "The original viral telekinesis trick store. It Flew! makes Fly Thread, the trick behind the viral telekinesis prank. Clip it to your jacket, attach the can and let it fly. No magic skills needed.",
   applicationName: "It Flew!",
-  keywords: ["It Flew", "itflew", "It Flew magic", "Levitation Pod", "levitation pod magic", "levitation magic trick", "make things float", "floating magic trick", "telekinesis prank", "telekinesis trick", "It Flew Stockholm", "magic for beginners"],
+  keywords: ["It Flew", "itflew", "It Flew magic", "Fly Thread", "Fly Thread telekinesis trick", "telekinesis trick", "levitation magic trick", "make things float", "floating magic trick", "telekinesis prank", "telekinesis trick", "It Flew Stockholm", "magic for beginners"],
   metadataBase: new URL("https://itflew.com"),
   openGraph: {
-    title: "It Flew! | Levitation Pod",
-    description: "The original telekinesis trick store. Clip it to your jacket, attach the can, let it fly. No magic skills needed.",
+    title: "It Flew! | The Original Viral Telekinesis Trick Store",
+    description: "The original viral telekinesis trick store. Clip it to your jacket, attach the can, let it fly. No magic skills needed.",
     url: "https://itflew.com",
     siteName: "It Flew!",
     type: "website",

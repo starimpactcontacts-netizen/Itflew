@@ -59,7 +59,7 @@ export default async function AdminPage() {
           <div key={label} className="ad-stat">
             <p>{label}</p>
             <strong>{money(s.revenue)}</strong>
-            <span>{s.orders} {s.orders === 1 ? "order" : "orders"} · {s.pods} {s.pods === 1 ? "pod" : "pods"}</span>
+            <span>{s.orders} {s.orders === 1 ? "order" : "orders"} · {s.pods} {s.pods === 1 ? "unit" : "units"}</span>
           </div>
         ))}
       </section>
@@ -104,7 +104,7 @@ export default async function AdminPage() {
                       <div><dt>Email</dt><dd>{o.email ? <a href={`mailto:${o.email}`}>{o.email}</a> : "—"}</dd></div>
                       <div><dt>Ship to</dt><dd>{o.shipping?.name ? <>{o.shipping.name}<br /></> : null}{address(o) ?? "—"}</dd></div>
                       {o.shipping?.phone && <div><dt>Phone</dt><dd>{o.shipping.phone}</dd></div>}
-                      <div><dt>Items</dt><dd>{o.quantity || 1} × Levitation Pod</dd></div>
+                      <div><dt>Items</dt><dd>{o.quantity || 1} × Fly Thread</dd></div>
                       <div><dt>Found us</dt><dd>{heardLabel(o.heard_from) ?? "—"}</dd></div>
                       <div><dt>Payment</dt><dd><a href={`https://dashboard.stripe.com/payments/${o.payment_intent}`} target="_blank" rel="noopener noreferrer">View in Stripe</a></dd></div>
                       {o.tracking_number && (
