@@ -51,36 +51,32 @@ export default function Header() {
   }
 
   return (
-    <header className={`header ${dark ? "is-dark" : solid ? "is-solid" : "is-overlay"}`}>
-      <div className="header-left">
-        <Link href="/" className="brand" aria-label="It Flew! home" onClick={() => setMenu(false)}>
-          <Image src={solid && !dark ? "/wordmark-black.png" : "/wordmark-white.png"} alt="It Flew!" width={672} height={140} priority />
-        </Link>
-      </div>
-      <div className="header-right">
-      <button className="icon-btn" aria-label="Track your order" onClick={() => { setMenu(false); setTrack(true); }}>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-        </svg>
-      </button>
-      <button className="icon-btn cart-btn" aria-label={`Bag, ${qty} items`} onClick={() => setOpen(true)}>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-          <path d="M5 8h14l-1.2 12H6.2z" />
-          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-        </svg>
-        {qty > 0 && <span className="badge">{qty}</span>}
-      </button>
+    <header className={`header header-dior ${dark ? "is-dark" : solid ? "is-solid" : "is-overlay"}`}>
+      <div className="hd-side hd-left">
         <button className="icon-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           {menu ? (
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M5 5l14 14M19 5L5 19" />
-            </svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M5 5l14 14M19 5L5 19" /></svg>
           ) : (
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M3 9h18M3 15h18" />
-            </svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M4 9h16M4 15h16" /></svg>
           )}
+        </button>
+        <Link href="/products/levitation-pod" className="icon-btn" aria-label="Shop" onClick={() => setMenu(false)}>
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+        </Link>
+      </div>
+      <Link href="/" className="brand hd-brand" aria-label="It Flew! home" onClick={() => setMenu(false)}>
+        <Image src={solid && !dark ? "/wordmark-black.png" : "/wordmark-white.png"} alt="It Flew!" width={672} height={140} priority />
+      </Link>
+      <div className="hd-side hd-right">
+        <Link href="/products/levitation-pod" className="icon-btn hd-heart" aria-label="Wishlist" onClick={() => setMenu(false)}>
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+        </Link>
+        <button className="icon-btn" aria-label="Track your order" onClick={() => { setMenu(false); setTrack(true); }}>
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8" /></svg>
+        </button>
+        <button className="icon-btn cart-btn" aria-label={`Bag, ${qty} items`} onClick={() => setOpen(true)}>
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M5 8.5h14v12H5z" /><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" /></svg>
+          {qty > 0 && <span className="hd-count">{qty}</span>}
         </button>
       </div>
 
