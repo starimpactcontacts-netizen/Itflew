@@ -6,7 +6,8 @@ const CX = 300;
 const CY = 330; // burst centre sits just above the reel
 const R = 1200;
 
-const COLORS = ["#b22423", "#ffffff", "#1b1f6b", "#ffffff"];
+// storm blues and icy whites from the hero art
+const COLORS = ["#4a6b96", "#eef3f9", "#8aa6c8", "#eef3f9"];
 
 function rays() {
   const step = (Math.PI * 2) / RAYS;
@@ -26,8 +27,8 @@ function Star({ x, y }: { x: number; y: number }) {
   }).join(" ");
   return (
     <g>
-      <circle cx={x} cy={y} r="40" fill="#1b1f6b" />
-      <polygon points={pts} fill="#b22423" stroke="#ffffff" strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx={x} cy={y} r="40" fill="#2f4f78" />
+      <polygon points={pts} fill="#eef3f9" stroke="#ffffff" strokeWidth="2.5" strokeLinejoin="round" />
     </g>
   );
 }

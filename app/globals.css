@@ -1032,3 +1032,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .collection .slide-price { color: #fff; }
 .collection .rail-progress { background: rgba(255, 255, 255, .18); }
 .collection .rail-thumb { background: #fff; }
+/* poster recoloured to the hero palette: storm-blue frame, lighter glove */
+.poster-frame { border-color: #2f4f78; }
+.poster { background: #eef3f9; }
+.poster-hand { filter: brightness(1.18) saturate(.85); }
