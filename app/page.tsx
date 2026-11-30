@@ -44,8 +44,8 @@ const jsonLd = [
   },
 ];
 
-const HERO_W = 848;
-const HERO_H = 1264;
+const HERO_W = 1696;
+const HERO_H = 2528;
 
 export default function Home() {
   return (
