@@ -1092,3 +1092,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tut-caption span { color: #a3605b; }
 /* step label: black, no letter-spacing, proper weight */
 .tut-caption span { color: #000; letter-spacing: 0; text-transform: none; font-size: 19px; -webkit-text-stroke: .03em currentColor; margin-bottom: 6px; }
+/* tutorial arrows: hand-drawn style, replaces the dot pill */
+.tut-arrows { position: relative; display: flex; justify-content: center; align-items: center; gap: 22px; width: max-content; margin: 20px auto 0; padding: 8px 18px; background: #fff; border: 2px solid #000; border-radius: 999px; color: #000; }
+.tut-arrows button { background: none; border: 0; padding: 2px 4px; color: inherit; display: grid; cursor: pointer; }
+.tut-arrows button:active { transform: scale(.92); }
+.tut-count { font-family: var(--display); font-size: 17px; min-width: 42px; text-align: center; }

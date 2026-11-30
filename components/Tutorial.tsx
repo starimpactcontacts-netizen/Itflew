@@ -69,10 +69,18 @@ export default function Tutorial() {
           <span>{active === 0 ? "The Setup" : `Step ${active + 1}`}</span>
           {CAPTIONS[active]}
         </p>
-        <div className="tut-dots">
-          {Array.from({ length: STEP_COUNT }, (_, i) => (
-            <button key={i} aria-label={`Show step ${i + 1}`} className={i === active ? "on" : ""} onClick={() => setActive(i)} />
-          ))}
+        <div className="tut-arrows">
+          <button aria-label="Previous step" onClick={() => go(-1)}>
+            <svg viewBox="0 0 48 32" width="44" height="30" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M44 16H6" /><path d="M17 4C15 10 11 14 5 16c6 2 10 6 12 12" />
+            </svg>
+          </button>
+          <span className="tut-count" aria-live="polite">{active + 1} / {STEP_COUNT}</span>
+          <button aria-label="Next step" onClick={() => go(1)}>
+            <svg viewBox="0 0 48 32" width="44" height="30" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 16h38" /><path d="M31 4c2 6 6 10 12 12-6 2-10 6-12 12" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
