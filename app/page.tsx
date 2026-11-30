@@ -44,8 +44,8 @@ const jsonLd = [
   },
 ];
 
-const HERO_W = 1856;
-const HERO_H = 2302;
+const HERO_W = 848;
+const HERO_H = 1264;
 
 export default function Home() {
   return (
@@ -55,7 +55,7 @@ export default function Home() {
         <div className="hero-frame">
           <h1 className="sr-only">It Flew! The original telekinesis trick store</h1>
           <Image
-            src="/hero-v5.webp"
+            src="/hero-v6.webp"
             alt="It Flew! A masked figure pushing out a telekinesis shockwave in the snow"
             width={HERO_W}
             height={HERO_H}
