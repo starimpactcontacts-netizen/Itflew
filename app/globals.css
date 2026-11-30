@@ -1023,8 +1023,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 @media (min-width: 900px) { .hero-title-dior { font-size: 52px; } }
 
 /* Now Showing: midnight navy marquee, ties into the storm hero */
-.collection { background: #0d1424; }
-.collection-head, .collection-body { background: #0d1424; color: #fff; }
+.collection { background: #233f63; }
+.collection-head, .collection-body { background: #233f63; color: #fff; }
 .collection .shop-all { color: #fff; border-color: #fff; }
 .collection .pager { color: #fff; }
 .collection .slide-name { color: #fff; }
