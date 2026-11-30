@@ -66,7 +66,7 @@ export default function Tutorial() {
           })}
         </div>
         <p className="tut-caption" aria-live="polite">
-          <span>{active === 0 ? "The setup" : `Step ${active + 1}`}</span>
+          <span>{active === 0 ? "The Setup" : `Step ${active + 1}`}</span>
           {CAPTIONS[active]}
         </p>
         <div className="tut-dots">

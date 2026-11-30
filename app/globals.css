@@ -1090,3 +1090,5 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tut-stage::before { filter: saturate(.42) brightness(1.04) contrast(.92); }
 .tut-card .step-img, .ps-step-img .step-img { filter: grayscale(1); }
 .tut-caption span { color: #a3605b; }
+/* step label: black, no letter-spacing, proper weight */
+.tut-caption span { color: #000; letter-spacing: 0; text-transform: none; font-size: 19px; -webkit-text-stroke: .03em currentColor; margin-bottom: 6px; }
