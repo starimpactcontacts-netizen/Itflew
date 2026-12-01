@@ -51,7 +51,7 @@ export default function CartDrawer() {
               </div>
               <div className="bag-info">
                 <p className="bag-name">{ITR.name}</p>
-                <p className="bag-sub">Small reel, one thread, endless tricks</p>
+                <p className="bag-sub">Buy 1, Get 3 · {qty * 3} reels included</p>
                 <div className="bag-row">
                   <div className="bag-ctrl">
                     <div className="bag-qty" aria-label="Quantity">

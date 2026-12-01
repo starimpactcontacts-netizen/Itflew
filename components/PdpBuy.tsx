@@ -62,6 +62,10 @@ export default function PdpBuy() {
       <h1 className="dr-name">{ITR.name}</h1>
       <p className="dr-sub">Small reel, one thread, endless tricks</p>
       <p className="dr-stock"><i aria-hidden />In stock · Ships within 48 hours</p>
+      <div className="dr-offer">
+        <strong>Buy 1, Get 3</strong>
+        <span>Every Fly Thread ships with 2 extra reels, free. {qty > 1 ? `${qty} ordered = ${qty * 3} reels.` : "3 reels in every order."}</span>
+      </div>
 
       <div className="dr-opts">
         <button className="dr-link" onClick={() => setPick(!pick)} aria-expanded={pick}>

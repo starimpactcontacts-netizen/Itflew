@@ -21,7 +21,7 @@ export async function POST(req: Request) {
           price_data: {
             currency: "usd",
             unit_amount: Math.round(p.subtotal / p.qty),
-            product_data: { name: "Fly Thread", description: "Small reel, one thread, endless tricks", images: [`${SITE}/product/reel-angle-v2.webp`] },
+            product_data: { name: "Fly Thread", description: "Buy 1, Get 3: 3 reels per order unit", images: [`${SITE}/product/reel-angle-v2.webp`] },
           },
         },
       ],

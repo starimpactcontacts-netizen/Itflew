@@ -68,7 +68,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e4e4e4;border-radius:10px;"><tr><td style="padding:16px 20px;">
     <div style="font-family:${FONT};font-size:16px;color:#777;">Order ${esc(o.orderNumber)}</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">
-      ${row(`Fly Thread × ${o.quantity}`, money(o.subtotal))}
+      ${row(`Fly Thread × ${o.quantity} (${o.quantity * 3} reels)`, money(o.subtotal))}
       ${o.discount > 0 ? row(esc(o.discountLabel || "Discount"), `−${money(o.discount)}`) : ""}
       ${row("Shipping", money(o.shipping))}
       <tr><td colspan="2" style="border-top:1px solid #eee;padding-top:2px;font-size:0;line-height:0;">&nbsp;</td></tr>
@@ -110,7 +110,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
     `Thanks, ${first}. Your order is confirmed.`,
     "",
     `Order ${o.orderNumber}`,
-    `Fly Thread × ${o.quantity}: ${money(o.subtotal)}`,
+    `Fly Thread × ${o.quantity} (${o.quantity * 3} reels): ${money(o.subtotal)}`,
     o.discount > 0 ? `${o.discountLabel || "Discount"}: -${money(o.discount)}` : null,
     `Shipping: ${money(o.shipping)}`,
     `Total paid: ${money(o.total)}`,

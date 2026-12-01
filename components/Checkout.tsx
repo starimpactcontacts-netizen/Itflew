@@ -214,7 +214,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
           </div>
           <div className="co-item-info">
             <p className="co-item-name">Fly Thread</p>
-            <p className="co-item-sub">Small reel, one thread, endless tricks</p>
+            <p className="co-item-sub">Buy 1, Get 3 · {qty * 3} reels included</p>
             <p className="co-item-qty">
               Qty: {qty}{" "}
               <button className="co-u" onClick={() => setEditQty(!editQty)}>{editQty ? "done" : "edit"}</button>

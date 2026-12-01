@@ -59,7 +59,7 @@ export async function POST(req: Request) {
         automatic_payment_methods: { enabled: true },
         excluded_payment_method_types: ["paypal", "amazon_pay"],
         receipt_email: email && EMAIL.test(email) ? email : undefined,
-        description: `Fly Thread × ${p.qty}`,
+        description: `Fly Thread × ${p.qty} (Buy 1 Get 3: ${p.qty * 3} reels)`,
         statement_descriptor_suffix: "ITFLEW",
         metadata: { ...metadata, order_number: orderNumber() },
       });

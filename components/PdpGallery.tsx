@@ -133,7 +133,7 @@ export default function PdpGallery() {
           )
         )}
       </div>
-      <span className="pg-new">New</span>
+      <span className="pg-new pg-offer">Buy 1, Get 3</span>
       <button className="pg-zoom" aria-label="Inspect and zoom" onClick={() => setOpen(true)} hidden={SLIDES[i] === "video"}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4">
           <circle cx="10.5" cy="10.5" r="6.5" />
