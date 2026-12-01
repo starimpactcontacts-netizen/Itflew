@@ -1097,3 +1097,5 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tut-arrows button { background: none; border: 0; padding: 2px 4px; color: inherit; display: grid; cursor: pointer; }
 .tut-arrows button:active { transform: scale(.92); }
 .tut-count { font-family: var(--display); font-size: 17px; min-width: 42px; text-align: center; }
+/* tutorial backdrop: hand-drawn clouds instead of plaid */
+.tut-stage::before { background: #233c74 url(/clouds.webp) center / cover no-repeat; filter: none; }
