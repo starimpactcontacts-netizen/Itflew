@@ -1172,3 +1172,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 /* on black: sunburst gaps are black, jacket shot punchier */
 .poster { background: #000; }
 .slide-media img.jacket { filter: contrast(1.35) brightness(1.08); }
+/* Fly Thread card: red and black spiral behind the glove */
+.slide-media .poster { background: #000 url(/spiral.webp) 50% 49% / cover no-repeat; }
+.slide-media .poster .poster-bg { display: none; }
+.slide-media .poster-hand { filter: contrast(1.08) brightness(1.02); }
