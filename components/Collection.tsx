@@ -34,6 +34,38 @@ const SLIDES: Slide[] = [
       />
     ),
   },
+  {
+    key: "fly-ring",
+    name: <>Fly<br />Ring</>,
+    desc: "Move it with your mind. Coming soon.",
+    href: "/#list",
+    media: (
+      <Image
+        className="cover"
+        src="/product/fly-ring-coin.webp"
+        alt="Fly Ring, a magnetic PK ring, making a coin float off the finger"
+        width={1024}
+        height={1024}
+        unoptimized
+      />
+    ),
+  },
+  {
+    key: "fly-ring-wear",
+    name: <>Looks Like<br />Any Ring</>,
+    desc: "Nobody knows it's magnetic.",
+    href: "/#list",
+    media: (
+      <Image
+        className="cover"
+        src="/product/fly-ring-hands.webp"
+        alt="Fly Ring worn on the hand, a plain silver and black band"
+        width={1024}
+        height={1024}
+        unoptimized
+      />
+    ),
+  },
 ];
 
 export default function Collection() {
