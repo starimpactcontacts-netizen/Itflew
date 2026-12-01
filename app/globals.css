@@ -1099,3 +1099,5 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tut-count { font-family: var(--display); font-size: 17px; min-width: 42px; text-align: center; }
 /* tutorial backdrop: hand-drawn clouds instead of plaid */
 .tut-stage::before { background: #233c74 url(/clouds.webp) center / cover no-repeat; filter: none; }
+/* clouds: top row shown whole as cut-outs, no blue above them */
+.tut-stage::before { background: url(/clouds-top.webp) top center / cover no-repeat; height: 80%; }
