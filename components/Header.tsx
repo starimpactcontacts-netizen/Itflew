@@ -25,7 +25,13 @@ export default function Header() {
     const on = () => {
       setScrolled(window.scrollY > 40);
       const f = document.querySelector(".fs");
-      setOverFooter(!!f && f.getBoundingClientRect().top < window.innerHeight);
+      const hh = document.querySelector(".header")?.getBoundingClientRect().height ?? 64;
+      // black header while it sits over a black section (Now Showing), and once the footer is in view
+      const dark = Array.from(document.querySelectorAll<HTMLElement>(".collection")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < hh / 2 && r.bottom > hh / 2;
+      });
+      setOverFooter(dark || (!!f && f.getBoundingClientRect().top < window.innerHeight));
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
