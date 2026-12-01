@@ -1101,3 +1101,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tut-stage::before { background: #233c74 url(/clouds.webp) center / cover no-repeat; filter: none; }
 /* clouds: top row shown whole as cut-outs, no blue above them */
 .tut-stage::before { background: url(/clouds-top.webp) top center / cover no-repeat; height: 80%; }
+/* arrows only: no pill, no numbers, white on the clouds */
+.tut-arrows { background: none; border: 0; padding: 0; gap: 64px; color: #fff; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .35)); }
+.tut-arrows { gap: 80px; margin-top: 24px; filter: drop-shadow(0 2px 8px rgba(8, 18, 40, .7)); }
+.tut-arrows svg { width: 58px; height: 40px; }
