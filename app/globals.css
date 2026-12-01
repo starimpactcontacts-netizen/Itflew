@@ -1161,3 +1161,11 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 /* first row: blue diamonds rise out of white, no cream triangles along the top edge */
 .tut-stage::before { background: url(/harlequin-top.svg) center top / 60px 40px repeat-x, url(/harlequin.svg) center top / 60px 80px repeat !important; }
 @media (min-width: 900px) { .tut-stage::before { background: url(/harlequin-top.svg) center top / 84px 56px repeat-x, url(/harlequin.svg) center top / 84px 112px repeat !important; } }
+
+/* Now Showing: black, Rabanne-style */
+.collection, .collection-head, .collection-body { background: #000 !important; color: #fff !important; }
+.collection .shop-all { color: #fff; border-color: #fff; }
+.collection .pager, .collection .slide-name, .collection .slide-price { color: #fff; }
+.collection .slide-desc { color: rgba(255, 255, 255, .7); }
+.collection .rail-progress { background: rgba(255, 255, 255, .25); }
+.collection .rail-thumb { background: #fff; }
