@@ -1112,3 +1112,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 /* clouds span the whole tutorial: top clouds meet the section above, cloud bank closes it */
 .tutorial { background: url(/clouds-v2-top.webp) top center / 100% auto no-repeat, url(/clouds-v2-bottom.webp) bottom center / 100% auto no-repeat, #fff; }
 .tut-stage::before { display: none; }
+/* blend the torn paper above into the clouds: paper colour fading down over the cloud tops */
+.tutorial { position: relative; }
+
+.tutorial > * { position: relative; z-index: 1; }
+.collection { background-color: #fff; }
