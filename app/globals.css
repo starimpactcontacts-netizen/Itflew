@@ -1123,3 +1123,26 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 /* only the seam line is softened: a thin band straddling the join, paper colour to cloud colour */
 .tutorial::before { content: ""; position: absolute; left: 0; right: 0; top: -6.25vw; height: 12.5vw; background: url(/seam-band.webp) center / 100% 100% no-repeat; pointer-events: none; z-index: 0; }
 .tutorial { overflow: visible; overflow-x: clip; }
+
+/* ---- Cohesion pass: no torn paper, no clouds. White page, harlequin tiles, stipple hand ---- */
+.collection { position: relative; overflow: hidden; background: #fff !important; background-image: none !important; }
+.collection-head { padding-top: 56px !important; position: relative; z-index: 1; }
+.collection-body { padding-bottom: 64px !important; position: relative; z-index: 1; }
+.collection-hand { position: absolute; right: 0; top: 10px; width: 46vw; max-width: 420px; height: auto; pointer-events: none; z-index: 0; }
+@media (min-width: 900px) { .collection-head { padding-top: 72px !important; } .collection-hand { width: 30vw; top: 24px; } }
+
+.tutorial { background: #fff !important; overflow: hidden !important; }
+.tutorial::before { content: none !important; }
+.tut-stage::before { display: block !important; content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 72%; filter: none !important;
+  background: url(/harlequin.svg) center top / 60px 80px repeat !important; }
+@media (min-width: 900px) { .tut-stage::before { background-size: 84px 112px !important; } }
+.tut-arrows { color: #000; filter: none; }
+.tut-arrows button { background: #fff; border-radius: 50%; width: 56px; height: 56px; place-items: center; }
+.tut-arrows svg { width: 34px; height: 24px; }
+/* hand reaches in above the title, clear of the pager */
+.collection-hand { top: 28px; width: 54vw; }
+.collection-head { padding-top: calc(54vw * 0.885 + 44px) !important; }
+@media (min-width: 900px) {
+  .collection-hand { top: 40px; width: 34vw; max-width: 520px; }
+  .collection-head { padding-top: calc(min(34vw, 520px) * 0.885 + 64px) !important; }
+}
