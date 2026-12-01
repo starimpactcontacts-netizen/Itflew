@@ -81,12 +81,7 @@ export default function Home() {
       {/* EMBLEM: open cage, the bird is out */}
       <section className="emblem">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="emblem-stage">
-          <img src="/emblem-black.svg" alt="" width={72} height={68} className="emblem-mark" />
-          {/* the hand that just let the bird go */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hand-reach.webp" alt="" aria-hidden className="emblem-hand" width={712} height={556} />
-        </div>
+        <img src="/emblem-black.svg" alt="" width={72} height={68} className="emblem-mark" />
         <p className="emblem-line">Make anything fly.<br />No magic skills needed.</p>
         <Link href="/products/fly-thread" className="emblem-link">Discover</Link>
       </section>
