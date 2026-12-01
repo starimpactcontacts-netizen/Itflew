@@ -1121,5 +1121,5 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 /* seam: cloud strip overlaps the bottom of the torn paper and melts into it (no white band) */
 .tutorial { background: url(/clouds-v2-top.webp) top center / 100% auto no-repeat, url(/clouds-v2-bottom.webp) bottom center / 100% auto no-repeat, #fff; position: relative; z-index: 2; }
 /* only the seam line is softened: a thin band straddling the join, paper colour to cloud colour */
-.tutorial::before { content: ""; position: absolute; left: 0; right: 0; top: -1.4vw; height: 2.8vw; background: url(/seam-band.webp) center / 100% 100% no-repeat; pointer-events: none; z-index: 0; }
+.tutorial::before { content: ""; position: absolute; left: 0; right: 0; top: -6.25vw; height: 12.5vw; background: url(/seam-band.webp) center / 100% 100% no-repeat; pointer-events: none; z-index: 0; }
 .tutorial { overflow: visible; overflow-x: clip; }
