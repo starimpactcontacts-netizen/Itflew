@@ -1158,3 +1158,6 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 /* centre the cage + hand pair as one group */
 .emblem-stage { transform: translateX(-60px); }
 @media (min-width: 900px) { .emblem-stage { transform: translateX(-70px); } }
+/* first row: blue diamonds rise out of white, no cream triangles along the top edge */
+.tut-stage::before { background: url(/harlequin-top.svg) center top / 60px 40px repeat-x, url(/harlequin.svg) center top / 60px 80px repeat !important; }
+@media (min-width: 900px) { .tut-stage::before { background: url(/harlequin-top.svg) center top / 84px 56px repeat-x, url(/harlequin.svg) center top / 84px 112px repeat !important; } }
