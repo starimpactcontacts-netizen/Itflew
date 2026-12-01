@@ -1176,3 +1176,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .slide-media .poster { background: #000 url(/spiral.webp) 50% 49% / cover no-repeat; }
 .slide-media .poster .poster-bg { display: none; }
 .slide-media .poster-hand { filter: contrast(1.08) brightness(1.02); }
+/* glove sits lower, wrist fades into the dark, soft shadow so it sits in the spiral */
+.slide-media .poster-hand { bottom: -16%; height: 92%; filter: contrast(1.08) brightness(1.02) drop-shadow(0 10px 18px rgba(0, 0, 0, .55)); }
+.slide-media .poster::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 2; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0)); }
