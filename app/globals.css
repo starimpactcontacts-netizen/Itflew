@@ -1109,3 +1109,6 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tut-stage::before { top: 0; height: auto; background: #fff url(/clouds-v2.webp) center bottom / cover no-repeat; }
 .tut-arrows { color: #000; filter: none; }
 .tut-stage::before { background-size: 100% auto; background-position: center bottom; }
+/* clouds span the whole tutorial: top clouds meet the section above, cloud bank closes it */
+.tutorial { background: url(/clouds-v2-top.webp) top center / 100% auto no-repeat, url(/clouds-v2-bottom.webp) bottom center / 100% auto no-repeat, #fff; }
+.tut-stage::before { display: none; }
