@@ -1146,3 +1146,15 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   .collection-hand { top: 40px; width: 34vw; max-width: 520px; }
   .collection-head { padding-top: calc(min(34vw, 520px) * 0.885 + 64px) !important; }
 }
+/* hand moved: reaches in toward the open cage, fingertips just past the bird */
+.collection-hand { display: none; }
+.collection-head { padding-top: 56px !important; }
+@media (min-width: 900px) { .collection-head { padding-top: 72px !important; } }
+.emblem { overflow: hidden; }
+.emblem-stage { position: relative; width: max-content; margin: 0 auto; }
+.emblem-hand { position: absolute; top: 50%; left: calc(100% + 6px); width: min(46vw, 300px); height: auto; transform: translate(-4.8%, -63.5%); pointer-events: none; }
+.emblem-hand { max-width: none; width: 128px; }
+@media (min-width: 900px) { .emblem-hand { width: 150px; } }
+/* centre the cage + hand pair as one group */
+.emblem-stage { transform: translateX(-60px); }
+@media (min-width: 900px) { .emblem-stage { transform: translateX(-70px); } }

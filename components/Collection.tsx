@@ -76,8 +76,6 @@ export default function Collection() {
 
   return (
     <section className="collection">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/hand-reach.webp" alt="" aria-hidden className="collection-hand" width={628} height={556} />
       <div className="collection-head">
         <h2 className="display collection-title">Now Showing</h2>
         <div className="collection-bar">
