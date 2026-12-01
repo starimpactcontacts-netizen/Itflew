@@ -1105,3 +1105,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tut-arrows { background: none; border: 0; padding: 0; gap: 64px; color: #fff; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .35)); }
 .tut-arrows { gap: 80px; margin-top: 24px; filter: drop-shadow(0 2px 8px rgba(8, 18, 40, .7)); }
 .tut-arrows svg { width: 58px; height: 40px; }
+/* tutorial backdrop v2: hand-drawn clouds on white, full stage */
+.tut-stage::before { top: 0; height: auto; background: #fff url(/clouds-v2.webp) center bottom / cover no-repeat; }
+.tut-arrows { color: #000; filter: none; }
+.tut-stage::before { background-size: 100% auto; background-position: center bottom; }
