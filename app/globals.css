@@ -1169,3 +1169,6 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .collection .slide-desc { color: rgba(255, 255, 255, .7); }
 .collection .rail-progress { background: rgba(255, 255, 255, .25); }
 .collection .rail-thumb { background: #fff; }
+/* on black: sunburst gaps are black, jacket shot punchier */
+.poster { background: #000; }
+.slide-media img.jacket { filter: contrast(1.35) brightness(1.08); }

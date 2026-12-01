@@ -7,7 +7,7 @@ const CY = 330; // burst centre sits just above the reel
 const R = 1200;
 
 // storm blues and icy whites from the hero art
-const COLORS = ["#a3605b", "#f6f3ee", "#5b6b86", "#f6f3ee"];
+const COLORS = ["#a3605b", "#000000", "#5b6b86", "#000000"];
 
 function rays() {
   const step = (Math.PI * 2) / RAYS;
@@ -35,7 +35,7 @@ export default function Poster({ priority = false, className = "" }: { priority?
           </filter>
         </defs>
         <g className="poster-rays">{rays()}</g>
-        <rect width="600" height="750" fill="url(#glow)" />
+        
         <rect width="600" height="750" filter="url(#wear)" opacity="0" />
       </svg>
       <Image
