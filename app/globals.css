@@ -1117,3 +1117,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 
 .tutorial > * { position: relative; z-index: 1; }
 .collection { background-color: #fff; }
+
+/* seam: cloud strip overlaps the bottom of the torn paper and melts into it (no white band) */
+.tutorial { background: url(/clouds-v2-bottom.webp) bottom center / 100% auto no-repeat, #fff; position: relative; z-index: 2; }
+.tutorial::before { content: ""; position: absolute; left: 0; right: 0; top: -8.4vw; aspect-ratio: 2400 / 720; background: url(/clouds-v2-top.webp) top center / 100% 100% no-repeat; pointer-events: none; z-index: 0; }
+.tutorial { overflow: visible; overflow-x: clip; }
