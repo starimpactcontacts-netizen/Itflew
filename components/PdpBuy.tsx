@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 import { useDelivery } from "./useDelivery";
@@ -50,10 +49,10 @@ export default function PdpBuy({
   wishKey = "itflew-wish-itr",
 }: BuyProps) {
   const product = CATALOG[slug];
-  const { add, setItem } = useCart();
-  const router = useRouter();
+  const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [pick, setPick] = useState(false);
+  const [descOpen, setDescOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const [sticky, setSticky] = useState(false);
   const addRef = useRef<HTMLButtonElement>(null);
@@ -80,9 +79,16 @@ export default function PdpBuy({
 
   return (
     <div className="dr">
+      <div className="dr-top">
+        <span className="dr-kicker">New</span>
+        <button className={`dr-heart-top${saved ? " on" : ""}`} onClick={toggleSave} aria-pressed={saved} aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+        </button>
+      </div>
       <h1 className="dr-name">{product.name}</h1>
+      <p className="dr-price">{formatPrice(product.price)}</p>
       <p className="dr-sub">{sub}</p>
-      <p className="dr-stock"><i aria-hidden />In stock · Ships within 48 hours</p>
+
       <div className="dr-offer">
         <strong>{offer.title}</strong>
         <span>{offer.lead} {qty > 1 ? `${qty} ordered = ${qty * offer.per} ${offer.unit}.` : `${offer.per} ${offer.unit} in every order.`}</span>
@@ -109,41 +115,29 @@ export default function PdpBuy({
         </div>
       )}
 
-      <div className="dr-pay" aria-label="Accepted payment methods">
-        <span className="pm pm-apple"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.8 1.2-2 1.1-3.2-1 0-2.3.7-3 1.5-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z" /></svg>Pay</span>
-        <span className="pm pm-visa">VISA</span>
-        <span className="pm pm-mc" aria-label="Mastercard"><i /><i /></span>
-        <span className="pm pm-box">AMEX</span>
-        <span className="pm pm-box">DISCOVER</span>
-      </div>
-
-      <button ref={addRef} className="dr-add" onClick={() => add(qty, product.slug)}>
-        <span>Add to cart</span>
-        <span>{formatPrice(product.price * qty)}</span>
+      <button ref={addRef} className="dr-add dr-pill" onClick={() => add(qty, product.slug)}>
+        Add to cart{qty > 1 ? ` · ${formatPrice(product.price * qty)}` : ""}
       </button>
-      <div className="dr-row2">
-        <button className="dr-express" onClick={() => { setItem(product.slug, qty); router.push("/checkout"); }}>Express payment</button>
-        <button className={`dr-heart${saved ? " on" : ""}`} onClick={toggleSave} aria-pressed={saved} aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
-        </button>
-      </div>
+      <button className="dr-advisor" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>Questions? Chat with us</button>
+      <p className="dr-ship"><i aria-hidden />In stock · Ships within 48 hours · 30-day returns.</p>
 
       <div className={`dr-sticky${sticky ? " show" : ""}`} aria-hidden={!sticky}>
-        <button className="dr-add" onClick={() => add(qty, product.slug)} tabIndex={sticky ? 0 : -1}>
-          <span>Add to cart</span>
-          <span>{formatPrice(product.price * qty)}</span>
+        <button className="dr-add dr-pill" onClick={() => add(qty, product.slug)} tabIndex={sticky ? 0 : -1}>
+          Add to cart · {formatPrice(product.price * qty)}
         </button>
       </div>
 
       <div className="dr-desc">
-        <h2>Description</h2>
-        <p className="open">
+        <p className={descOpen ? "open" : ""}>
           {product.blurb}
           {more}
         </p>
-        <ul className="dr-details">
-          {product.details.map((d) => <li key={d}>{d}</li>)}
-        </ul>
+        {descOpen && (
+          <ul className="dr-details">
+            {product.details.map((d) => <li key={d}>{d}</li>)}
+          </ul>
+        )}
+        <button className="dr-more" onClick={() => setDescOpen(!descOpen)}>{descOpen ? "See less" : "See more"}</button>
       </div>
 
       <ul className="dr-rows">

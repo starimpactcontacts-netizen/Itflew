@@ -122,7 +122,7 @@ export default function RingStory() {
         </dl>
       </section>
 
-      <section className="ps-sec">
+      <section className="ps-sec" id="faq">
         <h2 className="ps-h2">Before you buy</h2>
         <div className="ps-faq">
           {FAQ.map(([q, a], i) => (

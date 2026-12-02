@@ -19,7 +19,7 @@ export default function Privacy() {
       <p>To process and deliver orders, send receipts and order updates, answer your messages, send marketing emails you&apos;ve asked for, prevent fraud, and improve the site. We don&apos;t sell your personal information.</p>
       <h2>Who we share it with</h2>
       <p>Only the services that help us run the store: Stripe (payments), Supabase (database), Vercel (hosting and, with consent, analytics), and our shipping carriers. Each processes data on our behalf.</p>
-      <h2>Cookies</h2>
+      <h2 id="cookies">Cookies</h2>
       <p>Necessary cookies keep your bag and preferences working. Analytics cookies are only used if you choose &ldquo;Accept all&rdquo;. You can change your choice by clearing this site&apos;s data in your browser.</p>
       <h2>Your rights</h2>
       <p>You can ask for a copy of your data, ask us to correct or delete it, or unsubscribe from marketing at any time. Email <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.</p>
