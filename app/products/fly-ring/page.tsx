@@ -7,7 +7,7 @@ import { RING } from "@/lib/products";
 export const metadata: Metadata = {
   title: { absolute: "Fly Ring – Magnetic PK Ring | It Flew!" },
   description:
-    "Fly Ring by It Flew!: a magnetic PK ring that looks like any band. Slide coins, spin pens and move keys with nothing touching. All 3 sizes in every order. $19, ships within 48 hours.",
+    "Fly Ring by It Flew!: a magnetic PK ring that looks like any band. Slide coins, spin pens and move keys with nothing touching. All 3 sizes in every order. $29, ships within 48 hours.",
   alternates: { canonical: "/products/fly-ring" },
   openGraph: {
     title: "Fly Ring – Magnetic PK Ring | It Flew!",
