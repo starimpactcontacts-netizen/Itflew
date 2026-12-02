@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe/server";
 import { admin } from "@/lib/supabase/admin";
+import { decodeItems } from "@/lib/cart";
 
 export type Order = {
   order_number: string;
@@ -9,6 +10,7 @@ export type Order = {
   email: string;
   status: string;
   quantity: number;
+  items: Record<string, number> | null;
   amount_total: number;
   currency: string;
   carrier: string | null;
@@ -21,7 +23,7 @@ export type Order = {
   confirmation_sent_at: string | null;
 };
 
-const PRODUCTS = ["fly-thread", "levitation-pod", "invisible-thread"];
+const PRODUCTS = ["itflew", "fly-thread", "levitation-pod", "invisible-thread"];
 
 // Every paid It Flew! payment in Stripe (the account is shared with other stores, so filter by product).
 async function stripePaid(): Promise<Stripe.PaymentIntent[]> {
@@ -74,6 +76,7 @@ export async function loadOrders(): Promise<{ orders: Order[]; stripeOk: boolean
           email: email.toLowerCase(),
           status: "processing",
           quantity: Number(pi.metadata.qty) || 1,
+          items: decodeItems(pi.metadata.items, Number(pi.metadata.qty) || 1),
           amount_total: pi.amount_received || pi.amount,
           currency: pi.currency,
           payment_intent: pi.id,
@@ -88,7 +91,7 @@ export async function loadOrders(): Promise<{ orders: Order[]; stripeOk: boolean
 
   const { data } = await db
     .from("orders")
-    .select("order_number,payment_intent,email,status,quantity,amount_total,currency,carrier,tracking_number,tracking_url,shipping,created_at,shipped_at,heard_from,confirmation_sent_at")
+    .select("order_number,payment_intent,email,status,quantity,items,amount_total,currency,carrier,tracking_number,tracking_url,shipping,created_at,shipped_at,heard_from,confirmation_sent_at")
     .not("payment_intent", "is", null)
     .order("created_at", { ascending: false })
     .limit(1000);

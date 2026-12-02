@@ -14,7 +14,8 @@ import {
   useStripe,
 } from "@stripe/react-stripe-js";
 import { useCart } from "./CartProvider";
-import { formatPrice } from "@/lib/products";
+import { CATALOG, formatPrice } from "@/lib/products";
+import { encodeItems, type CartItems } from "@/lib/cart";
 
 type Intent = {
   id: string;
@@ -22,6 +23,7 @@ type Intent = {
   publishableKey: string;
   orderNumber: string;
   qty: number;
+  items?: CartItems;
   subtotal: number;
   discount: number;
   discountPercent?: number;
@@ -56,7 +58,7 @@ async function callIntent(body: object): Promise<Intent> {
 }
 
 export default function Checkout() {
-  const { qty } = useCart();
+  const { qty, items } = useCart();
   const [intent, setIntent] = useState<Intent | null>(null);
   const [stripeP, setStripeP] = useState<Promise<StripeJs | null> | null>(null);
   const [failed, setFailed] = useState("");
@@ -65,9 +67,9 @@ export default function Checkout() {
   useEffect(() => {
     if (qty < 1 || started.current) return;
     started.current = true;
-    callIntent({ qty }).then(async (i) => {
+    callIntent({ items }).then(async (i) => {
       if ((i as unknown as { hosted?: boolean }).hosted) {
-        const r = await fetch("/api/checkout/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ qty }) });
+        const r = await fetch("/api/checkout/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
         const d = (await r.json()) as { url?: string; error?: string };
         if (d.url) return window.location.assign(d.url);
         return setFailed(d.error ?? "Checkout is unavailable right now.");
@@ -76,13 +78,13 @@ export default function Checkout() {
       setIntent(i);
       setStripeP(loadStripe(i.publishableKey));
     }, () => setFailed("Checkout is unavailable right now."));
-  }, [qty]);
+  }, [qty]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (qty < 1 && !intent)
     return (
       <div className="co-empty">
         <p>Your bag is empty.</p>
-        <Link href="/products/fly-thread" className="co-primary"><span>Shop Fly Thread</span><span>›</span></Link>
+        <Link href="/#now-showing" className="co-primary"><span>Shop It Flew!</span><span>›</span></Link>
       </div>
     );
   if (failed) return <p className="co-error" role="alert">{failed}</p>;
@@ -124,10 +126,10 @@ function Acc({ icon, title, open, children }: { icon: React.ReactNode; title: st
 function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) => void }) {
   const stripe = useStripe();
   const elements = useElements();
-  const { qty, setQty } = useCart();
+  const { qty, items, setItem } = useCart();
   const [step, setStep] = useState<"review" | "details">("review");
   const delivery = useDelivery();
-  const [editQty, setEditQty] = useState(false);
+  const [editQty, setEditQty] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [codeOpen, setCodeOpen] = useState(false);
@@ -138,20 +140,20 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const top = useRef<HTMLDivElement>(null);
 
   const refresh = useCallback(
-    async (next: { qty?: number; email?: string; promo?: string }) => {
+    async (next: { items?: CartItems; email?: string; promo?: string }) => {
       const promo = next.promo ?? intent.promo ?? "";
-      const i = await callIntent({ id: intent.id, qty: next.qty ?? qty, email: next.email ?? email, promo });
+      const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo });
       if (i.error) return setMsg(i.error);
       setIntent({ ...intent, ...i, clientSecret: intent.clientSecret });
       await (elements as StripeElements | null)?.fetchUpdates();
       return i;
     },
-    [intent, qty, email, elements, setIntent]
+    [intent, items, email, elements, setIntent]
   );
 
   useEffect(() => {
-    if (qty >= 1 && qty !== intent.qty) refresh({ qty });
-  }, [qty]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (qty >= 1 && encodeItems(items) !== encodeItems(intent.items ?? {})) refresh({ items });
+  }, [items]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const returnUrl = () => `${window.location.origin}/checkout/success`;
 
@@ -181,7 +183,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
     return (
       <div className="co-empty">
         <p>Your bag is empty.</p>
-        <Link href="/products/fly-thread" className="co-primary"><span>Shop Fly Thread</span><span>›</span></Link>
+        <Link href="/#now-showing" className="co-primary"><span>Shop It Flew!</span><span>›</span></Link>
       </div>
     );
 
@@ -207,31 +209,37 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
           <h2>Order Summary</h2>
           <span>{qty} {qty === 1 ? "product" : "products"}</span>
         </div>
-        <div className="co-item">
-          <div className="co-item-img">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/product/reel-angle-v2.webp" alt="Fly Thread" />
-          </div>
-          <div className="co-item-info">
-            <p className="co-item-name">Fly Thread</p>
-            <p className="co-item-sub">Buy 1, Get 3 · {qty * 3} reels included</p>
-            <p className="co-item-qty">
-              Qty: {qty}{" "}
-              <button className="co-u" onClick={() => setEditQty(!editQty)}>{editQty ? "done" : "edit"}</button>
-            </p>
-            {editQty && (
-              <div className="co-qty-pick">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} className={n === qty ? "on" : ""} onClick={() => { setQty(n); setEditQty(false); }}>{n}</button>
-                ))}
+        {Object.entries(items).map(([slug, n]) => {
+          const p = CATALOG[slug];
+          if (!p) return null;
+          return (
+            <div className="co-item" key={slug}>
+              <div className="co-item-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image} alt={p.name} />
               </div>
-            )}
-            <div className="co-item-foot">
-              <button className="co-u co-muted" onClick={() => setQty(0)}>Remove</button>
-              <span>{money(intent.subtotal)}</span>
+              <div className="co-item-info">
+                <p className="co-item-name">{p.name}</p>
+                <p className="co-item-sub">{p.bagNote(n)}</p>
+                <p className="co-item-qty">
+                  Qty: {n}{" "}
+                  <button className="co-u" onClick={() => setEditQty(editQty === slug ? null : slug)}>{editQty === slug ? "done" : "edit"}</button>
+                </p>
+                {editQty === slug && (
+                  <div className="co-qty-pick">
+                    {[1, 2, 3, 4, 5].map((k) => (
+                      <button key={k} className={k === n ? "on" : ""} onClick={() => { setItem(slug, k); setEditQty(null); }}>{k}</button>
+                    ))}
+                  </div>
+                )}
+                <div className="co-item-foot">
+                  <button className="co-u co-muted" onClick={() => setItem(slug, 0)}>Remove</button>
+                  <span>{money(Math.round(p.price * 100) * n)}</span>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          );
+        })}
       </section>
 
       {step === "review" ? (
@@ -382,7 +390,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             title="Free returns within 30 days"
             icon={<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden><rect x="4" y="5" width="16" height="15" rx="1" /><path d="M4 9h16M9 3v4M15 3v4" /></svg>}
           >
-            <p>Return unused reels within 30 days for a full refund. <Link href="/shipping-returns">Shipping &amp; Returns</Link></p>
+            <p>Return unused items within 30 days for a full refund. <Link href="/shipping-returns">Shipping &amp; Returns</Link></p>
           </Acc>
         </div>
       </section>

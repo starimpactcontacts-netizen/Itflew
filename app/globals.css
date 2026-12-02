@@ -1188,3 +1188,10 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .dr-offer { margin-top: 18px; padding: 14px 16px; border: 1px solid #000; border-radius: 8px; display: grid; gap: 4px; }
 .dr-offer strong { font-family: var(--display); font-weight: 400; font-size: 20px; color: #000; }
 .dr-offer span { font-size: 15px; color: #444; line-height: 1.4; }
+
+/* Fly Ring: text-only steps on the dark band */
+.ring-steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 22px; }
+.ring-steps li { border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 18px; }
+.ring-steps h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 6.4vw, 32px); }
+.ring-steps p { margin: 0; color: #d6d6d6; font-size: clamp(16px, 4.3vw, 18px); line-height: 1.5; }
+@media (min-width: 900px) { .ring-how { display: block; } .ring-steps { grid-template-columns: repeat(3, 1fr); gap: 40px; } }

@@ -1,30 +1,30 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe/server";
 import { priceFor, SHIPPING_CENTS } from "@/lib/pricing";
+import { encodeItems, itemsLabel, type CartItems } from "@/lib/cart";
+import { CATALOG } from "@/lib/products";
 
-const SITE = "https://itflew.vercel.app";
+const SITE = "https://itflew.com";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
 // Stripe-hosted checkout (used until a publishable key is configured).
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { qty?: number };
-    const p = priceFor(Number(body.qty) || 1, false);
+    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number };
+    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, false);
     const orderNumber = "IF" + Math.floor(100000 + Math.random() * 900000);
-    const meta = { product: "fly-thread", qty: String(p.qty), order_number: orderNumber };
+    const meta = { product: "itflew", qty: String(p.qty), items: encodeItems(p.items), order_number: orderNumber };
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       excluded_payment_method_types: ["paypal", "amazon_pay"],
-      line_items: [
-        {
-          quantity: p.qty,
-          price_data: {
-            currency: "usd",
-            unit_amount: Math.round(p.subtotal / p.qty),
-            product_data: { name: "Fly Thread", description: "Buy 1, Get 3: 3 reels per order unit", images: [`${SITE}/product/reel-angle-v2.webp`] },
-          },
+      line_items: p.lines.map((l) => ({
+        quantity: l.qty,
+        price_data: {
+          currency: "usd",
+          unit_amount: Math.round(CATALOG[l.slug].price * 100),
+          product_data: { name: CATALOG[l.slug].name, description: CATALOG[l.slug].bagNote(1), images: [`${SITE}${CATALOG[l.slug].image}`] },
         },
-      ],
+      })),
       shipping_address_collection: { allowed_countries: [...SHIP_COUNTRIES] },
       shipping_options: [
         {
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       ],
       allow_promotion_codes: true,
       metadata: meta,
-      payment_intent_data: { metadata: meta, description: `Fly Thread × ${p.qty}`, statement_descriptor_suffix: "ITFLEW" },
+      payment_intent_data: { metadata: meta, description: itemsLabel(p.items), statement_descriptor_suffix: "ITFLEW" },
       branding_settings: {
         display_name: "IT FLEW!",
         background_color: "#ffffff",

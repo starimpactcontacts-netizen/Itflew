@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Poster from "./Poster";
 import AddToCart from "./AddToCart";
-import { ITR, formatPrice } from "@/lib/products";
+import { ITR, RING, formatPrice } from "@/lib/products";
 
 type Slide = { key: string; tag?: string; name: React.ReactNode; desc: string; price?: number; href: string; media: React.ReactNode };
 
@@ -37,8 +37,9 @@ const SLIDES: Slide[] = [
   {
     key: "fly-ring",
     name: <>Fly<br />Ring</>,
-    desc: "Move it with your mind. Coming soon.",
-    href: "/#list",
+    desc: "Move it with your mind.",
+    price: RING.price,
+    href: "/products/fly-ring",
     media: (
       <Image
         className="cover"
@@ -54,7 +55,7 @@ const SLIDES: Slide[] = [
     key: "fly-ring-wear",
     name: <>Looks Like<br />Any Ring</>,
     desc: "Nobody knows it's magnetic.",
-    href: "/#list",
+    href: "/products/fly-ring",
     media: (
       <Image
         className="cover"
@@ -107,7 +108,7 @@ export default function Collection() {
   };
 
   return (
-    <section className="collection">
+    <section className="collection" id="now-showing">
       <div className="collection-head">
         <h2 className="display collection-title">Now Showing</h2>
         <div className="collection-bar">

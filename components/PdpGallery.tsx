@@ -5,16 +5,18 @@ import { useEffect, useRef, useState } from "react";
 import Inspector from "./Inspector";
 
 // Product photos: 3:4, subject centred, 2x super-resolved (see public/product).
-const SHOTS = [
+type Shot = { src: string; alt: string; w: number; h: number; bg: string };
+
+const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-angle-v2.webp", alt: "Fly Thread at an angle, clip underneath", w: 1896, h: 2528, bg: "linear-gradient(90deg,#dddddd,#dddddd)" },
   { src: "/product/reel-front-v2.webp", alt: "Fly Thread, front view with clip", w: 1896, h: 2528, bg: "linear-gradient(90deg,#e2e2e2 50%,#eceaea 50%)" },
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
-// the tutorial clip sits second in the gallery so it's seen right away
-const SLIDES: (typeof SHOTS[number] | "video")[] = [SHOTS[0], "video", SHOTS[1], SHOTS[2]];
-
-export default function PdpGallery() {
+export default function PdpGallery({ shots = THREAD_SHOTS, video = true, badge = "Buy 1, Get 3" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
+  const SHOTS = shots;
+  // the tutorial clip sits second in the gallery so it's seen right away
+  const SLIDES: (Shot | "video")[] = video ? [SHOTS[0], "video", ...SHOTS.slice(1)] : SHOTS;
   const vid = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -29,11 +31,11 @@ export default function PdpGallery() {
     const on = () => setI(Math.round(el.scrollLeft / el.clientWidth));
     // deep link from the home page cards, e.g. ?view=jacket
     const view = new URLSearchParams(window.location.search).get("view");
-    const target = view === "jacket" ? SLIDES.indexOf(SHOTS[2]) : view === "video" ? SLIDES.indexOf("video") : -1;
+    const target = view === "jacket" && SHOTS[2] ? SLIDES.indexOf(SHOTS[2]) : view === "video" ? SLIDES.indexOf("video") : -1;
     if (target > 0) requestAnimationFrame(() => { el.scrollTo({ left: target * el.clientWidth }); setI(target); });
     el.addEventListener("scroll", on, { passive: true });
     return () => el.removeEventListener("scroll", on);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const show = () => {
@@ -133,7 +135,7 @@ export default function PdpGallery() {
           )
         )}
       </div>
-      <span className="pg-new pg-offer">Buy 1, Get 3</span>
+      {badge && <span className="pg-new pg-offer">{badge}</span>}
       <button className="pg-zoom" aria-label="Inspect and zoom" onClick={() => setOpen(true)} hidden={SLIDES[i] === "video"}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4">
           <circle cx="10.5" cy="10.5" r="6.5" />
@@ -146,7 +148,7 @@ export default function PdpGallery() {
       <div className="pg-bar" aria-hidden>
         <span style={{ width: `${100 / SLIDES.length}%`, left: `${(i * 100) / SLIDES.length}%` }} />
       </div>
-      {open && <Inspector images={SHOTS} start={Math.max(0, SHOTS.indexOf(SLIDES[i] as typeof SHOTS[number]))} onClose={() => setOpen(false)} />}
+      {open && <Inspector images={SHOTS} start={Math.max(0, SHOTS.indexOf(SLIDES[i] as Shot))} onClose={() => setOpen(false)} />}
     </div>
   );
 }

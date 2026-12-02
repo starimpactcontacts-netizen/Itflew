@@ -4,6 +4,7 @@ import { createClient as createAdmin } from "@supabase/supabase-js";
 import { stripe, webhookSecret } from "@/lib/stripe/server";
 import { SUPABASE_URL } from "@/lib/supabase/config";
 import { sendOrderConfirmation } from "@/lib/email/send";
+import { decodeItems } from "@/lib/cart";
 
 export const runtime = "nodejs";
 
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
     // always read the live PaymentIntent from Stripe
     const pi = await stripe().paymentIntents.retrieve((event.data.object as Stripe.PaymentIntent).id);
     // the Stripe account is shared with other stores: only record It Flew! orders
-    if (!["fly-thread", "levitation-pod", "invisible-thread"].includes(pi.metadata.product ?? "")) return NextResponse.json({ received: true, ignored: true });
+    if (!["itflew", "fly-thread", "levitation-pod", "invisible-thread"].includes(pi.metadata.product ?? "")) return NextResponse.json({ received: true, ignored: true });
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
     if (!serviceKey) {
       console.error("webhook: SUPABASE_SERVICE_ROLE_KEY not set, order not saved", pi.id);
@@ -59,6 +60,7 @@ export async function POST(req: Request) {
         email: email.toLowerCase(),
         status: "processing",
         quantity: Number(pi.metadata.qty) || 1,
+        items: decodeItems(pi.metadata.items, Number(pi.metadata.qty) || 1),
         amount_total: pi.amount_received || pi.amount,
         currency: pi.currency,
         payment_intent: pi.id,
@@ -73,7 +75,7 @@ export async function POST(req: Request) {
     await sendOrderConfirmation(db, pi.id, email.toLowerCase(), {
       orderNumber: pi.metadata.order_number ?? pi.id,
       name: (shipping as { name?: string } | null)?.name ?? null,
-      quantity: Number(pi.metadata.qty) || 1,
+      items: decodeItems(pi.metadata.items, Number(pi.metadata.qty) || 1),
       total: pi.amount_received || pi.amount,
       address: (shipping as { address?: Record<string, string | null> } | null)?.address ?? null,
       createdAt: new Date(pi.created * 1000),

@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 const SAMPLE = {
   orderNumber: "IF000000",
   name: "Alex Sample",
-  quantity: 1,
-  total: 2600,
+  items: { "fly-thread": 1, "fly-ring": 1 },
+  total: 4500,
   address: { line1: "123 Example Street", city: "Austin", state: "TX", postal_code: "78701", country: "US" },
   createdAt: new Date(),
 };

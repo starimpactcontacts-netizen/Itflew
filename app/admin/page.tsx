@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/admin/session";
 import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/orders";
 import { logout, sendConfirmation, updateOrder } from "./actions";
 import { HEARD_OPTIONS, heardLabel } from "@/lib/email/heard";
+import { itemsLabel } from "@/lib/cart";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -104,7 +105,7 @@ export default async function AdminPage() {
                       <div><dt>Email</dt><dd>{o.email ? <a href={`mailto:${o.email}`}>{o.email}</a> : "—"}</dd></div>
                       <div><dt>Ship to</dt><dd>{o.shipping?.name ? <>{o.shipping.name}<br /></> : null}{address(o) ?? "—"}</dd></div>
                       {o.shipping?.phone && <div><dt>Phone</dt><dd>{o.shipping.phone}</dd></div>}
-                      <div><dt>Items</dt><dd>{o.quantity || 1} × Fly Thread</dd></div>
+                      <div><dt>Items</dt><dd>{itemsLabel(o.items ?? { "fly-thread": o.quantity || 1 })}</dd></div>
                       <div><dt>Found us</dt><dd>{heardLabel(o.heard_from) ?? "—"}</dd></div>
                       <div><dt>Payment</dt><dd><a href={`https://dashboard.stripe.com/payments/${o.payment_intent}`} target="_blank" rel="noopener noreferrer">View in Stripe</a></dd></div>
                       {o.tracking_number && (

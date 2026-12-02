@@ -4,6 +4,8 @@ import { heardLinks } from "./heard";
 import { orderConfirmationEmail, type ConfirmationInput } from "./orderConfirmation";
 import { addBusinessDays, DELIVERY_MAX_DAYS, DELIVERY_MIN_DAYS, fmtDay } from "@/lib/delivery";
 import { SHIPPING_CENTS } from "@/lib/pricing";
+import { CATALOG } from "@/lib/products";
+import type { CartItems } from "@/lib/cart";
 
 // Flip to true once the owner approves the preview: paid orders then get the confirmation instantly.
 export const AUTO_ORDER_CONFIRMATION = false;
@@ -30,7 +32,7 @@ export async function sendEmail(to: string, email: { subject: string; html: stri
 type OrderForEmail = {
   orderNumber: string;
   name?: string | null;
-  quantity: number;
+  items: CartItems;
   total: number;
   address?: ConfirmationInput["address"];
   createdAt: Date;
@@ -39,13 +41,16 @@ type OrderForEmail = {
 };
 
 export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
-  const subtotal = 1900 * o.quantity;
+  const lines = Object.entries(o.items)
+    .filter(([slug]) => CATALOG[slug])
+    .map(([slug, qty]) => ({ name: CATALOG[slug].name, qty, note: CATALOG[slug].bagNote(qty).split(" · ").pop() ?? "", amount: Math.round(CATALOG[slug].price * 100) * qty }));
+  const subtotal = lines.reduce((s, l) => s + l.amount, 0);
   const shipping = SHIPPING_CENTS;
   const discount = Math.max(0, subtotal + shipping - o.total);
   const email = orderConfirmationEmail({
     orderNumber: o.orderNumber,
     name: o.name,
-    quantity: o.quantity,
+    lines,
     subtotal,
     discount,
     discountLabel: o.promo ? `Code ${o.promo}` : o.welcome ? "Welcome offer (10%)" : "Discount",

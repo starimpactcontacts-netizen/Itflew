@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { stripe, publishableKey } from "@/lib/stripe/server";
 import { ensureStripeSetup } from "@/lib/stripe/setup";
 import { priceFor } from "@/lib/pricing";
+import { encodeItems, itemsLabel, type CartItems } from "@/lib/cart";
 import { admin } from "@/lib/supabase/admin";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -28,18 +29,19 @@ async function promoPercent(code: string | undefined) {
 
 const orderNumber = () => "IF" + Math.floor(100000 + Math.random() * 900000);
 
-// POST { qty, email?, id? } -> creates or updates the PaymentIntent. Price is always set here.
+// POST { items | qty, email?, id?, promo? } -> creates or updates the PaymentIntent. Price is always set here.
 export async function POST(req: Request) {
   try {
     void ensureStripeSetup();
     if (!publishableKey()) return NextResponse.json({ hosted: true });
-    const body = (await req.json().catch(() => ({}))) as { qty?: number; email?: string; id?: string; promo?: string };
+    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number; email?: string; id?: string; promo?: string };
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : undefined;
     const promo = typeof body.promo === "string" ? body.promo.trim().toUpperCase().slice(0, 40) : "";
     const [welcome, pct] = await Promise.all([welcomeEligible(email), promoPercent(promo)]);
-    const p = priceFor(Number(body.qty) || 1, welcome, pct);
+    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, welcome, pct);
     const usedPromo = p.discountKind === "promo" ? promo : "";
-    const metadata = { qty: String(p.qty), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, product: "fly-thread" };
+    const metadata = { qty: String(p.qty), items: encodeItems(p.items), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, product: "itflew" };
+    const description = itemsLabel(p.items);
 
     let intent;
     if (body.id && /^pi_[A-Za-z0-9]+$/.test(body.id)) {
@@ -50,6 +52,7 @@ export async function POST(req: Request) {
       intent = await stripe().paymentIntents.update(body.id, {
         amount: p.total,
         receipt_email: email && EMAIL.test(email) ? email : undefined,
+        description,
         metadata: { ...current.metadata, ...metadata },
       });
     } else {
@@ -59,7 +62,7 @@ export async function POST(req: Request) {
         automatic_payment_methods: { enabled: true },
         excluded_payment_method_types: ["paypal", "amazon_pay"],
         receipt_email: email && EMAIL.test(email) ? email : undefined,
-        description: `Fly Thread × ${p.qty} (Buy 1 Get 3: ${p.qty * 3} reels)`,
+        description,
         statement_descriptor_suffix: "ITFLEW",
         metadata: { ...metadata, order_number: orderNumber() },
       });

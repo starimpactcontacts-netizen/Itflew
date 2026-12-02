@@ -12,11 +12,12 @@ const IMAGES: Record<string, string[]> = {
     "/product/fly-thread-share.jpg",
     "/videos/tutorial-poster.webp",
   ],
+  "/products/fly-ring": ["/product/fly-ring-1.webp", "/product/fly-ring-2.webp", "/product/fly-ring-share.jpg"],
   "/about": ["/product/reel-angle-v2.webp"],
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/products/fly-thread", "/about", "/track", "/contact", "/shipping-returns", "/privacy", "/terms"].map((p) => ({
+  return ["", "/products/fly-thread", "/products/fly-ring", "/about", "/track", "/contact", "/shipping-returns", "/privacy", "/terms"].map((p) => ({
     url: BASE + p,
     changeFrequency: p === "" || p === "/products/fly-thread" ? "weekly" : "monthly",
     priority: p === "" ? 1 : p === "/products/fly-thread" ? 0.9 : p === "/about" ? 0.7 : 0.4,

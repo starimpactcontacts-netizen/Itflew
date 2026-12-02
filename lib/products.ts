@@ -2,6 +2,8 @@ export type Product = {
   slug: string;
   name: string;
   short: string;
+  image: string; // small product shot for bag, checkout and emails
+  bagNote: (qty: number) => string; // what's included, shown in bag/checkout/email
   price: number; // USD — placeholder, set the real price here
   blurb: string;
   details: string[];
@@ -11,6 +13,8 @@ export const ITR: Product = {
   slug: "fly-thread",
   name: "Fly Thread",
   short: "Small Fly Thread",
+  image: "/product/reel-angle-v2.webp",
+  bagNote: (q) => `Buy 1, Get 3 · ${q * 3} reels included`,
   price: 19,
   blurb:
     "A pocket-sized reel loaded with invisible thread. Clip it on, pull it out, and make rings, bills and cards rise from your fingertips — then let it all vanish back into the reel.",
@@ -22,5 +26,26 @@ export const ITR: Product = {
     "Beginner friendly, pro approved",
   ],
 };
+
+export const RING: Product = {
+  slug: "fly-ring",
+  name: "Fly Ring",
+  short: "Magnetic PK ring",
+  image: "/product/fly-ring-hands.webp",
+  bagNote: (q) => `All 3 sizes included · ${q * 3} rings`,
+  price: 19,
+  blurb:
+    "A stainless steel band with a strong rare-earth magnet hidden inside. It looks like any ring, yet it lets you slide coins, spin pens, move paper clips and swing a compass needle with nothing touching them.",
+  details: [
+    "Looks like a regular silver and black band",
+    "Strong rare-earth magnet hidden inside",
+    "All 3 sizes in every order: S, M and L",
+    "Stainless steel finish",
+    "Works with coins, keys, clips, pens and more",
+  ],
+};
+
+export const CATALOG: Record<string, Product> = { [ITR.slug]: ITR, [RING.slug]: RING };
+export const productBySlug = (slug: string) => CATALOG[slug];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;

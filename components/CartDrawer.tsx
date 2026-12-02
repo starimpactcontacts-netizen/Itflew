@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { ITR, formatPrice } from "@/lib/products";
+import { CATALOG, formatPrice } from "@/lib/products";
 import { useCart } from "./CartProvider";
 import DeliveryEstimate from "./DeliveryEstimate";
 
 // Dior-style bag: white bottom sheet on phones (about half the screen), side panel on desktop.
 export default function CartDrawer() {
-  const { qty, setQty, open, setOpen } = useCart();
+  const { items, qty, setItem, open, setOpen } = useCart();
+  const subtotal = Object.entries(items).reduce((t, [slug, n]) => t + (CATALOG[slug]?.price ?? 0) * n, 0);
 
   useEffect(() => {
     if (!open) return;
@@ -38,40 +39,46 @@ export default function CartDrawer() {
         {qty === 0 ? (
           <div className="bag-empty">
             <p>Your bag is empty.</p>
-            <Link href="/products/fly-thread" className="co-primary" onClick={() => setOpen(false)}>
-              <span>Shop Fly Thread</span><span>›</span>
+            <Link href="/#now-showing" className="co-primary" onClick={() => setOpen(false)}>
+              <span>Shop It Flew!</span><span>›</span>
             </Link>
           </div>
         ) : (
           <>
-            <div className="bag-item">
-              <div className="bag-img">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/product/reel-angle-v2.webp" alt="Fly Thread" />
-              </div>
-              <div className="bag-info">
-                <p className="bag-name">{ITR.name}</p>
-                <p className="bag-sub">Buy 1, Get 3 · {qty * 3} reels included</p>
-                <div className="bag-row">
-                  <div className="bag-ctrl">
-                    <div className="bag-qty" aria-label="Quantity">
-                      <button aria-label="Decrease" onClick={() => setQty(qty - 1)}>−</button>
-                      <span>{qty}</span>
-                      <button aria-label="Increase" onClick={() => setQty(Math.min(10, qty + 1))}>+</button>
-                    </div>
-                    <button className="co-u co-muted bag-remove" onClick={() => setQty(0)}>Remove</button>
+            {Object.entries(items).map(([slug, n]) => {
+              const p = CATALOG[slug];
+              if (!p) return null;
+              return (
+                <div className="bag-item" key={slug}>
+                  <div className="bag-img">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.image} alt={p.name} />
                   </div>
-                  <span>{formatPrice(ITR.price * qty)}</span>
+                  <div className="bag-info">
+                    <p className="bag-name">{p.name}</p>
+                    <p className="bag-sub">{p.bagNote(n)}</p>
+                    <div className="bag-row">
+                      <div className="bag-ctrl">
+                        <div className="bag-qty" aria-label={`${p.name} quantity`}>
+                          <button aria-label="Decrease" onClick={() => setItem(slug, n - 1)}>−</button>
+                          <span>{n}</span>
+                          <button aria-label="Increase" onClick={() => setItem(slug, Math.min(10, n + 1))}>+</button>
+                        </div>
+                        <button className="co-u co-muted bag-remove" onClick={() => setItem(slug, 0)}>Remove</button>
+                      </div>
+                      <span>{formatPrice(p.price * n)}</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              );
+            })}
             <div className="bag-foot">
-              <div className="bag-line"><span>Subtotal</span><span>{formatPrice(ITR.price * qty)}</span></div>
+              <div className="bag-line"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
               <div className="bag-line"><span>Delivery</span><span>{formatPrice(7)}</span></div>
               <DeliveryEstimate />
               <Link href="/checkout" className="co-primary" onClick={() => setOpen(false)}>
                 <span>Continue to checkout</span>
-                <span>{formatPrice(ITR.price * qty + 7)}</span>
+                <span>{formatPrice(subtotal + 7)}</span>
               </Link>
             </div>
           </>
