@@ -8,7 +8,7 @@ import { CATALOG } from "@/lib/products";
 import type { CartItems } from "@/lib/cart";
 
 // Flip to true once the owner approves the preview: paid orders then get the confirmation instantly.
-export const AUTO_ORDER_CONFIRMATION = false;
+export const AUTO_ORDER_CONFIRMATION = true;
 
 const FROM = "It Flew! <orders@itflew.com>";
 const REPLY_TO = "support@itflew.com";
