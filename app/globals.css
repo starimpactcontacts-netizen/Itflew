@@ -1293,3 +1293,12 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .pd .dr-price { font-size: 16px; }
 .pd .dr-link, .pd .dr-advisor, .pd .dr-more, .pd .ps-specs dt, .pd .ps-faq summary, .pd .dr-row { font-size: 15px; }
 .pd .dr-add.dr-pill { font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+
+/* product pages: titles in the home page's heavy Marcellus caps (like NOW SHOWING) */
+.pd .dr-name, .pd .dr-offer strong, .pd .ps-h2, .pd .ps-promise strong, .pd .ps-step-copy h3, .pd .ring-steps h3 {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; color: inherit;
+  -webkit-text-stroke: .03em currentColor; paint-order: stroke fill;
+}
+.pd .dr-name { color: #000; font-size: clamp(28px, 7.4vw, 36px); line-height: 1.05; }
+.pd .dr-offer strong { color: #000; font-size: 19px; }
+.pd .ps-promise strong { font-size: 16px; }
