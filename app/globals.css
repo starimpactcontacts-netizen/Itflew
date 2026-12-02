@@ -1271,3 +1271,25 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   .lvf-mark { padding: 34px 0 56px; }
   .lvf-mark img { width: 170px; }
 }
+
+/* laptop photo zoom: white + cursor, click zooms into that spot, minus to zoom out */
+@media (hover: hover) and (pointer: fine) {
+  .pg-zoomable { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2222%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M24%2014v20M14%2024h20%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") 24 24, zoom-in; overflow: hidden; }
+  .pg-zoomable.is-zoomed { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2222%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M14%2024h20%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") 24 24, zoom-out; }
+  .pg-zoomable .pg-img { transition: transform .35s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  .pg-zoomable.is-zoomed .pg-img { transition: transform .35s cubic-bezier(.2,.7,.2,1), transform-origin .08s linear; }
+}
+
+/* product pages: small text in a clean sans, headings stay in Marcellus */
+:root { --sans: var(--font-sans), "Inter", "Helvetica Neue", Arial, sans-serif; }
+.pd { font-family: var(--sans); }
+.pd .dr-sub, .pd .dr-ship, .pd .dr-offer span, .pd .dr-desc p, .pd .dr-details, .pd .dr-kicker, .pd .dr-price,
+.pd .dr-link, .pd .dr-advisor, .pd .dr-more, .pd .dr-row, .pd .dr-row small, .pd .dr-qty button,
+.pd .ps-lede, .pd .ps-promise span, .pd .ps-specs dt, .pd .ps-specs dd, .pd .ps-faq summary, .pd .ps-faq p, .pd .ps-help,
+.pd .ps-step-copy p, .pd .ring-steps p { font-family: var(--sans); letter-spacing: 0; }
+.pd .dr-sub, .pd .dr-desc p, .pd .ps-faq p, .pd .ps-specs dd, .pd .ps-step-copy p, .pd .ring-steps p { font-size: 16px; line-height: 1.6; }
+.pd .dr-ship, .pd .dr-offer span, .pd .dr-row small, .pd .ps-promise span, .pd .ps-help { font-size: 14px; line-height: 1.55; }
+.pd .dr-kicker { font-size: 13px; }
+.pd .dr-price { font-size: 16px; }
+.pd .dr-link, .pd .dr-advisor, .pd .dr-more, .pd .ps-specs dt, .pd .ps-faq summary, .pd .dr-row { font-size: 15px; }
+.pd .dr-add.dr-pill { font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: .01em; }

@@ -24,6 +24,17 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = true, badge =
   const rail = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [open, setOpen] = useState(false);
+  // laptop zoom: click a photo to zoom into that spot, move to pan, click again to zoom out
+  const [zoom, setZoom] = useState<{ k: number; x: number; y: number } | null>(null);
+  const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const spot = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 };
+  };
+  const onShot = (k: number, e: React.MouseEvent<HTMLElement>) => {
+    if (!finePointer()) return setOpen(true);
+    setZoom((z) => (z && z.k === k ? null : { k, ...spot(e) }));
+  };
 
   useEffect(() => {
     const el = rail.current;
@@ -129,8 +140,28 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = true, badge =
               </button>
             </div>
           ) : (
-            <div key={s.src} className="pg-slide" style={{ background: s.bg }} role="button" tabIndex={0} onClick={() => setOpen(true)} onKeyDown={(e) => e.key === "Enter" && setOpen(true)} aria-label={`Inspect image ${SHOTS.indexOf(s) + 1}`}>
-              <Image src={s.src} alt={s.alt} width={s.w} height={s.h} unoptimized priority={k === 0} className="pg-img" />
+            <div
+              key={s.src}
+              className={`pg-slide pg-zoomable${zoom?.k === k ? " is-zoomed" : ""}`}
+              style={{ background: s.bg }}
+              role="button"
+              tabIndex={0}
+              onClick={(e) => onShot(k, e)}
+              onMouseMove={(e) => zoom?.k === k && setZoom({ k, ...spot(e) })}
+              onMouseLeave={() => zoom?.k === k && setZoom(null)}
+              onKeyDown={(e) => e.key === "Enter" && setOpen(true)}
+              aria-label={`Zoom image ${SHOTS.indexOf(s) + 1}`}
+            >
+              <Image
+                src={s.src}
+                alt={s.alt}
+                width={s.w}
+                height={s.h}
+                unoptimized
+                priority={k === 0}
+                className="pg-img"
+                style={zoom?.k === k ? { transform: "scale(2.4)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
+              />
             </div>
           )
         )}

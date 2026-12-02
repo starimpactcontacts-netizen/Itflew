@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Marcellus } from "next/font/google";
+import { Inter, Marcellus } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
 import "./globals.css";
@@ -14,6 +14,8 @@ import PublicOnly from "@/components/PublicOnly";
 
 // Closest open match to the Emaar-style flared Roman capitals.
 const display = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-display" });
+// clean sans for small product-page text
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: { default: "It Flew! | The Original Viral Telekinesis Trick Store", template: "%s | It Flew!" },
@@ -36,7 +38,7 @@ export const viewport: Viewport = { themeColor: "#121214" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <CartProvider>
           <PublicOnly><Header /></PublicOnly>
