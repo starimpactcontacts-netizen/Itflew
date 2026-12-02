@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Collection from "@/components/Collection";
+import FloatParade from "@/components/FloatParade";
 import Tutorial from "@/components/Tutorial";
 import type { Metadata } from "next";
 import Snow from "@/components/Snow";
@@ -88,6 +89,9 @@ export default function Home() {
 
       {/* PRODUCT — Rabanne-style contained card */}
       <Collection />
+
+      {/* mind games: things float past on invisible threads, steered by the visitor */}
+      <FloatParade />
 
       {/* HOW — tutorial */}
       <Tutorial />

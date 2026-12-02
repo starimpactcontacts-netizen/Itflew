@@ -1302,3 +1302,19 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .pd .dr-name { color: #000; font-size: clamp(28px, 7.4vw, 36px); line-height: 1.05; }
 .pd .dr-offer strong { color: #000; font-size: 19px; }
 .pd .ps-promise strong { font-size: 16px; }
+
+/* ---------- Float parade (between Now Showing and How it flies) ---------- */
+.fp { position: relative; height: 260px; overflow: hidden; background: linear-gradient(#000 0%, #000 18%, #2a2a2a 45%, #cfcfcf 80%, #fff 100%); }
+.fp-track { position: absolute; top: 0; left: 0; display: flex; gap: 0; will-change: transform; }
+.fp-item { position: relative; flex: 0 0 auto; width: 170px; height: 260px; }
+.fp-thread { position: absolute; left: 50%; top: 0; width: 1px; height: calc(var(--drop) + 8px); background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.06)); transform-origin: top; animation: fp-sway var(--bob) ease-in-out var(--delay) infinite; }
+.fp-thread::after { content: ""; position: absolute; left: -1px; width: 3px; height: 26px; border-radius: 2px; background: linear-gradient(transparent, rgba(255,255,255,.95), transparent); animation: fp-glint 6.5s linear var(--delay) infinite; }
+.fp-obj { position: absolute; left: 50%; top: var(--drop); transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0,0,0,.35)); animation: fp-bob var(--bob) ease-in-out var(--delay) infinite; }
+.fp-obj svg { display: block; }
+@keyframes fp-bob { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -12px; rotate: 3deg; } }
+@keyframes fp-sway { 0%, 100% { scale: 1 1; } 50% { scale: 1 .955; } }
+@keyframes fp-glint { 0%, 70% { top: -30px; opacity: 0; } 75% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.fp.is-paused .fp-obj, .fp.is-paused .fp-thread, .fp.is-paused .fp-thread::after { animation-play-state: paused; }
+.fp-pause { position: absolute; left: 16px; bottom: 14px; width: 30px; height: 30px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(0,0,0,.08); color: #000; cursor: pointer; }
+@media (min-width: 900px) { .fp { height: 300px; } .fp-item { width: 230px; height: 300px; } .fp-obj { scale: 1.2; } .fp-pause { left: 28px; } }
+@media (prefers-reduced-motion: reduce) { .fp-obj, .fp-thread, .fp-thread::after { animation: none; } }
