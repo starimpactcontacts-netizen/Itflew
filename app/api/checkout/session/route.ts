@@ -32,7 +32,7 @@ export async function POST(req: Request) {
             type: "fixed_amount",
             display_name: "Standard shipping",
             fixed_amount: { amount: SHIPPING_CENTS, currency: "usd" },
-            delivery_estimate: { minimum: { unit: "business_day", value: 7 }, maximum: { unit: "business_day", value: 12 } },
+            delivery_estimate: { minimum: { unit: "business_day", value: 1 }, maximum: { unit: "business_day", value: 5 } },
           },
         },
       ],

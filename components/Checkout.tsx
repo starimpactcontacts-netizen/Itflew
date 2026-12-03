@@ -293,7 +293,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                 resolve({
                   emailRequired: true,
                   shippingAddressRequired: true,
-                  shippingRates: [{ id: "standard", displayName: "Standard shipping (7–12 business days)", amount: intent.shipping, deliveryEstimate: { minimum: { unit: "business_day", value: 7 }, maximum: { unit: "business_day", value: 12 } } }],
+                  shippingRates: [{ id: "standard", displayName: "Standard shipping (1–5 business days)", amount: intent.shipping, deliveryEstimate: { minimum: { unit: "business_day", value: 1 }, maximum: { unit: "business_day", value: 5 } } }],
                 })
               }
               onConfirm={async (ev) => {
@@ -340,7 +340,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             <h2 className="co-h2">Delivery</h2>
             <div className="co-card">
               <AddressElement options={{ mode: "shipping", fields: { phone: "never" } }} />
-              <p className="co-note">Standard shipping{delivery.place ? ` to ${delivery.place}` : ""} {money(intent.shipping)} · arrives {delivery.range ?? "in 7–12 business days"}</p>
+              <p className="co-note">Standard shipping{delivery.place ? ` to ${delivery.place}` : ""} {money(intent.shipping)} · arrives {delivery.range ?? "in 1–5 business days"}</p>
             </div>
           </section>
           <section className="co-block">
@@ -384,7 +384,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             title="Standard shipping $7"
             icon={<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg>}
           >
-            <p>Standard Shipping: $7.00 flat per order, 7–12 business days. Orders are fulfilled within 24–48 hours, and most orders arrive within 2–3 days.</p>
+            <p>Standard Shipping: $7.00 flat per order, 3–5 business days at most. Orders are fulfilled within 24–48 hours, and most orders arrive within 1–3 days.</p>
           </Acc>
           <Acc
             title="Free returns within 30 days"

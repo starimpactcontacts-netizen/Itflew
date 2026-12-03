@@ -1,6 +1,6 @@
-// Standard shipping: 7–12 business days from order (fulfilled in 24–48h).
-export const DELIVERY_MIN_DAYS = 7;
-export const DELIVERY_MAX_DAYS = 12;
+// Standard shipping: most orders arrive in 1–3 business days, 5 at most (fulfilled in 24–48h).
+export const DELIVERY_MIN_DAYS = 1;
+export const DELIVERY_MAX_DAYS = 5;
 
 export function addBusinessDays(from: Date, n: number) {
   const d = new Date(from);

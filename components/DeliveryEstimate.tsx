@@ -12,11 +12,11 @@ export default function DeliveryEstimate({ shipping = 7 }: { shipping?: number }
         <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
       </svg>
       <div>
-        <p className="de-when">Arrives {range ?? "in 7–12 business days"}</p>
+        <p className="de-when">Arrives {range ?? "in 1–5 business days"}</p>
         <p className="de-where">
           Standard shipping{place ? <> to <strong>{place}</strong></> : null} · {formatPrice(shipping)}
         </p>
-        <p className="de-note">Ships within 48 hours. Most orders arrive within 2–3 days; timing depends on your location.</p>
+        <p className="de-note">Ships within 48 hours. Most orders arrive within 1–3 days; timing depends on your location.</p>
       </div>
     </div>
   );
