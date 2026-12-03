@@ -15,6 +15,7 @@ export default function Shipping() {
       <h2>Returns</h2>
       <p>Changed your mind? You can return unused reels in their original packaging within 30 days of delivery for a full refund of the item price. Email <a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a> with your order number to start a return and we&apos;ll send instructions.</p>
       <p>Refunds go back to your original payment method within 5–10 business days of us receiving the return.</p>
+      <p>Return address: It Flew!, Häradsvägen 235, 141 74 Segeltorp, Sweden. Please email us before sending so we can match the return to your order.</p>
       <h2>Damaged or missing items</h2>
       <p>If your reel arrives damaged or something is missing, email us within 14 days with a photo and your order number and we&apos;ll replace it free of charge.</p>
     </LegalPage>
