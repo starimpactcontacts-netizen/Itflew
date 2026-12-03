@@ -35,7 +35,6 @@ const jsonLd = [
       alternateName: "Viral Cartel",
       url: "https://viral-cartel.com",
       sameAs: ["https://viral-cartel.com"],
-      founder: { "@type": "Person", name: "Amid Mohamed" },
       foundingDate: "2024",
     },
     contactPoint: [
