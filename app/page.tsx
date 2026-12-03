@@ -28,6 +28,16 @@ const jsonLd = [
     areaServed: "Worldwide",
     knowsAbout: ["levitation magic", "telekinesis prank", "magic tricks for beginners"],
     sameAs: ["https://www.instagram.com/itflewmagic", "https://www.tiktok.com/@itflew.com"],
+    parentOrganization: {
+      "@type": "Organization",
+      "@id": "https://viral-cartel.com/#organization",
+      name: "Viral Cartel Inc.",
+      alternateName: "Viral Cartel",
+      url: "https://viral-cartel.com",
+      sameAs: ["https://viral-cartel.com"],
+      founder: { "@type": "Person", name: "Amid Mohamed" },
+      foundingDate: "2024",
+    },
     contactPoint: [
       { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL, availableLanguage: ["English", "Swedish"], url: `${SITE}/contact` },
       { "@type": "ContactPoint", contactType: "orders and returns", email: ORDERS_EMAIL, availableLanguage: ["English", "Swedish"] },

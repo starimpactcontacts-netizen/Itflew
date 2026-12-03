@@ -102,6 +102,7 @@ export default function Footer() {
       <div className="lvf-mark">
         <Image src="/wordmark-black.png" alt="It Flew!" width={672} height={140} />
         <p>© {new Date().getFullYear()} It Flew! All rights reserved.</p>
+        <p className="lvf-owner">It Flew! is a <a href="https://viral-cartel.com" target="_blank" rel="noopener">Viral Cartel Inc.</a> brand</p>
       </div>
     </footer>
   );
