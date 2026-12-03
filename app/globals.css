@@ -1304,12 +1304,12 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .pd .ps-promise strong { font-size: 16px; }
 
 /* ---------- Float parade (between Now Showing and How it flies) ---------- */
-.fp { position: relative; height: 260px; overflow: hidden; background: linear-gradient(#000 0%, #000 18%, #2a2a2a 45%, #cfcfcf 80%, #fff 100%); }
+.fp { position: relative; height: 260px; overflow: hidden; background: #fff; }
 .fp-track { position: absolute; top: 0; left: 0; display: flex; gap: 0; will-change: transform; }
 .fp-item { position: relative; flex: 0 0 auto; width: 170px; height: 260px; }
-.fp-thread { position: absolute; left: 50%; top: 0; width: 1px; height: calc(var(--drop) + 8px); background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.06)); transform-origin: top; animation: fp-sway var(--bob) ease-in-out var(--delay) infinite; }
-.fp-thread::after { content: ""; position: absolute; left: -1px; width: 3px; height: 26px; border-radius: 2px; background: linear-gradient(transparent, rgba(255,255,255,.95), transparent); animation: fp-glint 6.5s linear var(--delay) infinite; }
-.fp-obj { position: absolute; left: 50%; top: var(--drop); transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0,0,0,.35)); animation: fp-bob var(--bob) ease-in-out var(--delay) infinite; }
+.fp-thread { position: absolute; left: 50%; top: 0; width: 1px; height: calc(var(--drop) + 8px); background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.25)); transform-origin: top; animation: fp-sway var(--bob) ease-in-out var(--delay) infinite; }
+.fp-thread::after { content: ""; position: absolute; left: -1px; width: 3px; height: 26px; border-radius: 2px; background: linear-gradient(transparent, rgba(0,0,0,.5), transparent); animation: fp-glint 6.5s linear var(--delay) infinite; }
+.fp-obj { position: absolute; left: 50%; top: var(--drop); transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0,0,0,.18)); animation: fp-bob var(--bob) ease-in-out var(--delay) infinite; }
 .fp-obj svg, .fp-obj img { display: block; user-select: none; }
 @keyframes fp-bob { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -12px; rotate: 3deg; } }
 @keyframes fp-sway { 0%, 100% { scale: 1 1; } 50% { scale: 1 .955; } }
