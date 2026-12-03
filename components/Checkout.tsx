@@ -384,7 +384,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             title="Standard shipping $7"
             icon={<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg>}
           >
-            <p>Standard Shipping: $7.00 flat per order, 7–12 business days. Orders are fulfilled within 24–48 hours, and most orders to major metropolitan areas arrive within 5–7 days once dispatched.</p>
+            <p>Standard Shipping: $7.00 flat per order, 7–12 business days. Orders are fulfilled within 24–48 hours, and most orders arrive within 2–3 days.</p>
           </Acc>
           <Acc
             title="Free returns within 30 days"

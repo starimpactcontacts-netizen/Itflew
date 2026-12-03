@@ -16,7 +16,7 @@ export default function DeliveryEstimate({ shipping = 7 }: { shipping?: number }
         <p className="de-where">
           Standard shipping{place ? <> to <strong>{place}</strong></> : null} · {formatPrice(shipping)}
         </p>
-        <p className="de-note">Ships within 48 hours. Timing depends on your location, and major cities often arrive sooner.</p>
+        <p className="de-note">Ships within 48 hours. Most orders arrive within 2–3 days; timing depends on your location.</p>
       </div>
     </div>
   );
