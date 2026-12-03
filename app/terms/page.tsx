@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of Sale", description: "The te
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Sale" updated="November 9, 2026">
+    <LegalPage title="Terms of Sale" updated="December 3, 2026">
       <p>These terms apply to purchases made on itflew.com. It Flew! is a brand of Viral Cartel Inc. By placing an order you agree to them.</p>
       <h2>Orders and pricing</h2>
       <p>Prices are shown in US dollars and include the item price. Standard shipping is a flat $7.00 per order and is shown at checkout before you pay. We may cancel an order if a product is unavailable or a pricing error occurs, in which case you&apos;ll be refunded in full.</p>

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Privacy Policy", description: "How I
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 9, 2026">
+    <LegalPage title="Privacy Policy" updated="December 3, 2026">
       <p>This policy explains what It Flew!, a brand of Viral Cartel Inc. (&ldquo;we&rdquo;), collects when you use itflew.com, why, and the choices you have.</p>
       <h2>What we collect</h2>
       <ul>

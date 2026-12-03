@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Shipping & Returns", description: "I
 
 export default function Shipping() {
   return (
-    <LegalPage title="Shipping & Returns" updated="November 9, 2026">
+    <LegalPage title="Shipping & Returns" updated="December 3, 2026">
       <h2>Shipping</h2>
       <p><strong>Standard Shipping: $7.00, 7–12 business days.</strong> One flat rate per order, however many reels you buy.</p>
       <p>Orders are fulfilled within 24–48 hours. Most orders arrive within 2–3 days. Depending on your location it can take up to 7–12 business days. You&apos;ll get a confirmation email with your order number as soon as you pay.</p>
