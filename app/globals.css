@@ -1307,14 +1307,10 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .fp { position: relative; height: 260px; overflow: hidden; background: #fff; }
 .fp-track { position: absolute; top: 0; left: 0; display: flex; gap: 0; will-change: transform; }
 .fp-item { position: relative; flex: 0 0 auto; width: 170px; height: 260px; }
-.fp-thread { position: absolute; left: 50%; top: 0; width: 1px; height: calc(var(--drop) + 8px); background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.25)); transform-origin: top; animation: fp-sway var(--bob) ease-in-out var(--delay) infinite; }
-.fp-thread::after { content: ""; position: absolute; left: -1px; width: 3px; height: 26px; border-radius: 2px; background: linear-gradient(transparent, rgba(0,0,0,.5), transparent); animation: fp-glint 6.5s linear var(--delay) infinite; }
-.fp-obj { position: absolute; left: 50%; top: var(--drop); transform: translateX(-50%); animation: fp-bob var(--bob) ease-in-out var(--delay) infinite; }
-.fp-obj svg, .fp-obj img { display: block; user-select: none; }
-@keyframes fp-bob { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -12px; rotate: 3deg; } }
-@keyframes fp-sway { 0%, 100% { scale: 1 1; } 50% { scale: 1 .955; } }
-@keyframes fp-glint { 0%, 70% { top: -30px; opacity: 0; } 75% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-.fp.is-paused .fp-obj, .fp.is-paused .fp-thread, .fp.is-paused .fp-thread::after { animation-play-state: paused; }
+.fp-thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fp-thread path { fill: none; stroke: rgba(0,0,0,.42); stroke-width: .7px; stroke-linecap: round; }
+.fp-obj { position: absolute; left: 50%; top: 0; width: 0; height: 0; will-change: transform; touch-action: none; cursor: grab; }
+.fp.is-dragging, .fp.is-dragging .fp-obj { cursor: grabbing; }
+.fp-obj img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
 .fp-pause { position: absolute; left: 16px; bottom: 14px; width: 30px; height: 30px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(0,0,0,.08); color: #000; cursor: pointer; }
-@media (min-width: 900px) { .fp { height: 300px; } .fp-item { width: 230px; height: 300px; } .fp-obj { scale: 1.2; } .fp-pause { left: 28px; } }
-@media (prefers-reduced-motion: reduce) { .fp-obj, .fp-thread, .fp-thread::after { animation: none; } }
+@media (min-width: 900px) { .fp { height: 300px; } .fp-item { width: 230px; height: 300px; } .fp-obj img { zoom: 1.2; } .fp-pause { left: 28px; } }
