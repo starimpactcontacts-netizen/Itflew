@@ -6,10 +6,12 @@ import AddToCart from "./AddToCart";
 import { StepImage, STEP_COUNT } from "./StepCard";
 
 const CAPTIONS = [
-  "Clip the reel inside your collar or jacket, the thread runs out unseen.",
-  "Pinch the tip and draw a length of invisible thread off the spool.",
-  "Secretly hook the thread to the can, then step back with open hands.",
-  "Lift your hands slowly and the can rises straight to you. It flew.",
+  "A tiny reel hides at your collar and feeds out a thread no one can see.",
+  "Clip the reel inside your collar or jacket, where no one will see it.",
+  "Pinch the bead and draw the invisible thread out to arm's length.",
+  "Secretly loop the thread onto the can's tab as you set it down.",
+  "Step back with open hands, keeping the thread gently taut.",
+  "Raise your hands slowly and the can flies to you. Let go and the reel winds the thread away.",
 ];
 
 // Looping 3-up carousel: one card in front, one peeking left, one right — always.
@@ -66,7 +68,7 @@ export default function Tutorial() {
           })}
         </div>
         <p className="tut-caption" aria-live="polite">
-          <span>{active === 0 ? "The Setup" : `Step ${active + 1}`}</span>
+          <span>{active === 0 ? "The Setup" : `Step ${active}`}</span>
           {CAPTIONS[active]}
         </p>
         <div className="tut-arrows">

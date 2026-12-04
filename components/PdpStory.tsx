@@ -5,10 +5,11 @@ import { ITR } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
 const STEPS = [
-  ["Clip", "Clip the reel inside your collar or jacket. The thread runs out unseen."],
-  ["Draw", "Pinch the tip and draw a length of invisible thread off the spool."],
-  ["Hook", "Secretly hook the thread to the can, then step back with open hands."],
-  ["Lift", "Lift your hands slowly and the can rises straight to you. It flew."],
+  ["Clip", "Clip the reel inside your collar or jacket, where no one will see it."],
+  ["Draw", "Pinch the bead and draw the invisible thread out to arm's length."],
+  ["Hook", "Secretly loop the thread onto the can's tab as you set it down."],
+  ["Set", "Step back with open hands, keeping the thread gently taut."],
+  ["Lift", "Raise your hands slowly and the can flies to you. Let go and the reel winds the thread away."],
 ];
 
 const SPECS = [
@@ -114,12 +115,12 @@ export default function PdpStory() {
 
       <section id="tutorial" className="ps-tut">
         <h2 className="ps-h2">Learn it in a minute</h2>
-        <p className="ps-lede">Four moves. No experience needed. Watch once, then try it yourself.</p>
+        <p className="ps-lede">Five moves. No experience needed. Watch once, then try it yourself.</p>
         <TutorialVideo />
         <ol className="ps-steps">
           {STEPS.map(([t, d], i) => (
             <li key={t}>
-              <div className="ps-step-img"><StepImage i={i} /></div>
+              <div className="ps-step-img"><StepImage i={i + 1} /></div>
               <div className="ps-step-copy">
                 <h3>{i + 1}. {t}</h3>
                 <p>{d}</p>
