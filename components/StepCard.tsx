@@ -2,7 +2,7 @@ import Image from "next/image";
 
 // Illustrated step cards (public/steps). Shown at original quality.
 const CARDS = [
-  { src: "/steps/step-1-bw.webp", w: 936, h: 1136, alt: "It Flew! — how Fly Thread works: clip the reel at your collar, draw the thread, make a can fly" },
+  { src: "/steps/setup-v2.webp", w: 928, h: 1126, alt: "It Flew! — how Fly Thread works: clip the reel at your collar, draw the thread, make a can fly" },
   { src: "/steps/fly-step-1.webp", w: 1200, h: 1593, alt: "Step 1: clip the reel inside your collar" },
   { src: "/steps/fly-step-2.webp", w: 1200, h: 1593, alt: "Step 2: pinch the bead and draw the invisible thread out" },
   { src: "/steps/fly-step-3.webp", w: 1200, h: 1593, alt: "Step 3: clip the thread's attacher onto the can's tab" },
