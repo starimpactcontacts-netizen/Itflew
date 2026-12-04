@@ -7,7 +7,7 @@ import { SHIP_COUNTRIES } from "@/lib/countries";
 const STEPS = [
   ["Clip", "Clip the reel inside your collar or jacket, where no one will see it."],
   ["Draw", "Pinch the bead and draw the invisible thread out to arm's length."],
-  ["Hook", "Secretly loop the thread onto the can's tab as you set it down."],
+  ["Hook", "Clip the thread's attacher onto the can's tab as you set it down."],
   ["Set", "Step back with open hands, keeping the thread gently taut."],
   ["Lift", "Raise your hands slowly and the can flies to you. Let go and the reel winds the thread away."],
 ];
