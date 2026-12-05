@@ -2,6 +2,7 @@ import Image from "next/image";
 
 // Illustrated step cards (public/steps). Shown at original quality.
 const CARDS = [
+  { src: "/steps/itflew-scream-cream.webp", w: 896, h: 1200, alt: "Comic panel: a stunned woman shouts IT FLEW!" },
   { src: "/steps/setup-v2-cream.webp", w: 928, h: 1126, alt: "It Flew! — how Fly Thread works: clip the reel at your collar, draw the thread, make a can fly" },
   { src: "/steps/fly-step-1-v2-cream.webp", w: 896, h: 1200, alt: "Step 1: clip the reel inside your shirt" },
   { src: "/steps/fly-step-2-v2-cream.webp", w: 896, h: 1200, alt: "Step 2: pinch the bead and draw the invisible thread out" },

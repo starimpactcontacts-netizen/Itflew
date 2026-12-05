@@ -6,6 +6,7 @@ import AddToCart from "./AddToCart";
 import { StepImage, STEP_COUNT } from "./StepCard";
 
 const CAPTIONS = [
+  "The look on their face when it flies.",
   "A tiny reel hides at your collar and feeds out a thread no one can see.",
   "Clip the reel inside your shirt, where no one will see it.",
   "Pinch the bead and draw the invisible thread out to arm's length.",
@@ -68,7 +69,7 @@ export default function Tutorial() {
           })}
         </div>
         <p className="tut-caption" aria-live="polite">
-          <span>{active === 0 ? "The Setup" : `Step ${active}`}</span>
+          <span>{active === 0 ? "It Flew!" : active === 1 ? "The Setup" : `Step ${active - 1}`}</span>
           {CAPTIONS[active]}
         </p>
         <div className="tut-arrows">
