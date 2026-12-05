@@ -1136,8 +1136,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   background: url(/harlequin.svg) center top / 60px 80px repeat !important; }
 @media (min-width: 900px) { .tut-stage::before { background-size: 84px 112px !important; } }
 .tut-arrows { color: #000; filter: none; }
-.tut-arrows button { background: #fff; border-radius: 50%; width: 56px; height: 56px; place-items: center; }
-.tut-arrows svg { width: 34px; height: 24px; }
+.tut-arrows button { background: none; border-radius: 0; width: auto; height: auto; padding: 6px; place-items: center; }
+.tut-arrows svg { width: 60px; height: 40px; }
 /* hand reaches in above the title, clear of the pager */
 .collection-hand { top: 28px; width: 54vw; }
 .collection-head { padding-top: calc(54vw * 0.885 + 44px) !important; }
