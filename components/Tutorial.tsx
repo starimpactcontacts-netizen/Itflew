@@ -7,7 +7,7 @@ import { StepImage, STEP_COUNT } from "./StepCard";
 
 const CAPTIONS = [
   "A tiny reel hides at your collar and feeds out a thread no one can see.",
-  "Clip the reel inside your collar or jacket, where no one will see it.",
+  "Clip the reel inside your shirt, where no one will see it.",
   "Pinch the bead and draw the invisible thread out to arm's length.",
   "Clip the thread's attacher onto the can's tab as you set it down.",
   "Step back with open hands, keeping the thread gently taut.",

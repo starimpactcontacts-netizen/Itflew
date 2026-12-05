@@ -5,7 +5,7 @@ import { ITR } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
 const STEPS = [
-  ["Clip", "Clip the reel inside your collar or jacket, where no one will see it."],
+  ["Clip", "Clip the reel inside your shirt, where no one will see it."],
   ["Draw", "Pinch the bead and draw the invisible thread out to arm's length."],
   ["Hook", "Clip the thread's attacher onto the can's tab as you set it down."],
   ["Set", "Step back with open hands, keeping the thread gently taut."],
