@@ -68,7 +68,7 @@ export default function Tutorial() {
             );
           })}
         </div>
-        <p className="tut-caption" aria-live="polite">
+        <p className="tut-caption" aria-live="polite" style={active === 0 ? { visibility: "hidden" } : undefined}>
           <span>{active === 0 ? "It Flew!" : active === 1 ? "The Setup" : `Step ${active - 1}`}</span>
           {CAPTIONS[active]}
         </p>
