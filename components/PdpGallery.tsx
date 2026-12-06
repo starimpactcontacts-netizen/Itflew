@@ -8,7 +8,7 @@ import Inspector from "./Inspector";
 type Shot = { src: string; alt: string; w: number; h: number; bg: string };
 
 const THREAD_SHOTS: Shot[] = [
-  { src: "/product/reel-angle-v2.webp", alt: "Fly Thread at an angle, clip underneath", w: 1896, h: 2528, bg: "linear-gradient(90deg,#dddddd,#dddddd)" },
+  { src: "/product/reel-three-v1.webp", alt: "Three Fly Thread reels with clips and invisible thread, the Buy 1, Get 3 pack", w: 896, h: 1200, bg: "linear-gradient(90deg,#f3f3f3,#e6e6e6)" },
   { src: "/product/reel-front-v2.webp", alt: "Fly Thread, front view with clip", w: 1896, h: 2528, bg: "linear-gradient(90deg,#e2e2e2 50%,#eceaea 50%)" },
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
