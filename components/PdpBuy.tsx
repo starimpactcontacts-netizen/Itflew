@@ -59,13 +59,15 @@ export default function PdpBuy({
   const delivery = useDelivery();
 
   useEffect(() => {
-    try { setSaved(localStorage.getItem(wishKey) === "1"); } catch {}
-  }, []);
+    const read = () => { try { setSaved(localStorage.getItem(wishKey) === "1"); } catch {} };
+    read();
+    window.addEventListener("itflew-wish", read);
+    return () => window.removeEventListener("itflew-wish", read);
+  }, [wishKey]);
   const toggleSave = () => {
-    setSaved((v) => {
-      try { localStorage.setItem(wishKey, v ? "0" : "1"); } catch {}
-      return !v;
-    });
+    try { localStorage.setItem(wishKey, saved ? "0" : "1"); } catch {}
+    setSaved(!saved);
+    window.dispatchEvent(new Event("itflew-wish"));
   };
 
   // show the bottom bar once the main Add to cart button has scrolled off the top

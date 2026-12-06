@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
 import TrackPanel from "./TrackPanel";
+import { useWishlist } from "@/lib/wishlist";
 
 export default function Header() {
   const { qty, setOpen } = useCart();
@@ -13,6 +14,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
   const [track, setTrack] = useState(false);
+  const wish = useWishlist().saved ?? [];
   const path = usePathname();
   const router = useRouter();
   const overlay = path === "/";
@@ -91,8 +93,8 @@ export default function Header() {
         <Image src={solid && !dark ? "/wordmark-black.png" : "/wordmark-white.png"} alt="It Flew!" width={672} height={140} priority />
       </Link>
       <div className="hd-side hd-right">
-        <Link href="/products/fly-thread" className="icon-btn hd-heart" aria-label="Wishlist" onClick={() => setMenu(false)}>
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+        <Link href="/wishlist" className="icon-btn hd-heart" aria-label={wish.length ? `Wishlist, ${wish.length} saved` : "Wishlist"} onClick={() => setMenu(false)}>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill={wish.length ? "currentColor" : "none"} /></svg>
         </Link>
         <button className="icon-btn" aria-label="Track your order" onClick={() => { setMenu(false); setTrack(true); }}>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8" /></svg>

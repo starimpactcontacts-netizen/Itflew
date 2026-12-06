@@ -1449,3 +1449,28 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .ck-switch[aria-checked="true"] span { transform: translateX(18px); }
 .tk-order + .tk-order { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e6e6e6; }
 .tk-items { margin: -8px 0 16px; font-size: 14px; color: #555; }
+
+/* ---- Wishlist ---- */
+.wl { min-height: 60vh; padding: 0 0 80px; border-top: 1px solid #e6e6e6; background: #fff; color: #000; }
+.wl-empty { text-align: center; padding: 56px 20px 40px; }
+.wl-empty h1 { margin: 0 0 18px; font-size: clamp(24px, 6.4vw, 30px); text-transform: none; letter-spacing: 0; }
+.wl-empty p { margin: 0 0 26px; color: #666; font-size: 15px; line-height: 1.6; }
+.wl-head { padding-bottom: 28px; }
+.wl-head p { margin: 0; }
+.wl-cta { display: inline-block; background: #000; color: #fff; border-radius: 999px; padding: 15px 26px; font-size: 15px; }
+.wl-h2 { margin: 24px 0 22px; padding: 0 20px; font-size: clamp(20px, 5.4vw, 24px); text-transform: none; letter-spacing: 0; }
+.wl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.wl-card { min-width: 0; padding-bottom: 26px; }
+.wl-media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
+.wl-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wl-heart { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.85); color: #000; cursor: pointer; }
+.wl-heart.on { color: #000; }
+.wl-name { display: block; margin: 14px 14px 4px; font-family: var(--display); text-transform: uppercase; font-size: 17px; -webkit-text-stroke: .025em currentColor; }
+.wl-price { margin: 0 14px 12px; font-size: 14px; color: #555; }
+.wl-add { margin: 0 14px; background: none; border: 0; padding: 0 0 2px; border-bottom: 1px solid #000; color: #000; font: inherit; font-size: 14px; cursor: pointer; }
+@media (min-width: 900px) {
+  .wl-grid { grid-template-columns: repeat(4, 1fr); }
+  .wl-h2 { padding: 0 60px; }
+  .wl-empty { padding-top: 80px; }
+}
+.wl-empty p { max-width: 420px; margin-left: auto; margin-right: auto; }
