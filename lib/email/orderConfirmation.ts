@@ -1,3 +1,4 @@
+import { SANS, TITLE } from "./style";
 // Order confirmation email (HTML + plain text), styled like the store: Marcellus, black and white, real wordmark.
 export type ConfirmationInput = {
   orderNumber: string;
@@ -22,7 +23,7 @@ export type ConfirmationInput = {
 };
 
 const SITE = "https://itflew.com";
-const FONT = "'Marcellus', Georgia, 'Times New Roman', serif";
+const FONT = SANS;
 const money = (c: number) => `$${(c / 100).toFixed(2)}`;
 const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ESC[ch]);
@@ -61,7 +62,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
   <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/wordmark-white.png" width="168" height="35" alt="IT FLEW!" style="display:block;border:0;width:168px;height:auto;"></a>
 </td></tr>
 <tr><td style="padding:34px 28px 6px;">
-  <div style="font-family:${FONT};font-size:28px;line-height:1.2;color:#000;">Thanks, ${esc(first)}. Your order is confirmed.</div>
+  <div style="${TITLE}font-size:28px;line-height:1.2;color:#000;">Thanks, ${esc(first)}. Your order is confirmed.</div>
   <p style="margin:14px 0 0;font-family:${FONT};font-size:17px;line-height:1.6;color:#333;">We're getting your order ready to ship. You'll get another email as soon as it's on its way.</p>
 </td></tr>
 <tr><td style="padding:24px 28px 0;">
@@ -90,16 +91,16 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
   </tr></table>
 </td></tr>
 <tr><td align="center" style="padding:28px 28px 6px;">
-  <a href="${SITE}/track" style="display:inline-block;background:#000;color:#fff;text-decoration:none;font-family:${FONT};font-size:17px;padding:15px 34px;border-radius:8px;">Track your order</a>
+  <a href="${SITE}/track" style="display:inline-block;background:#000;color:#fff;text-decoration:none;${TITLE}font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:15px 34px;border-radius:8px;">Track your order</a>
 </td></tr>
 <tr><td style="padding:26px 28px 8px;">
-  <div style="border-top:1px solid #eee;padding-top:24px;font-family:${FONT};font-size:21px;color:#000;">How did you hear about us?</div>
+  <div style="border-top:1px solid #eee;padding-top:24px;${TITLE}font-size:21px;color:#000;">How did you hear about us?</div>
   <p style="margin:6px 0 16px;font-family:${FONT};font-size:16px;color:#777;">One tap. It helps a small brand a lot.</p>
   ${buttons}
 </td></tr>
 <tr><td style="padding:16px 28px 30px;font-family:${FONT};font-size:16px;line-height:1.6;color:#444;">
   Questions? Just reply to this email, or write to <a href="mailto:support@itflew.com" style="color:#000;">support@itflew.com</a>.
-  <div style="margin-top:14px;color:#000;">It Flew! Team</div>
+  <div style="margin-top:14px;color:#000;${TITLE}font-size:18px;">It Flew! Team</div>
 </td></tr>
 <tr><td align="center" style="background:#000;padding:18px;font-family:${FONT};font-size:14px;color:#9a9a9a;">
   It Flew! · Stockholm, Sweden · <a href="https://www.instagram.com/itflewmagic" style="color:#9a9a9a;">@itflewmagic</a>
