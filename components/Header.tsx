@@ -25,20 +25,38 @@ export default function Header() {
     const on = () => {
       setScrolled(window.scrollY > 40);
       const hh = document.querySelector(".header")?.getBoundingClientRect().height ?? 64;
-      // black header while it sits over a black section (Now Showing), and once the footer is in view
-      const dark = Array.from(document.querySelectorAll<HTMLElement>(".collection")).some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top < hh / 2 && r.bottom > hh / 2;
-      });
+      // black header whenever it sits over a black section (Now Showing, product page story, footer…):
+      // look at what is directly under the bar and find the first painted background behind it.
+      const y = hh / 2, x = window.innerWidth / 2;
+      let dark = false;
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (el.closest(".header")) continue;
+        let n: Element | null = el, found = false;
+        while (n && n !== document.body && n !== document.documentElement) {
+          const bg = getComputedStyle(n).backgroundColor;
+          const m = bg.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
+          if (m && (m[4] === undefined || +m[4] > 0.6)) {
+            const black = +m[1] < 40 && +m[2] < 40 && +m[3] < 40;
+            const big = (n as HTMLElement).offsetHeight >= window.innerHeight * 0.5;
+            // a small black box (a card, a video frame) doesn't decide it: keep looking at what holds it
+            if (!black || big) { dark = black; found = true; break; }
+          }
+          n = n.parentElement;
+        }
+        if (found) break;
+      }
       setOverFooter(dark);
     };
+    let raf = 0;
+    const tick = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(on); };
     on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+    window.addEventListener("scroll", tick, { passive: true });
+    window.addEventListener("resize", tick);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", tick); window.removeEventListener("resize", tick); };
+  }, [path]);
 
   const solid = !overlay || scrolled || menu;
-  const dark = overFooter && !menu;
+  const dark = overFooter && !menu && solid;
 
   if (path.startsWith("/checkout")) {
     return (
