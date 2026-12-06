@@ -27,7 +27,7 @@ export default function FlyRingPage() {
     <main className="pd">
       <meta property="og:type" content="product" />
       <meta property="product:brand" content="It Flew!" />
-      <meta property="product:availability" content="in stock" />
+      <meta property="product:availability" content={RING.soldOut ? "out of stock" : "in stock"} />
       <meta property="product:condition" content="new" />
       <meta property="product:price:amount" content={RING.price.toFixed(2)} />
       <meta property="product:price:currency" content="USD" />

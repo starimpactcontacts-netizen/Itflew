@@ -52,7 +52,7 @@ export default function RingStory() {
         "@type": "Offer",
         price: RING.price.toFixed(2),
         priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
+        availability: RING.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         url: "https://itflew.com/products/fly-ring",
         seller: { "@id": "https://itflew.com/#organization" },

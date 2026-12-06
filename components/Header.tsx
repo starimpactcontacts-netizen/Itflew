@@ -26,7 +26,8 @@ export default function Header() {
   useEffect(() => {
     const on = () => {
       setScrolled(window.scrollY > 40);
-      const hh = document.querySelector(".header")?.getBoundingClientRect().height ?? 64;
+      const hr = document.querySelector(".header")?.getBoundingClientRect();
+      const hh = hr ? hr.top * 2 + hr.height : 64; // centre of the bar = hh / 2
       // black header whenever it sits over a black section (Now Showing, product page story, footer…):
       // look at what is directly under the bar and find the first painted background behind it.
       const y = hh / 2, x = window.innerWidth / 2;

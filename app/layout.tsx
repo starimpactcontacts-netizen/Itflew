@@ -5,6 +5,7 @@ import Image from "next/image";
 import "./globals.css";
 import { CartProvider } from "@/components/CartProvider";
 import Header from "@/components/Header";
+import RestockBar from "@/components/RestockBar";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <CartProvider>
-          <PublicOnly><Header /></PublicOnly>
+          <PublicOnly><RestockBar /><Header /></PublicOnly>
           {children}
           <PublicOnly>
             <SiteChrome>

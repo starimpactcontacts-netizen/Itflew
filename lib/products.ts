@@ -36,6 +36,7 @@ export const RING: Product = {
   image: "/product/fly-ring-hands.webp",
   bagNote: (q) => `All 3 sizes included · ${q * 3} rings`,
   price: 29,
+  soldOut: true,
   blurb:
     "A stainless steel band with a strong rare-earth magnet hidden inside. It looks like any ring, yet it lets you slide coins, spin pens, move paper clips and swing a compass needle with nothing touching them.",
   details: [
