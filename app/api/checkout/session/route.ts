@@ -52,6 +52,7 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ url: session.url });
   } catch (e) {
+    if (e instanceof Error && e.message === "SOLD_OUT") return NextResponse.json({ error: "Sorry, that's sold out right now. We're restocking soon." }, { status: 409 });
     console.error("checkout session", e);
     return NextResponse.json({ error: "Checkout is unavailable right now." }, { status: 500 });
   }

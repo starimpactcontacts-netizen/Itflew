@@ -117,15 +117,15 @@ export default function PdpBuy({
         </div>
       )}
 
-      <button ref={addRef} className="dr-add dr-pill" onClick={() => add(qty, product.slug)}>
-        Add to cart{qty > 1 ? ` · ${formatPrice(product.price * qty)}` : ""}
+      <button ref={addRef} className="dr-add dr-pill" onClick={() => add(qty, product.slug)} disabled={product.soldOut}>
+        {product.soldOut ? "Out of stock" : <>Add to cart{qty > 1 ? ` · ${formatPrice(product.price * qty)}` : ""}</>}
       </button>
       <button className="dr-advisor" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>Questions? Chat with us</button>
-      <p className="dr-ship"><svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg><span><strong className="dr-instock">In stock!</strong> · Ships within 48 hours · 30-day returns.</span></p>
+      <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Ships within 48 hours · 30-day returns.</>}</span></p>
 
       <div className={`dr-sticky${sticky ? " show" : ""}`} aria-hidden={!sticky}>
-        <button className="dr-add dr-pill" onClick={() => add(qty, product.slug)} tabIndex={sticky ? 0 : -1}>
-          Add to cart · {formatPrice(product.price * qty)}
+        <button className="dr-add dr-pill" onClick={() => add(qty, product.slug)} tabIndex={sticky ? 0 : -1} disabled={product.soldOut}>
+          {product.soldOut ? "Out of stock" : `Add to cart · ${formatPrice(product.price * qty)}`}
         </button>
       </div>
 

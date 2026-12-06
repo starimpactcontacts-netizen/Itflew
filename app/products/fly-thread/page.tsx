@@ -23,7 +23,7 @@ export default function ProductPage() {
       {/* product tags read by Instagram / Facebook product linking */}
       <meta property="og:type" content="product" />
       <meta property="product:brand" content="It Flew!" />
-      <meta property="product:availability" content="in stock" />
+      <meta property="product:availability" content={ITR.soldOut ? "out of stock" : "in stock"} />
       <meta property="product:condition" content="new" />
       <meta property="product:price:amount" content={ITR.price.toFixed(2)} />
       <meta property="product:price:currency" content="USD" />

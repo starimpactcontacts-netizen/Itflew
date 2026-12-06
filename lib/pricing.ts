@@ -10,7 +10,10 @@ export const SHIPPING_CENTS = 700; // flat $7 standard shipping per order
 // Codes apply to the whole order subtotal, so they work on any product in the cart.
 export function priceFor(itemsIn: CartItems, welcome: boolean, promoPercent = 0) {
   let items = cleanItems(itemsIn);
-  if (!Object.keys(items).length) items = { "fly-thread": 1 };
+  if (!Object.keys(items).length) {
+    if (CATALOG["fly-thread"].soldOut) throw new Error("SOLD_OUT");
+    items = { "fly-thread": 1 };
+  }
   const lines = Object.entries(items).map(([slug, qty]) => ({ slug, qty, amount: Math.round(CATALOG[slug].price * 100) * qty }));
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
   const welcomePct = welcome ? WELCOME_DISCOUNT * 100 : 0;

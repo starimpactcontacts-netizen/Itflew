@@ -37,7 +37,7 @@ function Card({ slug, saved, toggle }: { slug: string; saved: boolean; toggle: (
       </div>
       <Link href={href} className="wl-name">{p.name}</Link>
       <p className="wl-price">{formatPrice(p.price)}</p>
-      <button type="button" className="wl-add" onClick={() => add(1, slug)}>Add to cart</button>
+      <button type="button" className="wl-add" onClick={() => add(1, slug)} disabled={p.soldOut}>{p.soldOut ? "Out of stock" : "Add to cart"}</button>
     </article>
   );
 }

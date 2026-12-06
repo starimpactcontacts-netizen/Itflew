@@ -1474,3 +1474,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
   .wl-empty { padding-top: 80px; }
 }
 .wl-empty p { max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* Sold out: buttons stay visible but can't be pressed */
+.dr-add:disabled, .atc-btn:disabled, .wl-add:disabled, .shop-all:disabled { opacity: .45; cursor: not-allowed; }
+.dr-add:disabled:hover { background: #33353a; }
+.tut-ctas .atc-btn:disabled { background: #000; }

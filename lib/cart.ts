@@ -9,7 +9,7 @@ export function cleanItems(raw: unknown): CartItems {
   const out: CartItems = {};
   if (!raw || typeof raw !== "object") return out;
   for (const [slug, v] of Object.entries(raw as Record<string, unknown>)) {
-    if (!CATALOG[slug]) continue;
+    if (!CATALOG[slug] || CATALOG[slug].soldOut) continue;
     const n = Math.max(0, Math.min(MAX_LINE_QTY, Math.floor(Number(v) || 0)));
     if (n > 0) out[slug] = n;
   }

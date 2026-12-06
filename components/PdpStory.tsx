@@ -63,7 +63,7 @@ export default function PdpStory() {
         "@type": "Offer",
         price: ITR.price.toFixed(2),
         priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
+        availability: ITR.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         url: "https://itflew.com/products/fly-thread",
         seller: { "@id": "https://itflew.com/#organization" },

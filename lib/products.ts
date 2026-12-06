@@ -5,6 +5,7 @@ export type Product = {
   image: string; // small product shot for bag, checkout and emails
   bagNote: (qty: number) => string; // what's included, shown in bag/checkout/email
   price: number; // USD — placeholder, set the real price here
+  soldOut?: boolean; // true = shown as Out of stock and can't be added to the bag or bought
   blurb: string;
   details: string[];
 };
@@ -16,6 +17,7 @@ export const ITR: Product = {
   image: "/product/reel-angle-v2.webp",
   bagNote: (q) => `Buy 1, Get 3 · ${q * 3} reels included`,
   price: 19,
+  soldOut: true,
   blurb:
     "A pocket-sized reel loaded with invisible thread. Clip it on, pull it out, and make rings, bills and cards rise from your fingertips — then let it all vanish back into the reel.",
   details: [

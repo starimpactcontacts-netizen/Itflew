@@ -79,6 +79,7 @@ export async function POST(req: Request) {
       promoError: promo && !pct ? "That code isn't valid or has already been used." : null,
     });
   } catch (e) {
+    if (e instanceof Error && e.message === "SOLD_OUT") return NextResponse.json({ error: "Sorry, that's sold out right now. We're restocking soon." }, { status: 409 });
     console.error("checkout intent", e);
     return NextResponse.json({ error: "Checkout is unavailable right now." }, { status: 500 });
   }
