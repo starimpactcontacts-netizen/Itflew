@@ -53,13 +53,14 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
     .join("");
 
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
-<style>@import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');</style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');:root{color-scheme:light only;}</style>
 </head><body style="margin:0;padding:0;background:#f2f2f2;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f2;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:12px;overflow:hidden;font-family:${FONT};color:#000;">
-<tr><td align="center" style="background:#000;padding:30px 28px;">
-  <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/wordmark-white.png" width="168" height="35" alt="IT FLEW!" style="display:block;border:0;width:168px;height:auto;"></a>
+<tr><td align="center" bgcolor="#000000" style="background:#000;background-image:linear-gradient(#000,#000);padding:0;line-height:0;font-size:0;">
+  <a href="${SITE}" style="text-decoration:none;display:block;"><img src="${SITE}/email-header.png" width="560" alt="IT FLEW!" style="display:block;border:0;width:100%;max-width:560px;height:auto;"></a>
 </td></tr>
 <tr><td style="padding:34px 28px 6px;">
   <div style="${TITLE}font-size:28px;line-height:1.2;color:#000;">Thanks, ${esc(first)}. Your order is confirmed.</div>
@@ -91,7 +92,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
   </tr></table>
 </td></tr>
 <tr><td align="center" style="padding:28px 28px 6px;">
-  <a href="${SITE}/track" style="display:inline-block;background:#000;color:#fff;text-decoration:none;${TITLE}font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:15px 34px;border-radius:8px;">Track your order</a>
+  <a href="${SITE}/track" style="display:inline-block;background:#000;background-image:linear-gradient(#000,#000);color:#fff;text-decoration:none;${TITLE}font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:15px 34px;border-radius:8px;">Track your order</a>
 </td></tr>
 <tr><td style="padding:26px 28px 8px;">
   <div style="border-top:1px solid #eee;padding-top:24px;${TITLE}font-size:21px;color:#000;">How did you hear about us?</div>
@@ -102,7 +103,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
   Questions? Just reply to this email, or write to <a href="mailto:support@itflew.com" style="color:#000;">support@itflew.com</a>.
   <div style="margin-top:14px;color:#000;${TITLE}font-size:18px;">It Flew! Team</div>
 </td></tr>
-<tr><td align="center" style="background:#000;padding:18px;font-family:${FONT};font-size:14px;color:#9a9a9a;">
+<tr><td align="center" bgcolor="#000000" style="background:#000;background-image:linear-gradient(#000,#000);padding:18px;font-family:${FONT};font-size:14px;color:#9a9a9a;">
   It Flew! · Stockholm, Sweden · <a href="https://www.instagram.com/itflewmagic" style="color:#9a9a9a;">@itflewmagic</a>
 </td></tr>
 </table></td></tr></table></body></html>`;
