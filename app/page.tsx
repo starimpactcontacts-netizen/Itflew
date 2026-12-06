@@ -36,6 +36,13 @@ const jsonLd = [
       description: "Viral Cartel Inc. is a marketing powerhouse from Stockholm, Sweden, featured in Business Insider.",
       address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
       url: "https://viral-cartel.com",
+      subjectOf: {
+        "@type": "NewsArticle",
+        headline: "Hollywood Pays 17-Year-Old up to $20,000 to Boost Trailers on TikTok",
+        url: "https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12",
+        datePublished: "2025-12",
+        publisher: { "@type": "Organization", name: "Business Insider", url: "https://www.businessinsider.com" },
+      },
       sameAs: ["https://viral-cartel.com"],
       foundingDate: "2024",
     },
