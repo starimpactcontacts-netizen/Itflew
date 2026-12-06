@@ -1401,3 +1401,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .tut-kicker,
 .tut-link,
 .tv-play { letter-spacing: .04em; }
+/* stock line: tick + "In stock!" */
+.dr-ship { gap: 7px; }
+.dr-check { flex: none; color: #000; }
+.dr-instock { font-weight: 500; color: #000; }
+.dr-ship { display: block; }
+.dr-check { display: inline-block; vertical-align: -2px; margin-right: 6px; }
