@@ -1377,3 +1377,27 @@ html[data-theme="dark"] .collection img, html[data-theme="dark"] .collection vid
 .kicker { font-family: var(--display); }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 :where(.ab h2, .ab-hero h1, .ab-th, .ab-tr [role="rowheader"], .ab-why h3, .ab-why li > span, .ad-brand, .ad-login-card h1, .ad-on, .ad-sec h2, .ad-stat strong, .ad-strip strong, .bag-head h2, .btn, .co-h h2, .co-h2, .co-title, .display, .dr-desc h2, .dr-name, .dr-offer strong, .emblem-line, .emblem-link, .form-msg.ok, .fs-acc summary span, .fs-copy, .fs-title, .hero-link, .hero-title-dior, .insp-top, .kicker, .lg-card h1, .lg-card h2, .link-cta, .lvf-acc summary, .lvf-h, .menu a, .pager, .pd .dr-name, .pd .dr-offer strong, .pd .ps-h2, .pd .ps-promise strong, .pd .ps-step-copy h3, .pd .ring-steps h3, .pd-acc summary, .pd-add, .pd-h2, .pd-label, .pd-links a, .pd-perks li, .pd-price, .pd-select select, .pd-steps span, .pd-steps strong, .pd-title, .price, .ps-h2, .ps-promise strong, .ps-step-copy h3, .ring-steps h3, .sc-head strong, .shop-all, .slide-name, .slide-price, .slide-tag, .step-c, .step-n, .step-t, .tk-head h2, .tut-caption span, .tut-count, .tut-kicker, .tut-link, .tut-title, .tv-play, h1, h2, h3) { -webkit-text-stroke: .025em currentColor; }
+
+/* tighter tracking: no wide-gapped caps anywhere */
+.a11y-head h2,
+.btn,
+.fs-copy,
+.hero-link,
+.insp-top,
+.kicker,
+.link-cta,
+.lvf-acc summary,
+.lvf-h,
+.pd-acc summary,
+.pd-add,
+.pd-label,
+.pd-links a,
+.pd-perks li,
+.pd-price span,
+.pd-select select,
+.pd-steps strong,
+.shop-all,
+.slide-tag,
+.tut-kicker,
+.tut-link,
+.tv-play { letter-spacing: .04em; }
