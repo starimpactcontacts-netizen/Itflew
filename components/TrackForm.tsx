@@ -13,15 +13,20 @@ const STEPS: { key: TrackedOrder["status"]; label: string }[] = [
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-function Result({ order, onBack }: { order: TrackedOrder; onBack: () => void }) {
+const NAMES: Record<string, string> = { "fly-thread": "Fly Thread", "fly-ring": "Fly Ring" };
+const itemsLabel = (items: TrackedOrder["items"]) =>
+  items ? Object.entries(items).map(([k, n]) => `${NAMES[k] ?? k} × ${n}`).join(", ") : "";
+
+function OrderCard({ order }: { order: TrackedOrder }) {
   const cancelled = order.status === "cancelled";
   const current = STEPS.findIndex((s) => s.key === order.status);
   return (
-    <div className="tk-result">
+    <div className="tk-order">
       <div className="tk-result-head">
         <span>Order {order.order_number}</span>
         <span>Placed {fmt(order.created_at)}</span>
       </div>
+      {itemsLabel(order.items) && <p className="tk-items">{itemsLabel(order.items)}</p>}
       {cancelled ? (
         <p className="tk-cancel">This order was cancelled.</p>
       ) : (
@@ -45,6 +50,14 @@ function Result({ order, onBack }: { order: TrackedOrder; onBack: () => void }) 
         </p>
       )}
       <p className="tk-muted">Last update {fmt(order.updated_at)}</p>
+    </div>
+  );
+}
+
+function Result({ orders, onBack }: { orders: TrackedOrder[]; onBack: () => void }) {
+  return (
+    <div className="tk-result">
+      {orders.map((o) => <OrderCard key={o.order_number} order={o} />)}
       <button className="tk-link" onClick={onBack}>Track another order</button>
     </div>
   );
@@ -52,22 +65,17 @@ function Result({ order, onBack }: { order: TrackedOrder; onBack: () => void }) 
 
 export default function TrackForm() {
   const [state, action, pending] = useActionState<TrackState, FormData>(trackOrder, null);
-  const [order, setOrder] = useState("");
-  const [email, setEmail] = useState("");
+  const [q, setQ] = useState("");
   const [showResult, setShowResult] = useState(true);
-  const ready = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && order.trim().length > 2;
+  const ready = q.trim().length > 2;
 
-  if (state?.kind === "found" && showResult) return <Result order={state.order} onBack={() => setShowResult(false)} />;
+  if (state?.kind === "found" && showResult) return <Result orders={state.orders} onBack={() => setShowResult(false)} />;
 
   return (
     <form action={(fd) => { setShowResult(true); action(fd); }} className="tk-form">
       <label className="tk-field">
-        <input name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder=" " autoComplete="email" />
-        <span>* Email address</span>
-      </label>
-      <label className="tk-field">
-        <input name="order" value={order} onChange={(e) => setOrder(e.target.value)} required placeholder=" " autoComplete="off" maxLength={64} />
-        <span>* Order number</span>
+        <input name="q" value={q} onChange={(e) => setQ(e.target.value)} required placeholder=" " autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} />
+        <span>* Email, order number or tracking number</span>
       </label>
       {state?.kind === "error" && <p className="tk-err" role="alert">{state.message}</p>}
       <button className="tk-btn" disabled={!ready || pending}>{pending ? "Checking…" : "Continue"}</button>
