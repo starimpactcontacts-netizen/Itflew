@@ -1421,3 +1421,29 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .dr-instock { font-weight: 500; color: #000; }
 .dr-ship { display: block; }
 .dr-check { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+
+/* ---- Cookie consent: frosted glass card (Gentle Monster style) ---- */
+.ck-wrap { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(0,0,0,.45); animation: ck-fade .25s ease; }
+@keyframes ck-fade { from { opacity: 0; } }
+@media (min-width: 700px) { .ck-wrap { align-items: center; } }
+.ck-card { position: relative; width: 100%; max-width: 560px; max-height: calc(100svh - 40px); display: flex; flex-direction: column;
+  padding: 30px 24px 22px; border-radius: 16px; color: #111; font-family: var(--sans);
+  background: rgba(236,236,238,.82); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 20px 60px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.6); animation: bag-up .3s cubic-bezier(.2,.8,.2,1); }
+.ck-copy { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: #222; -webkit-text-stroke: 0; letter-spacing: 0; }
+.ck-primary { margin-top: 18px; width: 100%; height: 56px; flex: none; border: 0; border-radius: 10px; background: #111; color: #fff; font: inherit; font-size: 16px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
+.ck-text-btn { margin-top: 10px; height: 52px; background: none; border: 0; color: #111; font: inherit; font-size: 16px; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
+.ck-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.75); color: #444; display: grid; place-items: center; cursor: pointer; z-index: 1; }
+.ck-scroll { overflow-y: auto; min-height: 0; padding-right: 4px; }
+.ck-title { margin: 0 44px 22px 0; font-family: var(--sans) !important; font-weight: 400; font-size: 17px; letter-spacing: .02em; text-transform: uppercase; -webkit-text-stroke: 0 !important; }
+.ck-more { display: inline-block; margin: -4px 0 18px; font-size: 15px; color: #111; text-decoration: underline; text-underline-offset: 3px; }
+.ck-row { padding: 18px 0; }
+.ck-row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ck-row-toggle { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; color: #111; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.ck-row-text { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #444; }
+.ck-always { font-size: 15px; color: #111; white-space: nowrap; }
+.ck-switch { flex: none; position: relative; width: 46px; height: 28px; border-radius: 999px; border: 0; padding: 0; background: rgba(0,0,0,.12); cursor: pointer; transition: background .2s; }
+.ck-switch span { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.ck-switch[aria-checked="true"] { background: #111; }
+.ck-switch[aria-checked="true"] span { transform: translateX(18px); }
