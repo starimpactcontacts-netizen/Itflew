@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import WaitlistForm from "./WaitlistForm";
 import ChatLink from "./ChatLink";
+import Accessibility from "./Accessibility";
 
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Shop", links: [["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"], ["How it flies", "/#how"], ["Gift ideas", "/#now-showing"]] },
@@ -97,6 +98,7 @@ export default function Footer() {
           <Link href="/privacy">Legal &amp; privacy</Link>
           <Link href="/terms">Terms of sale</Link>
           <Link href="/privacy#cookies">Cookies</Link>
+          <Accessibility />
         </nav>
       </div>
       <div className="lvf-mark">

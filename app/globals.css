@@ -1328,3 +1328,42 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   border-bottom: 1px solid rgba(255,255,255,.12);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
 }
+
+/* ---- Accessibility panel ---- */
+.lvf-legal .a11y-open { background: none; border: 0; padding: 0; font: inherit; font-size: 15px; color: inherit; cursor: pointer; }
+.lvf-legal .a11y-open:hover { text-decoration: underline; text-underline-offset: 4px; }
+.a11y-wrap { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; }
+.a11y-panel { width: 100%; max-width: 440px; background: #fff; color: #000; padding: 22px 22px calc(26px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.2); font-family: var(--sans); animation: bag-up .3s cubic-bezier(.2,.8,.2,1); }
+@media (min-width: 700px) { .a11y-wrap { align-items: center; } .a11y-panel { border-radius: 16px; } }
+.a11y-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.a11y-head h2 { margin: 0; font-family: var(--font-display), serif; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-size: 20px; -webkit-text-stroke: .03em currentColor; }
+.a11y-x { background: none; border: 0; padding: 4px; color: #000; cursor: pointer; display: grid; }
+.a11y-label { margin: 0; font-size: 15px; font-weight: 500; }
+.a11y-hint { margin: 3px 0 0; font-size: 13px; color: #555; }
+.a11y-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #000; border-radius: 999px; padding: 3px; margin: 10px 0 8px; }
+.a11y-seg button { background: none; border: 0; border-radius: 999px; padding: 10px; font: inherit; font-size: 14px; color: #000; cursor: pointer; }
+.a11y-seg button.on { background: #000; color: #fff; }
+.a11y-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #e6e6e6; }
+.a11y-switch { flex: none; position: relative; width: 50px; height: 30px; border-radius: 999px; border: 0; background: #d4d4d4; cursor: pointer; transition: background .2s; padding: 0; }
+.a11y-switch span { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.a11y-switch[aria-checked="true"] { background: #000; }
+.a11y-switch[aria-checked="true"] span { transform: translateX(20px); }
+.a11y-reset { margin-top: 10px; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: #555; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* Larger text */
+html[data-text="lg"] body { zoom: 1.15; }
+/* Reduce motion */
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+/* Underline links */
+html[data-links="underline"] a { text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* Dark mode: the site is pure black and white, so flip it; photos, video and artwork flip back to stay true */
+html[data-theme="dark"] { filter: invert(1) hue-rotate(180deg); background: #fff; }
+html[data-theme="dark"] img:not([src*="wordmark"]), html[data-theme="dark"] video, html[data-theme="dark"] iframe, html[data-theme="dark"] canvas,
+html[data-theme="dark"] .tut-stage::before, html[data-theme="dark"] .hero.hero-v5::before, html[data-theme="dark"] .slide-media .poster { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-theme="dark"] .slide-media .poster img { filter: none !important; }
+/* dark mode: sections already designed dark (hero, Now Showing) stay exactly as designed; arrows stay black on the light tiles */
+html[data-theme="dark"] .hero, html[data-theme="dark"] .collection, html[data-theme="dark"] .tut-arrows { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-theme="dark"] .hero img, html[data-theme="dark"] .hero video, html[data-theme="dark"] .hero.hero-v5::before,
+html[data-theme="dark"] .collection img, html[data-theme="dark"] .collection video, html[data-theme="dark"] .collection .slide-media .poster { filter: none !important; }

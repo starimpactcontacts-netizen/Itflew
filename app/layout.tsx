@@ -11,6 +11,7 @@ import SiteChrome from "@/components/SiteChrome";
 import SupportChat from "@/components/SupportChat";
 import CookieBanner from "@/components/CookieBanner";
 import PublicOnly from "@/components/PublicOnly";
+import { A11Y_BOOT } from "@/lib/a11y";
 
 // Closest open match to the Emaar-style flared Roman capitals.
 const display = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -38,7 +39,10 @@ export const viewport: Viewport = { themeColor: "#121214" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT }} />
+      </head>
       <body>
         <CartProvider>
           <PublicOnly><Header /></PublicOnly>

@@ -60,7 +60,7 @@ export default function Snow() {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce") return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const sprites = [0, 1, 2].map((v) => makeSprite(Math.round(28 * dpr), v));

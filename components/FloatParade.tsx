@@ -39,7 +39,7 @@ export default function FloatParade() {
     const el = track.current;
     const sec = section.current;
     if (!el || !sec) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const items = Array.from(el.querySelectorAll<HTMLElement>(".fp-item"));
     const paths = items.map((it) => it.querySelector<SVGPathElement>("path")!);
