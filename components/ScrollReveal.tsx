@@ -9,7 +9,7 @@ const TARGETS = [
   ".emblem-mark", ".emblem-line", ".emblem-link", ".emblem-tile",
   ".collection-head", ".collection .slide",
   ".fp", ".tut-head", ".tut-stage",
-  ".pd-top .pd-info", ".ps-promise li", ".ps-tut", ".ps-sec", ".ring-steps li", ".rvw-list li",
+  ".ps-promise li", ".ps-tut > *", ".ps-sec > *", ".ring-steps li", ".rvw-list li",
   ".lvf-grid > *", ".lvf-connect", ".lvf-bar",
   ".ab section", ".legal section", ".wl-card",
 ].join(",");

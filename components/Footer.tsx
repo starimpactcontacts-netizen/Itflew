@@ -94,7 +94,7 @@ export default function Footer() {
       <div className="lvf-bar">
         <p className="lvf-ship">Originated in Stockholm, Sweden · Shipping worldwide</p>
         <nav className="lvf-legal" aria-label="Legal">
-          <Link href="/sitemap.xml">Sitemap</Link>
+          <a href="/sitemap.xml">Sitemap</a>
           <Link href="/privacy">Legal &amp; privacy</Link>
           <Link href="/terms">Terms of sale</Link>
           <Link href="/privacy#cookies">Cookies</Link>
