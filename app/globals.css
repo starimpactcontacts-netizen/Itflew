@@ -1132,7 +1132,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tutorial { background: #fff !important; overflow: hidden !important; }
 .tutorial::before { content: none !important; }
 .tut-stage::before { display: block !important; content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 72%; filter: none !important;
-  background: url(/harlequin.svg) center top / 60px 80px repeat !important; }
+  background: url(/harlequin-red.svg) center top / 60px 80px repeat !important; }
 @media (min-width: 900px) { .tut-stage::before { background-size: 84px 112px !important; } }
 .tut-arrows { color: #000; filter: none; }
 .tut-arrows button { background: none; border-radius: 0; width: auto; height: auto; padding: 6px; place-items: center; }
@@ -1157,8 +1157,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .emblem-stage { transform: translateX(-60px); }
 @media (min-width: 900px) { .emblem-stage { transform: translateX(-70px); } }
 /* first row: blue diamonds rise out of white, no cream triangles along the top edge */
-.tut-stage::before { background: url(/harlequin-top.svg) center top / 60px 40px repeat-x, url(/harlequin.svg) center top / 60px 80px repeat !important; }
-@media (min-width: 900px) { .tut-stage::before { background: url(/harlequin-top.svg) center top / 84px 56px repeat-x, url(/harlequin.svg) center top / 84px 112px repeat !important; } }
+.tut-stage::before { background: url(/harlequin-top-red.svg) center top / 60px 40px repeat-x, url(/harlequin-red.svg) center top / 60px 80px repeat !important; }
+@media (min-width: 900px) { .tut-stage::before { background: url(/harlequin-top-red.svg) center top / 84px 56px repeat-x, url(/harlequin-red.svg) center top / 84px 112px repeat !important; } }
 
 /* Now Showing: black, Rabanne-style */
 .collection, .collection-head, .collection-body { background: #000 !important; color: #fff !important; }
