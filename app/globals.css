@@ -1518,3 +1518,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .emblem-tile img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 62%; background: #000; }
 .emblem-tile span { display: block; margin-top: 18px; font-family: var(--display); font-size: clamp(17px, 4.4vw, 30px); line-height: 1.3; color: #000; -webkit-text-stroke: .025em currentColor; }
 @media (min-width: 900px) { .emblem-tiles { margin-top: 72px; gap: 48px; } .emblem-tile span { margin-top: 28px; } }
+
+/* Discover: thin black corner frame around the emblem copy */
+.emblem-framed { position: relative; }
+.emblem-frame { position: absolute; top: -28px; bottom: 26px; left: 50%; width: min(calc(100vw - 32px), 920px); transform: translateX(-50%); pointer-events: none; }
+.ef-c { position: absolute; top: 0; width: 43%; height: 100%; }
+.ef-l { left: 0; }
+.ef-r { right: 0; transform: scaleX(-1); }
+.ef-c i { position: absolute; background: #000; }
+.ef-h1 { top: 12px; left: 12px; right: 0; height: 1px; }
+.ef-h2 { top: 21px; left: 30px; right: 16%; height: 1px; }
+.ef-v1 { top: 12px; left: 12px; bottom: 0; width: 1px; }
+.ef-v2 { top: 30px; left: 21px; bottom: 8%; width: 1px; }
+.ef-star { position: absolute; top: 0; left: 0; width: 24px; height: 24px; fill: #fff; stroke: #000; stroke-width: 1; }
+@media (min-width: 900px) { .emblem-frame { top: -40px; bottom: 34px; } }

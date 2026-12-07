@@ -98,8 +98,14 @@ export default function Home() {
       {/* EMBLEM: open cage, the bird is out */}
       <section className="emblem">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/emblem-black.svg" alt="" width={72} height={68} className="emblem-mark" />
-        <p className="emblem-line">Make anything fly.<br />No magic skills needed.</p>
+        <div className="emblem-framed">
+          <div className="emblem-frame" aria-hidden>
+            <span className="ef-c ef-l"><i className="ef-h1" /><i className="ef-h2" /><i className="ef-v1" /><i className="ef-v2" /><svg className="ef-star" viewBox="0 0 24 24" aria-hidden><path d="M12 1 13.6 10.4 23 12 13.6 13.6 12 23 10.4 13.6 1 12 10.4 10.4Z" /><path d="M12 8.5 15.5 12 12 15.5 8.5 12Z" /></svg></span>
+            <span className="ef-c ef-r"><i className="ef-h1" /><i className="ef-h2" /><i className="ef-v1" /><i className="ef-v2" /><svg className="ef-star" viewBox="0 0 24 24" aria-hidden><path d="M12 1 13.6 10.4 23 12 13.6 13.6 12 23 10.4 13.6 1 12 10.4 10.4Z" /><path d="M12 8.5 15.5 12 12 15.5 8.5 12Z" /></svg></span>
+          </div>
+          <img src="/emblem-black.svg" alt="" width={72} height={68} className="emblem-mark" />
+          <p className="emblem-line">Make anything fly.<br />No magic skills needed.</p>
+        </div>
         <Link href="/products/fly-thread" className="emblem-link">Discover</Link>
         <div className="emblem-tiles">
           <Link href="/products/fly-thread-pro" className="emblem-tile">
