@@ -1492,7 +1492,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 
 /* Tile section: black harlequin, red arrows (same red as the hero curtain), tighter bottom */
 .tut-arrows, html[data-theme="dark"] .tut-arrows { color: #a3212a; }
-.tut-stage { padding-bottom: 0; }
+.tut-stage { padding-bottom: 16px; }
 .tut-arrows button { padding-bottom: 0; }
-.tut-arrows { margin-bottom: -6px; }
-.tut-arrows { margin-top: 14px; }
+.tut-arrows { margin-bottom: 0; }
+.tut-arrows { margin-top: -30px; }
