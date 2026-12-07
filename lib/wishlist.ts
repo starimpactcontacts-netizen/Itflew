@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 // Saved items live in this browser (localStorage), so they're still there when the visitor comes back.
 // Keys match the ones the product pages already used, so earlier saves carry over.
 export const WISH_KEYS: Record<string, string> = {
+  "fly-thread-pro": "itflew-wish-pro",
   "fly-thread": "itflew-wish-itr",
   "fly-ring": "itflew-wish-ring",
 };

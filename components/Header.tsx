@@ -109,6 +109,7 @@ export default function Header() {
       {track && <TrackPanel onClose={() => setTrack(false)} />}
       {menu && (
         <div className="menu">
+          <Link href="/products/fly-thread-pro" onClick={() => setMenu(false)}>Fly Thread Pro</Link>
           <Link href="/products/fly-thread" onClick={() => setMenu(false)}>Fly Thread</Link>
           <Link href="/products/fly-ring" onClick={() => setMenu(false)}>Fly Ring</Link>
           <Link href="/#how" onClick={() => setMenu(false)}>How it works</Link>

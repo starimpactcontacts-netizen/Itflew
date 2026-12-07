@@ -5,11 +5,29 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Poster from "./Poster";
 import AddToCart from "./AddToCart";
-import { ITR, RING, formatPrice } from "@/lib/products";
+import { ITR, RING, PRO, formatPrice } from "@/lib/products";
 
 type Slide = { key: string; tag?: string; name: React.ReactNode; desc: string; price?: number; href: string; media: React.ReactNode };
 
 const SLIDES: Slide[] = [
+  {
+    key: "fly-thread-pro",
+    tag: "New",
+    name: <>Fly Thread<br />Pro</>,
+    desc: "Make the can fly.",
+    price: PRO.price,
+    href: "/products/fly-thread-pro",
+    media: (
+      <Image
+        className="cover"
+        src="/product/fly-thread-pro-1.webp"
+        alt="Fly Thread Pro, a compact black rig held in both hands"
+        width={843}
+        height={1264}
+        unoptimized
+      />
+    ),
+  },
   {
     key: "thread",
     name: <>Fly<br />Thread</>,

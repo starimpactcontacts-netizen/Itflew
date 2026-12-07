@@ -5,7 +5,7 @@ import ChatLink from "./ChatLink";
 import Accessibility from "./Accessibility";
 
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Shop", links: [["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"], ["How it flies", "/#how"], ["Gift ideas", "/#now-showing"]] },
+  { title: "Shop", links: [["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"], ["How it flies", "/#how"], ["Gift ideas", "/#now-showing"]] },
   { title: "Services", links: [["Track your order", "/track"], ["Shipping & returns", "/shipping-returns"], ["FAQ's", "/products/fly-thread#faq"], ["Contact us", "/contact"]] },
   { title: "About It Flew!", links: [["Our story", "/about"], ["Stockholm, Sweden", "/about"], ["Terms of sale", "/terms"], ["Privacy policy", "/privacy"]] },
 ];

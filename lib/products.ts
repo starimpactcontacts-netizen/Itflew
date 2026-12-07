@@ -48,7 +48,25 @@ export const RING: Product = {
   ],
 };
 
-export const CATALOG: Record<string, Product> = { [ITR.slug]: ITR, [RING.slug]: RING };
+export const PRO: Product = {
+  slug: "fly-thread-pro",
+  name: "Fly Thread Pro",
+  short: "Telekinesis can rig",
+  image: "/product/fly-thread-pro-thumb.webp",
+  bagNote: () => "Complete rig · ready to perform",
+  price: 49,
+  blurb:
+    "The big brother of Fly Thread. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm, with no thread snapping mid-trick.",
+  details: [
+    "Lifts a standard soda can up into your hand",
+    "Compact black rig that hides in your palm",
+    "Built for repeat performances, no thread to snap",
+    "Works close up, in person or on camera",
+    "Easy to learn with a little practice",
+  ],
+};
+
+export const CATALOG: Record<string, Product> = { [PRO.slug]: PRO, [ITR.slug]: ITR, [RING.slug]: RING };
 export const productBySlug = (slug: string) => CATALOG[slug];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;

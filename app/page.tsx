@@ -90,7 +90,7 @@ export default function Home() {
           <div className="hero-caption">
             <p className="hero-kicker">Holiday Season</p>
             <p className="hero-title-dior">The Gift That Flies</p>
-            <Link href="/products/fly-thread" className="hero-cta">Shop now</Link>
+            <Link href="/products/fly-thread-pro" className="hero-cta">Shop now</Link>
           </div>
         </div>
       </section>

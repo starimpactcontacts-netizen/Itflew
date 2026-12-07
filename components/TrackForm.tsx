@@ -13,7 +13,7 @@ const STEPS: { key: TrackedOrder["status"]; label: string }[] = [
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-const NAMES: Record<string, string> = { "fly-thread": "Fly Thread", "fly-ring": "Fly Ring" };
+const NAMES: Record<string, string> = { "fly-thread-pro": "Fly Thread Pro", "fly-thread": "Fly Thread", "fly-ring": "Fly Ring" };
 const itemsLabel = (items: TrackedOrder["items"]) =>
   items ? Object.entries(items).map(([k, n]) => `${NAMES[k] ?? k} × ${n}`).join(", ") : "";
 

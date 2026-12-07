@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import PdpGallery from "@/components/PdpGallery";
+import PdpBuy from "@/components/PdpBuy";
+import ProStory from "@/components/ProStory";
+import { PRO } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: { absolute: "Fly Thread Pro – Telekinesis Can Trick | It Flew!" },
+  description:
+    "Fly Thread Pro by It Flew!: a compact rig that hides in your hand and floats a soda can up off the table into your palm. No thread snapping mid-trick. $49.",
+  alternates: { canonical: "/products/fly-thread-pro" },
+  openGraph: {
+    title: "Fly Thread Pro – Telekinesis Can Trick | It Flew!",
+    description: "Float a soda can up into your hand. No thread snapping mid-trick.",
+    url: "/products/fly-thread-pro",
+    images: [{ url: "/product/fly-thread-pro-share.jpg", width: 1200, height: 1200, alt: "It Flew! Fly Thread Pro telekinesis can rig" }],
+  },
+};
+
+const SHOTS = [
+  { src: "/product/fly-thread-pro-1.webp", alt: "Fly Thread Pro, a compact black rig held in both hands", w: 843, h: 1264, bg: "#000000" },
+];
+
+export default function FlyThreadProPage() {
+  return (
+    <main className="pd">
+      <meta property="og:type" content="product" />
+      <meta property="product:brand" content="It Flew!" />
+      <meta property="product:availability" content={PRO.soldOut ? "out of stock" : "in stock"} />
+      <meta property="product:condition" content="new" />
+      <meta property="product:price:amount" content={PRO.price.toFixed(2)} />
+      <meta property="product:price:currency" content="USD" />
+      <meta property="product:retailer_item_id" content="fly-thread-pro" />
+      <div className="pd-top">
+        <PdpGallery shots={SHOTS} video={false} badge="New" />
+        <div className="pd-info">
+          <PdpBuy
+            slug="fly-thread-pro"
+            sub="Make the can fly. No thread snapping mid-trick."
+            offer={{ title: "Ready to perform", lead: "Everything you need is in the box.", unit: "Fly Thread Pro", per: 1 }}
+            more=" Set a can on the table, hold your hand above it and watch it rise into your palm. Do it again and again, without reloading thread."
+            tutorial={false}
+            wishKey="itflew-wish-pro"
+          />
+        </div>
+      </div>
+      <ProStory />
+    </main>
+  );
+}
