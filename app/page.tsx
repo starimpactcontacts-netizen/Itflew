@@ -101,6 +101,13 @@ export default function Home() {
         <img src="/emblem-black.svg" alt="" width={72} height={68} className="emblem-mark" />
         <p className="emblem-line">Make anything fly.<br />No magic skills needed.</p>
         <Link href="/products/fly-thread" className="emblem-link">Discover</Link>
+        <div className="emblem-tiles">
+          <Link href="/products/fly-thread-pro" className="emblem-tile">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/product/fly-thread-pro-1.webp" alt="Fly Thread Pro, a compact black rig held in both hands" width={843} height={1264} loading="lazy" />
+            <span>Fly Thread Pro</span>
+          </Link>
+        </div>
       </section>
 
       {/* PRODUCT — Rabanne-style contained card */}
