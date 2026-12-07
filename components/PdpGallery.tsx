@@ -13,7 +13,7 @@ const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
-export default function PdpGallery({ shots = THREAD_SHOTS, video = true, badge = "Buy 1, Get 3" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
+export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge = "Buy 1, Get 3" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
   const SHOTS = shots;
   // the tutorial clip sits second in the gallery so it's seen right away
   const SLIDES: (Shot | "video")[] = video ? [SHOTS[0], "video", ...SHOTS.slice(1)] : SHOTS;
@@ -54,6 +54,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = true, badge =
       if (!el) return;
       window.scrollTo({ top: 0, behavior: "smooth" });
       const k = SLIDES.indexOf("video");
+      if (k < 0) { document.getElementById("tutorial")?.scrollIntoView({ behavior: "smooth" }); return; }
       el.scrollTo({ left: k * el.clientWidth, behavior: "smooth" });
       setI(k);
       userPaused.current = false;
