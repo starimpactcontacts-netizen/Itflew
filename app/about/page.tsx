@@ -139,6 +139,17 @@ export default function About() {
         <Link href="/products/fly-thread" className="av-cta">Get the trick</Link>
       </section>
 
+      <section className="bi">
+        <p className="bi-kicker">Our team, as featured in</p>
+        <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener noreferrer" className="bi-logo" aria-label="Read the Business Insider article">
+          <img src="/press/business-insider.webp" alt="Business Insider" width={3714} height={1280} />
+        </a>
+        <p className="bi-copy">
+          It Flew! is built by the team behind Viral Cartel Inc., the company Business Insider covered for turning Hollywood trailers into viral TikTok edits. The same people who know what makes the internet stop scrolling are building itflew.com.
+        </p>
+        <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener noreferrer" className="bi-link">Read the article</a>
+      </section>
+
       <section className="ab-why">
         <h2>Why choose It Flew!</h2>
         <ul>

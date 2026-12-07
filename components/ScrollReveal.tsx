@@ -11,7 +11,7 @@ const TARGETS = [
   ".fp", ".tut-head", ".tut-stage",
   ".ps-promise li", ".ps-tut > *", ".ps-sec > *", ".ring-steps li", ".rvw-list li", ".aml-h", ".aml-sub", ".aml-grid > li",
   ".lvf-grid > *", ".lvf-connect", ".lvf-bar",
-  ".as-intro > *", ".as-media", ".as-body p", ".av-list li", ".av-stats > div",
+  ".as-intro > *", ".as-media", ".as-body p", ".av-list li", ".av-stats > div", ".bi > *",
 ].join(",");
 
 let io: IntersectionObserver | null = null;
