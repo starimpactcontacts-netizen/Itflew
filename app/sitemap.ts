@@ -4,7 +4,7 @@ const BASE = "https://itflew.com";
 
 // Images listed per page so Google keeps indexing them, including retired hero art (archived, files kept live).
 const IMAGES: Record<string, string[]> = {
-  "": ["/hero-v6.webp", "/hero-v6-wide.webp", "/hero-v5.webp", "/hero-v4.webp", "/it-wordmark.webp", "/itr-jacket.webp", "/emblem-black.svg"],
+  "": ["/hero-v7.webp", "/hero-v7-wide.webp", "/hero-v6.webp", "/hero-v6-wide.webp", "/hero-v5.webp", "/hero-v4.webp", "/it-wordmark.webp", "/itr-jacket.webp", "/emblem-black.svg"],
   "/products/fly-thread": [
     "/product/reel-angle-v2.webp",
     "/product/reel-front-v2.webp",

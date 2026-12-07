@@ -63,10 +63,10 @@ const jsonLd = [
   },
 ];
 
-const HERO_W = 1696;
-const HERO_H = 2528;
-const HERO_WIDE_W = 2752;
-const HERO_WIDE_H = 1536;
+const HERO_W = 896;
+const HERO_H = 1199;
+const HERO_WIDE_W = 1200;
+const HERO_WIDE_H = 896;
 
 export default function Home() {
   return (
@@ -77,11 +77,11 @@ export default function Home() {
           <h1 className="sr-only">It Flew! The original viral telekinesis trick store</h1>
           {/* phones get the 2:3 art, laptops and desktops get the wide version of the same scene */}
           <picture>
-            <source media="(min-width: 900px)" srcSet="/hero-v6-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
+            <source media="(min-width: 900px)" srcSet="/hero-v7-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hero-v6.webp"
-              alt="It Flew! A masked figure pushing out a telekinesis shockwave in the snow"
+              src="/hero-v7.webp"
+              alt="It Flew! A figure in a black suit and white gloves floating a soda can between his hands in front of a red curtain"
               width={HERO_W}
               height={HERO_H}
               fetchPriority="high"
