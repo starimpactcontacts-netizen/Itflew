@@ -9,6 +9,7 @@ import RestockBar from "@/components/RestockBar";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
+import ScrollReveal from "@/components/ScrollReveal";
 import SupportChat from "@/components/SupportChat";
 import CookieBanner from "@/components/CookieBanner";
 import PublicOnly from "@/components/PublicOnly";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CartDrawer />
             <SupportChat />
             <CookieBanner />
+            <ScrollReveal />
           </PublicOnly>
         </CartProvider>
       </body>
