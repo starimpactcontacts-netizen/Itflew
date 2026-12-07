@@ -9,6 +9,9 @@ import { useEffect, useRef, useState } from "react";
 export default function Snow() {
   const ref = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
+  // stays invisible until frames are really moving, so a phone that blocks autoplay
+  // (e.g. iPhone Low Power Mode) never shows a frozen frame or a play button
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
@@ -23,14 +26,24 @@ export default function Snow() {
       else v.pause();
     });
     io.observe(v);
-    return () => io.disconnect();
+    // if autoplay was blocked, the first tap or scroll anywhere is allowed to start it
+    const kick = () => { if (v.paused) v.play().catch(() => {}); };
+    window.addEventListener("touchstart", kick, { once: true, passive: true });
+    window.addEventListener("pointerdown", kick, { once: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("touchstart", kick);
+      window.removeEventListener("pointerdown", kick);
+    };
   }, [on]);
 
   if (!on) return null;
   return (
     <video
       ref={ref}
-      className="snow"
+      className={playing ? "snow is-playing" : "snow"}
+      onPlaying={() => setPlaying(true)}
+      controls={false}
       src="/snow.mp4"
       autoPlay
       muted
