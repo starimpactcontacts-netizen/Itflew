@@ -11,8 +11,9 @@ const CARDS = [
   { src: "/steps/fly-step-5-cream.webp", w: 1200, h: 1593, alt: "Step 5: raise your hands and the can flies to you" },
 ];
 
-export function StepImage({ i }: { i: number }) {
+export function StepImage({ i, white = false }: { i: number; white?: boolean }) {
   const c = CARDS[i];
-  return <Image src={c.src} alt={c.alt} width={c.w} height={c.h} unoptimized className="step-img" />;
+  const src = white && !c.src.includes("scream") ? c.src.replace("-cream.webp", "-white.webp") : c.src;
+  return <Image src={src} alt={c.alt} width={c.w} height={c.h} unoptimized className="step-img" />;
 }
 export const STEP_COUNT = CARDS.length;

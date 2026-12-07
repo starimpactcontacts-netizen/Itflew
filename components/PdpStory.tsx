@@ -121,7 +121,7 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
         <ol className="ps-steps">
           {STEPS.map(([t, d], i) => (
             <li key={t}>
-              <div className="ps-step-img"><StepImage i={i + 2} /></div>
+              <div className="ps-step-img"><StepImage i={i + 2} white /></div>
               <div className="ps-step-copy">
                 <h3>{i + 1}. {t}</h3>
                 <p>{d}</p>
