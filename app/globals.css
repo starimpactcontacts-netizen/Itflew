@@ -1495,4 +1495,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .tut-stage { padding-bottom: 16px; }
 .tut-arrows button { padding-bottom: 0; }
 .tut-arrows { margin-bottom: 0; }
-.tut-arrows { margin-top: -30px; }
+
+
+/* Step captions: a slim sticker note stuck under each poster (replaces the old boxed caption) */
+.tut-deck { transition: margin-bottom .3s ease; }
+.tut-note {
+  position: absolute; top: calc(100% - 10px); left: 50%; width: 84%; z-index: 1;
+  transform: translateX(-50%) rotate(-1.2deg); background: #fff; color: #111;
+  padding: 7px 10px 8px; border: 1px solid #000; box-shadow: 0 6px 14px rgba(0,0,0,.18);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12.5px; line-height: 1.35; letter-spacing: -.01em; text-align: left; text-wrap: pretty;
+  opacity: 0; transition: opacity .35s ease .1s; pointer-events: none;
+}
+.tut-note b { display: block; font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #a3212a; margin-bottom: 2px; -webkit-text-stroke: .02em currentColor; }
+.tut-card.front .tut-note { opacity: 1; }
+@media (min-width: 900px) { .tut-note { font-size: 14px; padding: 9px 14px 10px; } .tut-note b { font-size: 14px; } }
+.tut-arrows { margin-top: 12px; }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import AddToCart from "./AddToCart";
 import { StepImage, STEP_COUNT } from "./StepCard";
 
@@ -19,6 +19,21 @@ const CAPTIONS = [
 export default function Tutorial() {
   const [active, setActive] = useState(0);
   const start = useRef<number | null>(null);
+  const deck = useRef<HTMLDivElement>(null);
+  const [noteH, setNoteH] = useState(0);
+  // the sticker note hangs below the front poster; leave exactly enough room for it so it never covers the arrows
+  useLayoutEffect(() => {
+    const measure = () => {
+      const d = deck.current;
+      const c = d?.querySelector<HTMLElement>(".tut-card.front");
+      const n = c?.querySelector<HTMLElement>(".tut-note");
+      // layout sizes (ignore the slide animation): how far the note hangs below the deck
+      setNoteH(d && c && n ? c.offsetTop + n.offsetTop + n.offsetHeight - d.clientHeight : 0);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active]);
   const go = (d: number) => setActive((a) => (a + d + STEP_COUNT) % STEP_COUNT);
 
   const pos = (i: number) => {
@@ -50,7 +65,7 @@ export default function Tutorial() {
           start.current = null;
         }}
       >
-        <div className="tut-deck" aria-roledescription="carousel">
+        <div className="tut-deck" ref={deck} aria-roledescription="carousel" style={{ marginBottom: Math.max(0, noteH + 14) }}>
           {Array.from({ length: STEP_COUNT }, (_, i) => {
             const o = pos(i);
             const cls = o === 0 ? "front" : o === -1 ? "left" : o === 1 ? "right" : "hidden";
@@ -64,13 +79,18 @@ export default function Tutorial() {
                 tabIndex={cls === "hidden" ? -1 : 0}
               >
                 <StepImage i={i} />
+                {i > 0 && (
+                  <span className="tut-note" aria-hidden={o !== 0}>
+                    <b>{i === 1 ? "The Setup" : `Step ${i - 1}`}</b>
+                    {CAPTIONS[i]}
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
-        <p className="tut-caption" aria-live="polite" style={active === 0 ? { visibility: "hidden" } : undefined}>
-          <span>{active === 0 ? "It Flew!" : active === 1 ? "The Setup" : `Step ${active - 1}`}</span>
-          {CAPTIONS[active]}
+        <p className="sr-only" aria-live="polite">
+          {active === 0 ? "It Flew!" : `${active === 1 ? "The Setup" : `Step ${active - 1}`}: ${CAPTIONS[active]}`}
         </p>
         <div className="tut-arrows">
           <button aria-label="Previous step" onClick={() => go(-1)}>
