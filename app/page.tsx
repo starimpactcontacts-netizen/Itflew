@@ -112,14 +112,14 @@ export default async function Home() {
           <Link href="/products/fly-thread-pro" className="emblem-tile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/product/fly-thread-pro-1.webp" alt="Fly Thread Pro, a compact black rig held in both hands" width={843} height={1264} loading="lazy" />
-            {tileRating("fly-thread-pro")}
             <span>Fly Thread Pro</span>
+            {tileRating("fly-thread-pro")}
           </Link>
           <Link href="/products/fly-thread" className="emblem-tile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/product/reel-jacket-v2.webp" alt="Fly Thread clipped inside a jacket, thread running down the lining" width={1792} height={2390} loading="lazy" />
-            {tileRating("fly-thread")}
             <span>Fly Thread</span>
+            {tileRating("fly-thread")}
           </Link>
         </div>
       </section>
