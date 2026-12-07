@@ -1640,3 +1640,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .aml-card .aml-cta { margin-top: 16px; padding: 12px 14px; border: 1px solid #fff; font-family: var(--display); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; -webkit-text-stroke: .02em currentColor; transition: background .2s, color .2s; }
 .aml-card:hover .aml-cta { background: #fff; color: #000; }
 @media (min-width: 900px) { .aml { padding: 96px 40px 110px; } .aml-grid { gap: 40px; margin-top: 56px; } .aml-tag { font-size: 15px; } .aml-card .aml-cta { font-size: 15px; padding: 14px 18px; } }
+
+/* Header colour change: black "ink" floods in from the centre (and drains back out) instead of snapping */
+.header.header-dior { transition: border-color .6s ease; }
+.hd-ink { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.98), rgba(0,0,0,.95));
+  clip-path: circle(0% at 50% 50%); transition: clip-path .75s cubic-bezier(.7,0,.25,1); }
+.header-dior.ink-on .hd-ink { clip-path: circle(75% at 50% 50%); }
+.header.header-dior.is-solid.ink-on { border-bottom-color: rgba(255,255,255,.12); }
+.header-dior .icon-btn { transition: color .45s ease .12s; }
+.header-dior.ink-on .icon-btn { color: #fff; }
+.hd-marks { position: relative; display: block; }
+.hd-marks img { display: block; transition: opacity .45s ease .12s; }
+.hd-marks .hd-mark-light { position: absolute; inset: 0; opacity: 0; }
+.header-dior.is-overlay .hd-mark-light, .header-dior.ink-on .hd-mark-light { opacity: 1; }
+.header-dior.is-overlay .hd-mark-dark, .header-dior.ink-on .hd-mark-dark { opacity: 0; }
+@media (min-width: 900px) { .header-dior.ink-on .hd-ink { clip-path: circle(80% at 50% 50%); } }

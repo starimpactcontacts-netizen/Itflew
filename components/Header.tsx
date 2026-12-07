@@ -77,7 +77,8 @@ export default function Header() {
   }
 
   return (
-    <header className={`header header-dior ${dark ? "is-dark" : solid ? "is-solid" : "is-overlay"}`}>
+    <header className={`header header-dior ${solid ? "is-solid" : "is-overlay"}${dark ? " ink-on" : ""}`}>
+      <span className="hd-ink" aria-hidden />
       <div className="hd-side hd-left">
         <button className="icon-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           {menu ? (
@@ -91,7 +92,10 @@ export default function Header() {
         </Link>
       </div>
       <Link href="/" className="brand hd-brand" aria-label="It Flew! home" onClick={() => setMenu(false)}>
-        <Image src={solid && !dark ? "/wordmark-black.png" : "/wordmark-white.png"} alt="It Flew!" width={672} height={140} priority />
+        <span className="hd-marks">
+          <Image className="hd-mark-dark" src="/wordmark-black.png" alt="It Flew!" width={672} height={140} priority />
+          <Image className="hd-mark-light" src="/wordmark-white.png" alt="" aria-hidden width={672} height={140} priority />
+        </span>
       </Link>
       <div className="hd-side hd-right">
         <Link href="/wishlist" className="icon-btn hd-heart" aria-label={wish.length ? `Wishlist, ${wish.length} saved` : "Wishlist"} onClick={() => setMenu(false)}>
