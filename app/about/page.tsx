@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { AboutHero, AboutTimeline, type Chapter } from "@/components/AboutStory";
 import Link from "next/link";
 import { ITR, formatPrice } from "@/lib/products";
 import { CONTACT_EMAIL, ORDERS_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
@@ -15,6 +15,54 @@ export const metadata: Metadata = {
     url: "/about",
   },
 };
+
+const CHAPTERS: Chapter[] = [
+  {
+    id: "idea",
+    label: "The Idea",
+    img: { src: "/hero-v10-wide.webp", alt: "A can floating between a performer's gloved hands", w: 1198, h: 896 },
+    body: [
+      "Most magic asks you to learn sleights, practise for weeks and memorise routines. We wanted the opposite: a trick anyone can pull off the first time they try, even if they have never done magic in their life.",
+      "It Flew! started in Stockholm, Sweden with one question. What if making something float was as easy as clipping on a pen?",
+    ],
+  },
+  {
+    id: "reel",
+    label: "The Reel",
+    img: { src: "/product/reel-jacket-v2.webp", alt: "The Fly Thread reel clipped inside a jacket", w: 1792, h: 2390, pos: "50% 30%" },
+    body: [
+      "The answer is Fly Thread. A small reel clips inside your jacket and feeds out a thread too fine to see. Attach it to a can, a card or a bill, move your hand, and it rises.",
+      "It is the same trick behind the telekinesis prank videos everyone is sharing, made simple enough to work the first time.",
+    ],
+  },
+  {
+    id: "tutorial",
+    label: "The Tutorial",
+    img: { src: "/steps/fly-step-1-v2-white.webp", alt: "Illustrated step: clipping the reel inside a shirt", w: 896, h: 1200, pos: "50% 45%" },
+    body: [
+      "You do not have to be a magician. Every reel comes with a video tutorial and illustrated steps that take you from opening the box to your first levitation.",
+      "Clip the reel, attach the thread, and let it fly. That is the whole trick.",
+    ],
+  },
+  {
+    id: "reaction",
+    label: "The Reaction",
+    img: { src: "/videos/tutorial-poster.webp", alt: "A can on a table between two raised hands", w: 1080, h: 1080, pos: "50% 60%" },
+    body: [
+      "The best part is never the trick. It is the moment someone stares at the can moving on its own, then at you, and says it out loud: it flew.",
+      "That moment is why we exist, so we made it our name.",
+    ],
+  },
+  {
+    id: "collection",
+    label: "The Collection",
+    img: { src: "/product/fly-ring-coin.webp", alt: "Fly Ring worn on a hand beside a coin", w: 1024, h: 1024 },
+    body: [
+      "Fly Thread was the first. Fly Ring followed, putting the same impossible moment on your finger. Fly Thread Pro is coming soon.",
+      "Every piece is built around one promise: magic anyone can do, from the first try.",
+    ],
+  },
+];
 
 const WHY: [string, string][] = [
   ["The tutorial comes with it", "You get the reel and you learn the trick. A video tutorial and four illustrated steps take you from opening the box to your first levitation."],
@@ -53,30 +101,8 @@ export default function About() {
 
   return (
     <main className="ab">
-      <section className="ab-hero">
-        <h1>About It Flew!</h1>
-        <p>
-          It Flew! is a magic brand based in Stockholm, Sweden. We make Fly Thread, the trick behind the viral telekinesis prank, so that anyone can make things fly.
-        </p>
-      </section>
-
-      <section className="ab-story">
-        <div className="ab-photo">
-          <Image src="/product/reel-angle-v2.webp" alt="The It Flew! Fly Thread" width={1896} height={2528} unoptimized />
-        </div>
-        <div className="ab-copy">
-          <h2>Magic without the learning curve</h2>
-          <p>
-            Most magic asks you to learn sleights, practise for weeks and memorise routines. We wanted the opposite: a trick anyone can pull off the first time they try, even if they have never done magic in their life.
-          </p>
-          <p>
-            That is why we made Fly Thread. You do not have to be a magician. Clip the reel to your jacket, attach the thread to a can, and let it fly. That is the whole trick, and it is the same one behind the telekinesis prank videos everyone is sharing.
-          </p>
-          <p>
-            The best part is the reaction. Someone stares at the can moving on its own, then at you, and says it out loud: it flew. That moment is why we exist, so we made it our name.
-          </p>
-        </div>
-      </section>
+      <AboutHero />
+      <AboutTimeline chapters={CHAPTERS} />
 
       <section className="ab-why">
         <h2>Why choose It Flew!</h2>
