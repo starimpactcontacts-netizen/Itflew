@@ -1132,7 +1132,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .tutorial { background: #fff !important; overflow: hidden !important; }
 .tutorial::before { content: none !important; }
 .tut-stage::before { display: block !important; content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 72%; filter: none !important;
-  background: url(/harlequin-red.svg) center top / 60px 80px repeat !important; }
+  background: url(/harlequin-black.svg) center top / 60px 80px repeat !important; }
 @media (min-width: 900px) { .tut-stage::before { background-size: 84px 112px !important; } }
 .tut-arrows { color: #000; filter: none; }
 .tut-arrows button { background: none; border-radius: 0; width: auto; height: auto; padding: 6px; place-items: center; }
@@ -1157,8 +1157,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .emblem-stage { transform: translateX(-60px); }
 @media (min-width: 900px) { .emblem-stage { transform: translateX(-70px); } }
 /* first row: blue diamonds rise out of white, no cream triangles along the top edge */
-.tut-stage::before { background: url(/harlequin-top-red.svg) center top / 60px 40px repeat-x, url(/harlequin-red.svg) center top / 60px 80px repeat !important; }
-@media (min-width: 900px) { .tut-stage::before { background: url(/harlequin-top-red.svg) center top / 84px 56px repeat-x, url(/harlequin-red.svg) center top / 84px 112px repeat !important; } }
+.tut-stage::before { background: url(/harlequin-top-black.svg) center top / 60px 40px repeat-x, url(/harlequin-black.svg) center top / 60px 80px repeat !important; }
+@media (min-width: 900px) { .tut-stage::before { background: url(/harlequin-top-black.svg) center top / 84px 56px repeat-x, url(/harlequin-black.svg) center top / 84px 112px repeat !important; } }
 
 /* Now Showing: black, Rabanne-style */
 .collection, .collection-head, .collection-body { background: #000 !important; color: #fff !important; }
@@ -1489,3 +1489,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .rb-form input:focus { outline: none; border-bottom-color: #fff; }
 .rb-form button { flex: none; height: 24px; padding: 0 12px; border: 1px solid #fff; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .rb-err { position: absolute; left: 0; right: 0; top: 100%; padding: 6px 12px; background: #000; color: #fff; font-size: 12px; text-align: center; }
+
+/* Tile section: black harlequin, red arrows (same red as the hero curtain), tighter bottom */
+.tut-arrows, html[data-theme="dark"] .tut-arrows { color: #a3212a; }
+.tut-stage { padding-bottom: 6px; }
+.tut-arrows { margin-top: 14px; }
