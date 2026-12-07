@@ -48,7 +48,7 @@ const PROMISES = [
   ["M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "Real support", "Humans, not bots"],
 ];
 
-export default function PdpStory() {
+export default function PdpStory({ rating = {} }: { rating?: Record<string, unknown> }) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -59,6 +59,7 @@ export default function PdpStory() {
       category: "Magic tricks",
       brand: { "@type": "Brand", name: "It Flew!", sameAs: ["https://www.instagram.com/itflewmagic", "https://www.tiktok.com/@itflew.com"] },
       image: ["https://itflew.com/product/reel-angle-v2.webp", "https://itflew.com/product/reel-front-v2.webp", "https://itflew.com/product/reel-jacket-v2.webp"],
+      ...rating,
       offers: {
         "@type": "Offer",
         price: ITR.price.toFixed(2),

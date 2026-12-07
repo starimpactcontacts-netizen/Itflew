@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PdpGallery from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
+import Reviews from "@/components/Reviews";
+import { getReviews, ratingJsonLd } from "@/lib/reviews";
 import ProStory from "@/components/ProStory";
 import { PRO } from "@/lib/products";
 
@@ -21,7 +23,10 @@ const SHOTS = [
   { src: "/product/fly-thread-pro-1.webp", alt: "Fly Thread Pro, a compact black rig held in both hands", w: 843, h: 1264, bg: "#000000" },
 ];
 
-export default function FlyThreadProPage() {
+export const revalidate = 300;
+
+export default async function FlyThreadProPage() {
+  const { reviews, summary } = await getReviews("fly-thread-pro");
   return (
     <main className="pd">
       <meta property="og:type" content="product" />
@@ -39,12 +44,14 @@ export default function FlyThreadProPage() {
             sub="Make the can fly. No thread snapping mid-trick."
             offer={{ title: "Ready to perform", lead: "Everything you need is in the box.", unit: "Fly Thread Pro", per: 1 }}
             more=" Set a can on the table, hold your hand above it and watch it rise into your palm. Do it again and again, without reloading thread."
+            rating={summary}
             tutorial={false}
             wishKey="itflew-wish-pro"
           />
         </div>
       </div>
-      <ProStory />
+      <ProStory rating={ratingJsonLd(reviews, summary)} />
+      <Reviews reviews={reviews} summary={summary} />
     </main>
   );
 }

@@ -35,7 +35,7 @@ const PROMISES = [
   ["M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "Real support", "Humans, not bots"],
 ];
 
-export default function ProStory() {
+export default function ProStory({ rating = {} }: { rating?: Record<string, unknown> }) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -46,6 +46,7 @@ export default function ProStory() {
       category: "Magic tricks",
       brand: { "@type": "Brand", name: "It Flew!" },
       image: ["https://itflew.com/product/fly-thread-pro-1.webp"],
+      ...rating,
       offers: {
         "@type": "Offer",
         price: PRO.price.toFixed(2),

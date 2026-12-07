@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PdpGallery from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
+import Reviews from "@/components/Reviews";
+import { getReviews, ratingJsonLd } from "@/lib/reviews";
 import RingStory from "@/components/RingStory";
 import { RING } from "@/lib/products";
 
@@ -22,7 +24,10 @@ const SHOTS = [
   { src: "/product/fly-ring-2.webp", alt: "Fly Ring worn on the hand, a silver and black band", w: 896, h: 1200, bg: "#050505" },
 ];
 
-export default function FlyRingPage() {
+export const revalidate = 300;
+
+export default async function FlyRingPage() {
+  const { reviews, summary } = await getReviews("fly-ring");
   return (
     <main className="pd">
       <meta property="og:type" content="product" />
@@ -40,12 +45,14 @@ export default function FlyRingPage() {
             sub="Looks like any ring. Moves things with nothing touching."
             offer={{ title: "All 3 sizes included", lead: "No guessing your size: every Fly Ring order comes with S, M and L.", unit: "rings", per: 3 }}
             more=" Slide a coin across the table, make a paper clip jump, spin a pen or swing a set of keys, all without touching them. Nobody sees a thing."
+            rating={summary}
             tutorial={false}
             wishKey="itflew-wish-ring"
           />
         </div>
       </div>
-      <RingStory />
+      <RingStory rating={ratingJsonLd(reviews, summary)} />
+      <Reviews reviews={reviews} summary={summary} />
     </main>
   );
 }

@@ -37,7 +37,7 @@ const PROMISES = [
   ["M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "Real support", "Humans, not bots"],
 ];
 
-export default function RingStory() {
+export default function RingStory({ rating = {} }: { rating?: Record<string, unknown> }) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -48,6 +48,7 @@ export default function RingStory() {
       category: "Magic tricks",
       brand: { "@type": "Brand", name: "It Flew!" },
       image: ["https://itflew.com/product/fly-ring-1.webp", "https://itflew.com/product/fly-ring-2.webp"],
+      ...rating,
       offers: {
         "@type": "Offer",
         price: RING.price.toFixed(2),

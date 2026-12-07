@@ -4,6 +4,8 @@ import Collection from "@/components/Collection";
 import FloatParade from "@/components/FloatParade";
 import Tutorial from "@/components/Tutorial";
 import type { Metadata } from "next";
+import Stars from "@/components/Stars";
+import { getSummaries } from "@/lib/reviews";
 import { CONTACT_EMAIL, ORDERS_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -67,7 +69,12 @@ const HERO_H = 1199;
 const HERO_WIDE_W = 1198;
 const HERO_WIDE_H = 896;
 
-export default function Home() {
+export const revalidate = 300;
+
+export default async function Home() {
+  const ratings = await getSummaries();
+  const tileRating = (slug: string) =>
+    ratings[slug]?.count ? <em className="emblem-rating"><Stars value={ratings[slug].avg} size={14} /> ({ratings[slug].count})</em> : null;
   return (
     <main>
       {/* HERO */}
@@ -105,11 +112,13 @@ export default function Home() {
           <Link href="/products/fly-thread-pro" className="emblem-tile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/product/fly-thread-pro-1.webp" alt="Fly Thread Pro, a compact black rig held in both hands" width={843} height={1264} loading="lazy" />
+            {tileRating("fly-thread-pro")}
             <span>Fly Thread Pro</span>
           </Link>
           <Link href="/products/fly-thread" className="emblem-tile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/product/reel-jacket-v2.webp" alt="Fly Thread clipped inside a jacket, thread running down the lining" width={1792} height={2390} loading="lazy" />
+            {tileRating("fly-thread")}
             <span>Fly Thread</span>
           </Link>
         </div>

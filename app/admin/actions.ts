@@ -5,6 +5,9 @@ import { revalidatePath } from "next/cache";
 import { admin } from "@/lib/supabase/admin";
 import { endSession, requireAdmin, startSession } from "@/lib/admin/session";
 import { confirmationFor, sendEmail } from "@/lib/email/send";
+import { reviewRequestEmail } from "@/lib/email/review";
+import { orderProducts, reviewLink } from "@/lib/reviews";
+import { CATALOG } from "@/lib/products";
 
 export type LoginState = { error: string } | null;
 
@@ -57,6 +60,27 @@ export async function updateOrder(form: FormData) {
   }
   if (status === "shipped") patch.shipped_at = new Date().toISOString();
   await admin().from("orders").update(patch).eq("payment_intent", pi);
+  // Delivered: invite the buyer to review (once per order).
+  if (status === "delivered") await requestReview(pi, false).catch((e) => console.error("review request failed", e));
+  revalidatePath("/admin");
+}
+
+async function requestReview(pi: string, again: boolean) {
+  const db = admin();
+  const { data: o } = await db.from("orders").select("order_number,email,items,shipping,review_requested_at,status").eq("payment_intent", pi).maybeSingle();
+  if (!o?.email || o.status === "cancelled" || (o.review_requested_at && !again)) return;
+  const first = String((o.shipping as { name?: string } | null)?.name ?? "").trim().split(/\s+/)[0] || "there";
+  const slugs = orderProducts(o.items as Record<string, number> | null);
+  const product = slugs.length === 1 ? CATALOG[slugs[0]].name : "order";
+  await sendEmail(o.email, reviewRequestEmail({ first, product, link: reviewLink(o.order_number) }), again ? `review-request-${pi}-${Date.now()}` : `review-request-${pi}`);
+  await db.from("orders").update({ review_requested_at: new Date().toISOString() }).eq("payment_intent", pi);
+}
+
+// Manually ask one buyer for a review (or resend the invite).
+export async function sendReviewRequest(form: FormData) {
+  await requireAdmin();
+  const pi = String(form.get("payment_intent") ?? "");
+  if (pi) await requestReview(pi, true);
   revalidatePath("/admin");
 }
 

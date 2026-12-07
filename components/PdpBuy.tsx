@@ -1,5 +1,6 @@
 "use client";
 
+import Stars from "./Stars";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
@@ -36,6 +37,7 @@ type BuyProps = {
   more?: string;
   tutorial?: boolean;
   wishKey?: string;
+  rating?: { count: number; avg: number };
 };
 
 const THREAD_OFFER: Offer = { title: "Buy 1, Get 3", lead: "Every Fly Thread ships with 2 extra reels, free.", unit: "reels", per: 3 };
@@ -47,6 +49,7 @@ export default function PdpBuy({
   more = MORE,
   tutorial = true,
   wishKey = "itflew-wish-itr",
+  rating,
 }: BuyProps) {
   const product = CATALOG[slug];
   const { add } = useCart();
@@ -88,6 +91,9 @@ export default function PdpBuy({
         </button>
       </div>
       <h1 className="dr-name">{product.name}</h1>
+      {rating && rating.count > 0 && (
+        <a href="#reviews" className="dr-rating"><Stars value={rating.avg} size={15} /><span>({rating.count})</span></a>
+      )}
       <p className="dr-price">{formatPrice(product.price)}</p>
       <p className="dr-sub">{sub}</p>
 

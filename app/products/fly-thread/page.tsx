@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PdpGallery from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
+import Reviews from "@/components/Reviews";
+import { getReviews, ratingJsonLd } from "@/lib/reviews";
 import PdpStory from "@/components/PdpStory";
 import { ITR } from "@/lib/products";
 
@@ -17,7 +19,10 @@ export const metadata: Metadata = {
 };
 
 
-export default function ProductPage() {
+export const revalidate = 300;
+
+export default async function ProductPage() {
+  const { reviews, summary } = await getReviews("fly-thread");
   return (
     <main className="pd">
       {/* product tags read by Instagram / Facebook product linking */}
@@ -31,10 +36,11 @@ export default function ProductPage() {
       <div className="pd-top">
         <PdpGallery />
         <div className="pd-info">
-          <PdpBuy />
+          <PdpBuy rating={summary} />
         </div>
       </div>
-      <PdpStory />
+      <PdpStory rating={ratingJsonLd(reviews, summary)} />
+      <Reviews reviews={reviews} summary={summary} />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin/session";
 import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/orders";
-import { logout, sendConfirmation, updateOrder } from "./actions";
+import { logout, sendConfirmation, sendReviewRequest, updateOrder } from "./actions";
 import { HEARD_OPTIONS, heardLabel } from "@/lib/email/heard";
 import { itemsLabel } from "@/lib/cart";
 
@@ -121,6 +121,16 @@ export default async function AdminPage() {
                         <button className="ad-btn ad-btn-line">Send order confirmation</button>
                       )}
                     </form>
+                    {(o.status === "delivered" || o.status === "shipped" || o.status === "out_for_delivery") && (
+                      <form action={sendReviewRequest} className="ad-confirm">
+                        <input type="hidden" name="payment_intent" value={o.payment_intent} />
+                        {o.review_requested_at ? (
+                          <p>Review request sent {day(o.review_requested_at)}. <button className="ad-link-dark">Send again</button></p>
+                        ) : (
+                          <button className="ad-btn ad-btn-line">Ask for a review</button>
+                        )}
+                      </form>
+                    )}
                     <form action={updateOrder} className="ad-ship">
                       <input type="hidden" name="payment_intent" value={o.payment_intent} />
                       <label><span>Customer name</span><input name="name" defaultValue={o.shipping?.name ?? ""} autoComplete="off" /></label>
