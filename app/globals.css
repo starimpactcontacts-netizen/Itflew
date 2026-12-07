@@ -995,7 +995,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero.hero-v5 { background: #000; isolation: isolate; }
-.hero.hero-v5::before { content: ""; position: absolute; inset: -60px; z-index: -1; background: url(/hero-v8.webp) center / cover no-repeat; filter: blur(42px) brightness(.55) saturate(1.1); }
+.hero.hero-v5::before { content: ""; position: absolute; inset: -60px; z-index: -1; background: url(/hero-v10.webp) center / cover no-repeat; filter: blur(42px) brightness(.55) saturate(1.1); }
 @media (min-width: 900px) {
   .hero.hero-v5 { display: block; }
   .hero.hero-v5::before { display: none; }
