@@ -17,10 +17,10 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   let products: { slug: string; name: string; image: string }[] = [];
   let first = "";
   let last = "";
-  if (o && t && checkToken(o, t)) {
+  if (o && t) {
     const db = admin();
-    const { data: order } = await db.from("orders").select("order_number,items,shipping,status").eq("order_number", o).maybeSingle();
-    if (order && order.status !== "cancelled") {
+    const { data: order } = await db.from("orders").select("order_number,items,shipping,status,review_token").eq("order_number", o).maybeSingle();
+    if (order && order.status !== "cancelled" && (checkToken(o, t) || (order.review_token && order.review_token === t))) {
       const { data: done } = await db.from("reviews").select("product").eq("order_number", o);
       const reviewed = new Set((done ?? []).map((r) => r.product));
       products = orderProducts(order.items as Record<string, number> | null)

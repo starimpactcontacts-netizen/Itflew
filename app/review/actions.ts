@@ -21,9 +21,10 @@ const TYPES: Record<string, { ext: string; kind: "image" | "video"; max: number 
 };
 
 async function orderFor(o: string, t: string) {
-  if (!o || !t || !checkToken(o, t)) return null;
-  const { data } = await admin().from("orders").select("order_number,email,items,status").eq("order_number", o).maybeSingle();
+  if (!o || !t) return null;
+  const { data } = await admin().from("orders").select("order_number,email,items,status,review_token").eq("order_number", o).maybeSingle();
   if (!data || data.status === "cancelled") return null;
+  if (!checkToken(o, t) && !(data.review_token && data.review_token === t)) return null;
   return data;
 }
 

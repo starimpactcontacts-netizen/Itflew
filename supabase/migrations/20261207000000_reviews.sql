@@ -24,3 +24,6 @@ alter table public.orders add column if not exists review_requested_at timestamp
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('review-media', 'review-media', true, 52428800, array['image/jpeg','image/png','image/webp','image/heic','image/heif','video/mp4','video/quicktime','video/webm'])
 on conflict (id) do nothing;
+
+-- Random per-order review link code (alternative to the signed token).
+alter table public.orders add column if not exists review_token text;
