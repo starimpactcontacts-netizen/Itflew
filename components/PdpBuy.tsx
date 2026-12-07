@@ -85,7 +85,7 @@ export default function PdpBuy({
   return (
     <div className="dr">
       <div className="dr-top">
-        <span className="dr-kicker">New</span>
+        <span className="dr-kicker">{product.comingSoon ? "Coming soon" : "New"}</span>
         <button className={`dr-heart-top${saved ? " on" : ""}`} onClick={toggleSave} aria-pressed={saved} aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
         </button>
@@ -124,14 +124,14 @@ export default function PdpBuy({
       )}
 
       <button ref={addRef} className="dr-add dr-pill" onClick={() => add(qty, product.slug)} disabled={product.soldOut}>
-        {product.soldOut ? "Out of stock" : <>Add to cart{qty > 1 ? ` · ${formatPrice(product.price * qty)}` : ""}</>}
+        {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart{qty > 1 ? ` · ${formatPrice(product.price * qty)}` : ""}</>}
       </button>
       <button className="dr-advisor" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>Questions? Chat with us</button>
-      <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Ships within 48 hours · 30-day returns.</>}</span></p>
+      <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? product.comingSoon ? <><strong className="dr-instock">Coming soon</strong> · Tap the heart to save it.</> : <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Ships within 48 hours · 30-day returns.</>}</span></p>
 
       <div className={`dr-sticky${sticky ? " show" : ""}`} aria-hidden={!sticky}>
         <button className="dr-add dr-pill" onClick={() => add(qty, product.slug)} tabIndex={sticky ? 0 : -1} disabled={product.soldOut}>
-          {product.soldOut ? "Out of stock" : `Add to cart · ${formatPrice(product.price * qty)}`}
+          {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : `Add to cart · ${formatPrice(product.price * qty)}`}
         </button>
       </div>
 

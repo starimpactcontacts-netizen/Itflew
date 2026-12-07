@@ -6,6 +6,7 @@ export type Product = {
   bagNote: (qty: number) => string; // what's included, shown in bag/checkout/email
   price: number; // USD — placeholder, set the real price here
   soldOut?: boolean; // true = shown as Out of stock and can't be added to the bag or bought
+  comingSoon?: boolean; // with soldOut: shown as Coming soon instead of Out of stock
   blurb: string;
   details: string[];
 };
@@ -55,6 +56,8 @@ export const PRO: Product = {
   image: "/product/fly-thread-pro-thumb.webp",
   bagNote: () => "Complete rig · ready to perform",
   price: 49,
+  soldOut: true,
+  comingSoon: true,
   blurb:
     "The big brother of Fly Thread. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm, with no thread snapping mid-trick.",
   details: [
