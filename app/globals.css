@@ -1507,9 +1507,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
   font-size: 12.5px; line-height: 1.35; letter-spacing: -.01em; text-align: left; text-wrap: pretty;
   opacity: 0; transition: opacity .35s ease .1s; pointer-events: none;
 }
-.tut-note b { display: block; font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #a3212a; margin-bottom: 2px; -webkit-text-stroke: .02em currentColor; }
+.tut-note b { display: block; font-family: var(--display); font-weight: 400; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #a3212a; margin-bottom: 2px; -webkit-text-stroke: .025em currentColor; }
 .tut-card.front .tut-note { opacity: 1; }
-@media (min-width: 900px) { .tut-note { font-size: 14px; padding: 9px 14px 10px; } .tut-note b { font-size: 14px; } }
+@media (min-width: 900px) { .tut-note { font-size: 14px; padding: 9px 14px 10px; } .tut-note b { font-size: 15px; } }
 .tut-arrows { margin-top: 12px; }
 
 /* Discover: product tiles under the emblem link */
