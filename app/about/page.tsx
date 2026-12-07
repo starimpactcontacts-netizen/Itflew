@@ -49,7 +49,7 @@ const CHAPTERS: Chapter[] = [
     label: "The Reaction",
     img: { src: "/videos/tutorial-poster.webp", alt: "A can on a table between two raised hands", w: 1080, h: 1080, pos: "50% 60%" },
     body: [
-      "The best part is never the trick. It is the moment someone stares at the can moving on its own, then at you, and says it out loud: it flew.",
+      "It is the trick behind the telekinesis videos that have pulled in millions of likes. But the best part is never the trick. It is the moment someone stares at the can moving on its own, then at you, and says it out loud: it flew.",
       "That moment is why we exist, so we made it our name.",
     ],
   },
@@ -62,6 +62,15 @@ const CHAPTERS: Chapter[] = [
       "Every piece is built around one promise: magic anyone can do, from the first try.",
     ],
   },
+];
+
+const VIRAL: { platform: "TikTok" | "Instagram"; handle: string; caption: string; stats: string; url: string }[] = [
+  { platform: "TikTok", handle: "@nikolas.wild", caption: "Real Life Telekinesis Prank!", stats: "81.4M views · 8.5M likes", url: "https://www.tiktok.com/@nikolas.wild/video/7644920100667034902" },
+  { platform: "TikTok", handle: "@nikolas.wild", caption: "They Thought Physics Was Broken", stats: "77.5M views · 7.8M likes", url: "https://www.tiktok.com/@nikolas.wild/video/7654544620155669782" },
+  { platform: "Instagram", handle: "@nikolas.wild", caption: "Telekinesis prank", stats: "1M likes", url: "https://www.instagram.com/reel/DWeT_hLiDLD/" },
+  { platform: "Instagram", handle: "@sr.shredded", caption: "The force is strong with this one", stats: "63K likes", url: "https://www.instagram.com/reel/Daek2BHOksY/" },
+  { platform: "Instagram", handle: "@andrew.1ove", caption: "Power of Telekinesis", stats: "12K likes", url: "https://www.instagram.com/reel/DaREVPCRQ4g/" },
+  { platform: "TikTok", handle: "@_george.henry_", caption: "Telekinesis at the airport", stats: "Watch on TikTok", url: "https://www.tiktok.com/@_george.henry_/video/7702918134549744910" },
 ];
 
 const WHY: [string, string][] = [
@@ -103,6 +112,32 @@ export default function About() {
     <main className="ab">
       <AboutHero />
       <AboutTimeline chapters={CHAPTERS} />
+
+      <section className="av" id="viral">
+        <p className="av-kicker">As seen going viral</p>
+        <h2>The Trick The Internet Can&rsquo;t Stop Watching</h2>
+        <div className="av-stats">
+          <div><strong>17M+</strong><span>likes</span></div>
+          <div><strong>158M+</strong><span>views</span></div>
+        </div>
+        <p className="av-lede">
+          Telekinesis pranks are all over TikTok and Instagram: cans sliding across tables, cards rising out of hands, strangers losing their minds. This is the trick behind them, and It Flew! is the store built around it, with the reel, the tutorial and real people to help.
+        </p>
+        <ul className="av-list">
+          {VIRAL.map((v) => (
+            <li key={v.url}>
+              <a href={v.url} target="_blank" rel="noopener noreferrer">
+                <span className="av-pf">{v.platform}</span>
+                <span className="av-cap">{v.caption}</span>
+                <span className="av-meta">{v.handle} · {v.stats}</span>
+                <span className="av-go" aria-hidden>↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="av-note">Videos by independent creators, linked to show the trick in action. Figures as shown on each platform in December 2026, across these six videos.</p>
+        <Link href="/products/fly-thread" className="av-cta">Get the trick</Link>
+      </section>
 
       <section className="ab-why">
         <h2>Why choose It Flew!</h2>
