@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PdpGallery from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
 import Reviews from "@/components/Reviews";
+import AlsoLike from "@/components/AlsoLike";
 import { getReviews, ratingJsonLd } from "@/lib/reviews";
 import PdpStory from "@/components/PdpStory";
 import { ITR } from "@/lib/products";
@@ -41,6 +42,7 @@ export default async function ProductPage() {
       </div>
       <PdpStory rating={ratingJsonLd(reviews, summary)} />
       <Reviews reviews={reviews} summary={summary} />
+      <AlsoLike current="fly-thread" />
     </main>
   );
 }

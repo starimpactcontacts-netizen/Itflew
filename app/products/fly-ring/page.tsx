@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PdpGallery from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
 import Reviews from "@/components/Reviews";
+import AlsoLike from "@/components/AlsoLike";
 import { getReviews, ratingJsonLd } from "@/lib/reviews";
 import RingStory from "@/components/RingStory";
 import { RING } from "@/lib/products";
@@ -53,6 +54,7 @@ export default async function FlyRingPage() {
       </div>
       <RingStory rating={ratingJsonLd(reviews, summary)} />
       <Reviews reviews={reviews} summary={summary} />
+      <AlsoLike current="fly-ring" />
     </main>
   );
 }
