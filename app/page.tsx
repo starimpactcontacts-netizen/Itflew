@@ -4,7 +4,6 @@ import Collection from "@/components/Collection";
 import FloatParade from "@/components/FloatParade";
 import Tutorial from "@/components/Tutorial";
 import type { Metadata } from "next";
-import Snow from "@/components/Snow";
 import { CONTACT_EMAIL, ORDERS_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -63,10 +62,10 @@ const jsonLd = [
   },
 ];
 
-const HERO_W = 896;
-const HERO_H = 1199;
-const HERO_WIDE_W = 1200;
-const HERO_WIDE_H = 896;
+const HERO_W = 1792;
+const HERO_H = 2398;
+const HERO_WIDE_W = 2880;
+const HERO_WIDE_H = 2150;
 
 export default function Home() {
   return (
@@ -77,10 +76,10 @@ export default function Home() {
           <h1 className="sr-only">It Flew! The original viral telekinesis trick store</h1>
           {/* phones get the 2:3 art, laptops and desktops get the wide version of the same scene */}
           <picture>
-            <source media="(min-width: 900px)" srcSet="/hero-v7-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
+            <source media="(min-width: 900px)" srcSet="/hero-v8-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hero-v7.webp"
+              src="/hero-v8.webp"
               alt="It Flew! A figure in a black suit and white gloves floating a soda can between his hands in front of a red curtain"
               width={HERO_W}
               height={HERO_H}
@@ -94,7 +93,6 @@ export default function Home() {
             <Link href="/products/fly-thread" className="hero-cta">Shop now</Link>
           </div>
         </div>
-        <Snow />
       </section>
 
       {/* EMBLEM: open cage, the bird is out */}
