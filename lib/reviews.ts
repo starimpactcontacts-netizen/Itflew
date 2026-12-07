@@ -44,6 +44,7 @@ export function orderProducts(items: Record<string, number> | null): string[] {
 }
 
 export function mediaUrl(path: string) {
+  if (path.startsWith("/")) return path; // stored with the site, not in the bucket
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://cygkzsmrchvoeceukfkf.supabase.co";
   return `${base}/storage/v1/object/public/review-media/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
