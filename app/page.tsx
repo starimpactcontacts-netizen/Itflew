@@ -107,6 +107,11 @@ export default function Home() {
             <img src="/product/fly-thread-pro-1.webp" alt="Fly Thread Pro, a compact black rig held in both hands" width={843} height={1264} loading="lazy" />
             <span>Fly Thread Pro</span>
           </Link>
+          <Link href="/products/fly-thread" className="emblem-tile">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/product/reel-jacket-v2.webp" alt="Fly Thread clipped inside a jacket, thread running down the lining" width={1792} height={2390} loading="lazy" />
+            <span>Fly Thread</span>
+          </Link>
         </div>
       </section>
 

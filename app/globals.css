@@ -1512,9 +1512,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 @media (min-width: 900px) { .tut-note { font-size: 14px; padding: 9px 14px 10px; } .tut-note b { font-size: 14px; } }
 .tut-arrows { margin-top: 12px; }
 
-/* Discover: product tile under the emblem link */
-.emblem-tiles { display: flex; justify-content: center; margin: 56px auto 0; max-width: 1080px; }
-.emblem-tile { display: block; width: 100%; max-width: 520px; color: #000; text-decoration: none; }
+/* Discover: product tiles under the emblem link */
+.emblem-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 56px auto 0; max-width: 1080px; align-items: start; }
+.emblem-tile { display: block; color: #000; text-decoration: none; }
 .emblem-tile img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 62%; background: #000; }
-.emblem-tile span { display: block; margin-top: 28px; font-family: var(--display); font-size: clamp(22px, 5.4vw, 30px); line-height: 1.3; color: #000; -webkit-text-stroke: .025em currentColor; }
-@media (min-width: 900px) { .emblem-tiles { margin-top: 72px; } .emblem-tile { max-width: 46%; } }
+.emblem-tile span { display: block; margin-top: 18px; font-family: var(--display); font-size: clamp(17px, 4.4vw, 30px); line-height: 1.3; color: #000; -webkit-text-stroke: .025em currentColor; }
+@media (min-width: 900px) { .emblem-tiles { margin-top: 72px; gap: 48px; } .emblem-tile span { margin-top: 28px; } }
