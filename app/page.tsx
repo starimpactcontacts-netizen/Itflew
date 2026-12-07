@@ -65,7 +65,7 @@ const jsonLd = [
 const HERO_W = 1792;
 const HERO_H = 2398;
 const HERO_WIDE_W = 2880;
-const HERO_WIDE_H = 2150;
+const HERO_WIDE_H = 2154;
 
 export default function Home() {
   return (
@@ -76,7 +76,7 @@ export default function Home() {
           <h1 className="sr-only">It Flew! The original viral telekinesis trick store</h1>
           {/* phones get the 2:3 art, laptops and desktops get the wide version of the same scene */}
           <picture>
-            <source media="(min-width: 900px)" srcSet="/hero-v8-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
+            <source media="(min-width: 900px)" srcSet="/hero-v9-wide.webp" width={HERO_WIDE_W} height={HERO_WIDE_H} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/hero-v8.webp"
