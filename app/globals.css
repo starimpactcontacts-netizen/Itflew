@@ -1596,3 +1596,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .rv-code { display: grid; gap: 6px; margin: 24px auto 0; padding: 18px 26px; border: 1px dashed #000; border-radius: 10px; }
 .rv-code strong { font-family: var(--display); font-size: 26px; letter-spacing: .08em; font-weight: 400; }
 .rv-code small { color: #6b6b6b; }
+
+/* Cookie notice: small, bottom, non-blocking (site stays usable behind it) */
+.ck-wrap { background: none; pointer-events: none; align-items: flex-end !important; }
+.ck-card { pointer-events: auto; }
+.ck-mini { max-width: 420px; padding: 16px 16px 14px; border-radius: 14px; }
+.ck-mini .ck-copy { margin: 0 34px 12px 0; font-size: 13.5px; line-height: 1.45; }
+.ck-mini .ck-copy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ck-mini-btns { display: flex; gap: 8px; }
+.ck-mini-btns .ck-primary, .ck-mini-btns .ck-text-btn { margin: 0; flex: 1; height: 42px; font-size: 13px; border-radius: 8px; }
+.ck-mini-btns .ck-text-btn { border: 1px solid rgba(0,0,0,.25); }
+.ck-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0,0,0,.06); color: #333; display: grid; place-items: center; cursor: pointer; }
+@media (min-width: 700px) { .ck-wrap { justify-content: flex-start; padding: 0 0 20px 20px; } }

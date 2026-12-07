@@ -42,17 +42,19 @@ export default function CookieBanner() {
       {choice === "all" && <Analytics />}
       {choice === null && (
         <div className="ck-wrap">
-          <div className="ck-card" role="dialog" aria-modal="true" aria-label={prefs ? "Privacy preference center" : "Cookie preferences"}>
+          <div className={`ck-card${prefs ? "" : " ck-mini"}`} role="dialog" aria-modal="false" aria-label={prefs ? "Privacy preference center" : "Cookie preferences"}>
             {!prefs ? (
               <>
+                <button type="button" className="ck-x" aria-label="Close (only necessary cookies)" onClick={() => pick("necessary")}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
                 <p className="ck-copy">
-                  Welcome to itflew.com. It Flew! uses cookies to make the site work and, if you allow it, to see how the site is used so we can improve it.
+                  We use cookies to make the site work and, if you allow it, to see how it&rsquo;s used. <Link href="/privacy#cookies">Learn more</Link>
                 </p>
-                <p className="ck-copy">
-                  You can either accept these cookies by clicking &ldquo;Accept All&rdquo; or click &ldquo;Set Cookie Preferences&rdquo; to set your preferences.
-                </p>
-                <button type="button" className="ck-primary" onClick={() => pick("all")}>Accept all</button>
-                <button type="button" className="ck-text-btn" onClick={() => setPrefs(true)}>Set cookie preferences</button>
+                <div className="ck-mini-btns">
+                  <button type="button" className="ck-text-btn" onClick={() => setPrefs(true)}>Preferences</button>
+                  <button type="button" className="ck-primary" onClick={() => pick("all")}>Accept all</button>
+                </div>
               </>
             ) : (
               <>
