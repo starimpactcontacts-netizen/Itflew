@@ -24,15 +24,11 @@ const FAQ = [
   ["What if it's not for me?", "Return it unused within 30 days for a full refund. Just email support@itflew.com."],
 ];
 
-const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d={d} /></svg>
-);
-
 const PROMISES = [
-  ["M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "Tracked shipping", "Flat $7 per order"],
-  ["M4 12a8 8 0 1 0 3-6.2M4 4v4h4", "30-day returns", "Full refund, no fuss"],
-  ["M6 10V7a6 6 0 0 1 12 0v3M5 10h14v11H5zM12 14v3", "Secure checkout", "Encrypted by Stripe"],
-  ["M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "Real support", "Humans, not bots"],
+  ["$7", "Tracked shipping"],
+  ["30 days", "Returns"],
+  ["Stripe", "Secure checkout"],
+  ["Real people", "Support"],
 ];
 
 export default function ProStory({ rating = {} }: { rating?: Record<string, unknown> }) {
@@ -87,11 +83,10 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
   return (
     <>
       <ul className="ps-promise">
-        {PROMISES.map(([d, t, s]) => (
-          <li key={t}>
-            <Icon d={d} />
-            <strong>{t}</strong>
-            <span>{s}</span>
+        {PROMISES.map(([big, label]) => (
+          <li key={label}>
+            <strong>{big}</strong>
+            <span>{label}</span>
           </li>
         ))}
       </ul>
