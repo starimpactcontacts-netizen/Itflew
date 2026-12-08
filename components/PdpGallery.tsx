@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Inspector from "./Inspector";
 
 // Product photos: 3:4, subject centred, 2x super-resolved (see public/product).
-type Shot = { src: string; alt: string; w: number; h: number; bg: string };
+type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain" };
 
 const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-three-v1.webp", alt: "Three Fly Thread reels with clips and invisible thread, the Buy 1, Get 3 pack", w: 896, h: 1200, bg: "linear-gradient(90deg,#f3f3f3,#e6e6e6)" },
@@ -161,7 +161,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
                 unoptimized
                 priority={k === 0}
                 className="pg-img"
-                style={zoom?.k === k ? { transform: "scale(2.4)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
+                style={{ objectFit: s.fit ?? "contain", ...(zoom?.k === k ? { transform: "scale(2.4)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : {}) }}
               />
             </div>
           )
