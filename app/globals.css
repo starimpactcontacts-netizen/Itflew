@@ -1797,3 +1797,12 @@ body:has(main.pd) { background: #fff; }
 .header.header-dior.is-bare, .header.header-dior.is-bare.ink-on { border-bottom-color: transparent; }
 .header-dior.is-bare.ink-on .hd-brand img, .header-dior.is-bare.ink-on .icon-btn svg { filter: drop-shadow(0 1px 4px rgba(0,0,0,.35)); }
 .pg-next, .pg-zoom, .pg-new.pg-offer { box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 10px rgba(0,0,0,.06); }
+
+/* Gallery: dot pill under the photos (replaces the top progress line) */
+.pg { background: #fff; }
+.pg-dots { align-self: center; display: flex; align-items: center; gap: 9px; margin: 16px auto 4px; padding: 9px 14px; border-radius: 999px; background: #ececee; width: max-content; }
+.pg-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #8e8e93; cursor: pointer; transition: width .3s cubic-bezier(.2,.8,.2,1), background .3s; }
+.pg-dots button.is-on { width: 30px; background: #111; }
+.pg-dots button::after { content: ""; position: absolute; inset: -10px -4px; }
+.pg-dots button { position: relative; }
+@media (min-width: 900px) { .pd-top .pg-dots { display: none; } }

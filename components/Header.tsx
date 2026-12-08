@@ -40,7 +40,7 @@ export default function Header() {
           const bg = getComputedStyle(n).backgroundColor;
           const m = bg.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
           if (m && (m[4] === undefined || +m[4] > 0.6)) {
-            const black = +m[1] < 40 && +m[2] < 40 && +m[3] < 40;
+            const black = 0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3] < 48; // dark enough for white icons
             const big = (n as HTMLElement).offsetHeight >= window.innerHeight * 0.5;
             // a small black box (a card, a video frame) doesn't decide it: keep looking at what holds it
             if (!black || big) { dark = black; found = true; break; }

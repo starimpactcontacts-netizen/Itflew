@@ -144,7 +144,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
             <div
               key={s.src}
               className={`pg-slide pg-zoomable${zoom?.k === k ? " is-zoomed" : ""}`}
-              style={{ background: s.bg }}
+              style={{ background: s.bg, backgroundColor: s.bg.match(/#[0-9a-f]{6}/i)?.[0] }}
               role="button"
               tabIndex={0}
               onClick={(e) => onShot(k, e)}
@@ -177,9 +177,21 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
       <button className="pg-next" aria-label="Next image" onClick={() => go(1)}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3"><path d="M9 4l8 8-8 8" /></svg>
       </button>
-      <div className="pg-bar" aria-hidden>
-        <span style={{ width: `${100 / SLIDES.length}%`, left: `${(i * 100) / SLIDES.length}%` }} />
-      </div>
+      {SLIDES.length > 1 && (
+        <div className="pg-dots" role="tablist" aria-label="Photos">
+          {SLIDES.map((_, k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={k === i}
+              aria-label={`Photo ${k + 1} of ${SLIDES.length}`}
+              className={k === i ? "is-on" : ""}
+              onClick={() => { const el = rail.current; if (el) { el.scrollTo({ left: k * el.clientWidth, behavior: "smooth" }); setI(k); } }}
+            />
+          ))}
+        </div>
+      )}
       {open && <Inspector images={SHOTS} start={Math.max(0, SHOTS.indexOf(SLIDES[i] as Shot))} onClose={() => setOpen(false)} />}
     </div>
   );
