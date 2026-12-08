@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Terms of Sale", description: "The te
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Sale" updated="December 3, 2026">
-      <p>These terms apply to purchases made on itflew.com. It Flew! is a brand of Viral Cartel Inc., a marketing powerhouse from Stockholm, Sweden, <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener">featured in Business Insider</a>. By placing an order you agree to them.</p>
+    <LegalPage title="Terms of Sale" updated="December 8, 2026">
+      <p>These terms apply to purchases made on itflew.com. It Flew! is a brand of Viral Cartel Inc., a Delaware, USA corporation whose team originated in Stockholm, Sweden, <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener">featured in Business Insider</a>. Viral Cartel Inc. is registered in Delaware rather than in Sweden, so it has no Swedish organisation number, and prices are set in US dollars. By placing an order you agree to them.</p>
       <h2>Orders and pricing</h2>
       <p>Prices are shown in US dollars and include the item price. Standard shipping is a flat $7.00 per order and is shown at checkout before you pay. We may cancel an order if a product is unavailable or a pricing error occurs, in which case you&apos;ll be refunded in full.</p>
       <h2>Payment</h2>

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy Policy", description: "How I
 export default function Privacy() {
   return (
     <LegalPage title="Privacy Policy" updated="December 3, 2026">
-      <p>This policy explains what It Flew!, a brand of Viral Cartel Inc., a marketing powerhouse from Stockholm, Sweden, <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener">featured in Business Insider</a> (&ldquo;we&rdquo;), collects when you use itflew.com, why, and the choices you have.</p>
+      <p>This policy explains what It Flew!, a brand of Viral Cartel Inc., a Delaware, USA corporation whose team originated in Stockholm, Sweden, <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener">featured in Business Insider</a> (&ldquo;we&rdquo;), collects when you use itflew.com, why, and the choices you have.</p>
       <h2>What we collect</h2>
       <ul>
         <li><strong>Orders:</strong> your name, email, shipping address and order details. Card details are entered directly with our payment processor, Stripe, and never reach our servers.</li>

@@ -110,7 +110,8 @@ export default function Footer() {
 
       {/* fine print */}
       <div className="lvf-fine">
-        <p>Company: It Flew! (itflew.com) is a brand owned and operated by Viral Cartel Inc., Stockholm, Sweden. It Flew! was founded in summer 2026 and launched in November 2026.</p>
+        <p>Company: It Flew! (itflew.com) is a brand owned and operated by Viral Cartel Inc., a corporation incorporated in the State of Delaware, USA. The Viral Cartel team originated in Stockholm, Sweden, and It Flew! is run by that team from Stockholm. It Flew! was founded in summer 2026 and launched in November 2026.</p>
+        <p>Registration: Viral Cartel Inc. is registered in Delaware, not with the Swedish Companies Registration Office (Bolagsverket), so it has a US registration and no Swedish organisation number (organisationsnummer). Because the company is American, prices are set in US dollars.</p>
         <p>Press: Our team, as featured in <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener noreferrer">Business Insider</a> (December 2025), covering Viral Cartel Inc. for turning Hollywood trailers into viral TikTok edits.</p>
         <p>Payments: All payments are processed securely by Stripe. Card details are encrypted and never touch our servers. Prices are shown in US dollars.</p>
         <p>Shipping: Flat $7 per order, shipped worldwide with tracking. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, depending on location.</p>

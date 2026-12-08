@@ -33,8 +33,10 @@ const jsonLd = [
       "@id": "https://viral-cartel.com/#organization",
       name: "Viral Cartel Inc.",
       alternateName: "Viral Cartel",
-      description: "Viral Cartel Inc. is a marketing powerhouse from Stockholm, Sweden, featured in Business Insider.",
-      address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
+      description: "Viral Cartel Inc. is a Delaware, USA corporation founded by a marketing team from Stockholm, Sweden, featured in Business Insider. It is registered in Delaware and has no Swedish organisation number.",
+      legalName: "Viral Cartel Inc.",
+      address: { "@type": "PostalAddress", addressRegion: "DE", addressCountry: "US" },
+      foundingLocation: { "@type": "Place", name: "Stockholm, Sweden", address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" } },
       url: "https://viral-cartel.com",
       subjectOf: {
         "@type": "NewsArticle",
