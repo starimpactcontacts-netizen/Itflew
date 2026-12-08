@@ -1861,3 +1861,5 @@ body:has(main.pd) { background: #fff; }
 /* sit the intro midway between the floating objects and the cards */
 .tut-intro, .tut-intro:where(*) { padding-top: 0; }
 @media (min-width: 860px) { .tut-intro { padding-top: 0; } }
+/* equal space above (empty bottom of the floating strip) and below the intro */
+.tut-intro + .tut-stage { margin-top: 92px; }
