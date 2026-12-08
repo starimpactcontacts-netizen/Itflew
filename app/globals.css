@@ -1790,3 +1790,9 @@ body:has(main.rv) { background: #fff; }
 .rv.rv-msg { position: relative; }
 .rv.rv-msg > .back-btn { position: absolute; top: 20px; left: 16px; }
 @media (min-width: 900px) { .rv.rv-lookup > .back-btn { left: 6vw; top: 32px; } }
+
+/* Product pages: no bar background while the photos are under it (logo + icons only) */
+body:has(main.pd) { background: #fff; }
+.header.header-dior.is-bare::before, .header-dior.is-bare .hd-ink { opacity: 0 !important; }
+.header.header-dior.is-bare, .header.header-dior.is-bare.ink-on { border-bottom-color: transparent; }
+.header-dior.is-bare.ink-on .hd-brand img, .header-dior.is-bare.ink-on .icon-btn svg { filter: drop-shadow(0 1px 4px rgba(0,0,0,.35)); }

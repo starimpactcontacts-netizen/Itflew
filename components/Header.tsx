@@ -13,6 +13,7 @@ export default function Header() {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
+  const [bare, setBare] = useState(false); // product page: no bar background while the photos are under it
   const [track, setTrack] = useState(false);
   const wish = useWishlist().saved ?? [];
   const path = usePathname();
@@ -49,13 +50,16 @@ export default function Header() {
         if (found) break;
       }
       setOverFooter(dark);
+      const pg = path.startsWith("/products/") ? document.querySelector(".pg") : null;
+      setBare(!!pg && pg.getBoundingClientRect().bottom > (hr ? hr.bottom : 64));
     };
     let raf = 0;
     const tick = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(on); };
     on();
-    window.addEventListener("scroll", tick, { passive: true });
+    // capture: also catches the product gallery's sideways swipes, so the icons follow each photo
+    window.addEventListener("scroll", tick, { passive: true, capture: true });
     window.addEventListener("resize", tick);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", tick); window.removeEventListener("resize", tick); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", tick, { capture: true }); window.removeEventListener("resize", tick); };
   }, [path]);
 
   const solid = !overlay || scrolled || menu;
@@ -77,7 +81,7 @@ export default function Header() {
   }
 
   return (
-    <header className={`header header-dior ${solid ? "is-solid" : "is-overlay"}${dark ? " ink-on" : ""}`}>
+    <header className={`header header-dior ${solid ? "is-solid" : "is-overlay"}${dark ? " ink-on" : ""}${bare && !menu ? " is-bare" : ""}`}>
       <span className="hd-ink" aria-hidden />
       <div className="hd-side hd-left">
         <button className="icon-btn" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
