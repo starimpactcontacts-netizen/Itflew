@@ -1910,3 +1910,8 @@ html[data-theme="dark"] .press-logo img { filter: none; }
 .lvf-press { display: block; width: 110px; margin: 28px auto 0; opacity: .55; }
 .lvf-press img { width: 100%; height: auto; display: block; }
 @media (min-width: 900px) { .lvf-fine { padding-bottom: 64px; } }
+.press-fine { margin-top: 28px; text-align: left; }
+.press-fine p { margin: 0 0 14px; font: 400 13px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #86868b; letter-spacing: 0; }
+.press-fine p:last-child { margin-bottom: 0; }
+.press-fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lvf-fine { padding-top: 0; }
