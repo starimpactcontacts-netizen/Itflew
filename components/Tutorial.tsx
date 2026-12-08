@@ -47,7 +47,7 @@ export default function Tutorial() {
   return (
     <section id="how" className="tutorial">
       <div className="tut-intro">
-        <h2>The Fly Thread by It Flew!</h2>
+        <h2><span>The Fly Thread by It Flew!</span></h2>
         <p>Clip it. Pull it. Make it fly.</p>
       </div>
       <div

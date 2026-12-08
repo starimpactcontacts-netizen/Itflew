@@ -1837,6 +1837,10 @@ body:has(main.pd) { background: #fff; }
 
 /* Short intro above the tutorial cards */
 .tut-intro { text-align: center; padding: 56px 6vw 4px; }
-.tut-intro h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 8vw, 52px); line-height: 1.1; letter-spacing: .04em; color: #000; -webkit-text-stroke: .025em currentColor; text-wrap: balance; }
+.tut-intro h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(20px, 5.3vw, 52px); white-space: nowrap; line-height: 1.1; letter-spacing: .04em; color: #000; -webkit-text-stroke: .025em currentColor; text-wrap: balance; }
 .tut-intro p { margin: 12px 0 0; font: 400 clamp(16px, 4.4vw, 20px)/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #6e6e73; }
 @media (min-width: 860px) { .tut-intro { padding-top: 88px; } }
+/* highlighter block behind the title, in black and white */
+.tut-intro h2 span { position: relative; display: inline-block; padding: .06em .32em .1em; background: #000; color: #fff; border-radius: .22em; -webkit-text-stroke: .025em #fff; }
+.tut-intro h2 span::after { content: ""; position: absolute; right: -.22em; top: .1em; width: .7em; height: .55em; background: #000; border-radius: .14em; z-index: -1; }
+.tut-intro p { margin-top: 18px; }
