@@ -99,7 +99,7 @@ export default function PdpBuy({
           {qty === 1 ? "Select quantity" : `Quantity: ${qty}`}
         </button>
         {tutorial && (
-          <button className="dr-link dr-muted" onClick={() => window.dispatchEvent(new Event("itflew:show-tutorial"))}>
+          <button className="dr-link" onClick={() => window.dispatchEvent(new Event("itflew:show-tutorial"))}>
             Watch tutorial
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
           </button>
