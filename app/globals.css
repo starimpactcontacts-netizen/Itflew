@@ -1735,3 +1735,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .header.header-dior.is-solid.ink-on { border-bottom-color: rgba(255,255,255,.08); }
 .header-dior .hd-brand img { width: 90px; }
 @media (min-width: 900px) { .header-dior .hd-brand img { width: 108px; } }
+
+/* Trustpilot link badge (black & white) */
+.tp-badge { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border: 1px solid #000; border-radius: 999px; color: #000; text-decoration: none; font-size: 14px; letter-spacing: .01em; transition: background .2s, color .2s; }
+.tp-badge:hover { background: #000; color: #fff; }
+.tp-star { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #000; color: #fff; transition: background .2s, color .2s; }
+.tp-badge:hover .tp-star { background: #fff; color: #000; }
+.tp-text b { font-weight: 600; }
+.tp-foot { margin-top: 22px; }
+.tp-rvw { margin-top: 18px; }

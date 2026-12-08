@@ -1,4 +1,5 @@
 import Stars from "./Stars";
+import TrustpilotBadge from "./TrustpilotBadge";
 import type { Review, RatingSummary } from "@/lib/reviews";
 
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -57,6 +58,7 @@ export default function Reviews({ reviews, summary }: { reviews: Review[]; summa
         </>
       )}
       <p className="rvw-note">Reviews come only from verified buyers. Buyers who add a photo or video get 10% off their next order, whatever rating they give. We publish every review, good or bad, unless it breaks our terms.</p>
+      <TrustpilotBadge className="tp-rvw" />
     </section>
   );
 }

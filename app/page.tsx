@@ -27,7 +27,7 @@ const jsonLd = [
     location: { "@type": "Place", name: "Stockholm, Sweden", address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" } },
     areaServed: "Worldwide",
     knowsAbout: ["levitation magic", "telekinesis prank", "magic tricks for beginners"],
-    sameAs: ["https://www.instagram.com/itflewmagic", "https://www.tiktok.com/@itflew.com"],
+    sameAs: ["https://www.instagram.com/itflewmagic", "https://www.tiktok.com/@itflew.com", "https://www.trustpilot.com/review/itflew.com"],
     parentOrganization: {
       "@type": "Organization",
       "@id": "https://viral-cartel.com/#organization",
