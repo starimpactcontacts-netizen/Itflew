@@ -46,6 +46,10 @@ export default function Tutorial() {
 
   return (
     <section id="how" className="tutorial">
+      <div className="tut-intro">
+        <h2>The Fly Thread by It Flew!</h2>
+        <p>Clip it. Pull it. Make it fly.</p>
+      </div>
       <div
         className="tut-stage"
         onTouchStart={(e) => (start.current = e.touches[0].clientX)}

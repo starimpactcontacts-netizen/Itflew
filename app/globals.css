@@ -1834,3 +1834,9 @@ body:has(main.pd) { background: #fff; }
 @media (min-width: 900px) {
   .pd .ps-promise, .ps-promise { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 56px 5vw 64px; }
 }
+
+/* Short intro above the tutorial cards */
+.tut-intro { text-align: center; padding: 56px 6vw 4px; }
+.tut-intro h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 8vw, 52px); line-height: 1.1; letter-spacing: .04em; color: #000; -webkit-text-stroke: .025em currentColor; text-wrap: balance; }
+.tut-intro p { margin: 12px 0 0; font: 400 clamp(16px, 4.4vw, 20px)/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #6e6e73; }
+@media (min-width: 860px) { .tut-intro { padding-top: 88px; } }
