@@ -1,5 +1,5 @@
 import Stars from "./Stars";
-import Link from "next/link";
+import WriteReview from "./WriteReview";
 import TrustpilotBadge from "./TrustpilotBadge";
 import type { Review, RatingSummary } from "@/lib/reviews";
 
@@ -11,7 +11,7 @@ export default function Reviews({ reviews, summary }: { reviews: Review[]; summa
     <section className="ps-sec rvw" id="reviews">
       <div className="rvw-top">
         <h2 className="ps-h2">Reviews</h2>
-        <Link href="/review" className="rvw-write">Write a review</Link>
+        <WriteReview />
       </div>
       {summary.count === 0 ? (
         <p className="rvw-empty">No reviews yet. Be the first to share how it went.</p>

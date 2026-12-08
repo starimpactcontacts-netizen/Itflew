@@ -1749,12 +1749,39 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .rvw-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .rvw-write { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1px solid #000; border-radius: 8px; color: #000; text-decoration: none; font-size: 15px; transition: background .2s, color .2s; }
 .rvw-write:hover { background: #000; color: #fff; }
-/* Review lookup form */
-.rvl-form { display: grid; gap: 16px; width: 100%; max-width: 420px; margin: 28px auto 0; text-align: left; }
-.rvl-form label { display: grid; gap: 6px; }
-.rvl-form label span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
-.rvl-form input { height: 52px; padding: 0 14px; border: 1px solid #cfcfcf; border-radius: 8px; font: inherit; font-size: 16px; color: #000; background: #fff; }
-.rvl-form input:focus { outline: none; border-color: #000; }
-.rvl-form .rv-btn { width: 100%; margin-top: 8px; }
-.rv-msg .rvl-err { margin: 0; color: #b3261e; font-size: 14px; }
-.rv-msg .rvl-help { margin-top: 22px; font-size: 14px; color: #6b6b6b; }
+
+/* Write-a-review form (pop-up + /review page) */
+.rlf { display: grid; gap: 16px; text-align: left; }
+.rlf-h { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(26px, 7vw, 34px); line-height: 1.15; letter-spacing: .04em; -webkit-text-stroke: .025em currentColor; }
+.rlf-p { margin: -4px 0 6px; font-size: 15px; line-height: 1.55; color: #555; }
+.rlf label { display: grid; gap: 6px; }
+.rlf label span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #6b6b6b; }
+.rlf input { height: 52px; padding: 0 14px; border: 1px solid #d0d0d0; border-radius: 10px; font: inherit; font-size: 16px; color: #000; background: #fff; transition: border-color .2s; }
+.rlf input:focus { outline: none; border-color: #000; }
+.rlf-btn { height: 54px; margin-top: 6px; border: 0; border-radius: 10px; background: #000; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity .2s; }
+.rlf-btn:disabled { opacity: .45; cursor: default; }
+.rlf-err { margin: 0; font-size: 14px; color: #b3261e; }
+.rlf-help { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #8a8a8a; }
+.rlf-sent { text-align: center; }
+
+/* pop-up: bottom sheet on phones, centred card on desktop */
+.wr-wrap { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
+.wr-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .32s ease; }
+.wr-card { position: relative; width: 100%; max-height: 92svh; overflow-y: auto; background: #fff; color: #000; border-radius: 20px 20px 0 0; padding: 30px 20px calc(24px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .38s cubic-bezier(.2,.8,.2,1); }
+.wr-grab { position: absolute; top: 9px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: #d6d6d6; }
+.wr-x { position: absolute; top: 14px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #f2f2f2; color: #000; cursor: pointer; }
+.wr-wrap.is-in .wr-scrim { opacity: 1; }
+.wr-wrap.is-in .wr-card { transform: none; }
+@media (min-width: 700px) {
+  .wr-wrap { align-items: center; padding: 24px; }
+  .wr-card { max-width: 460px; border-radius: 16px; padding: 40px 36px 34px; transform: translateY(18px) scale(.97); opacity: 0; transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .25s ease; }
+  .wr-wrap.is-in .wr-card { opacity: 1; }
+  .wr-grab { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wr-card, .wr-scrim { transition: none; } }
+
+/* standalone /review page: full white page */
+.rv-lookup { max-width: none; width: 100%; align-items: center; padding: 72px 20px 80px; }
+.rv-lookup .rlf { width: 100%; max-width: 420px; }
+.rv { box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+body:has(main.rv) { background: #fff; }
