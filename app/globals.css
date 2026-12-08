@@ -1977,3 +1977,4 @@ a.lvf-badge:hover { border-color: #191919; }
 .lvf-badge b svg { width: 14px; height: 14px; }
 @media (max-width: 350px) { .lvf-pay, .lvf-badges { width: 100%; } .lvf-badges { flex-direction: column; } }
 .lvf-badge b svg { flex-shrink: 0; width: 15px !important; height: 15px !important; } a.lvf-badge { color: #425466; }
+.lvf-badge { padding: 0 6px; gap: 4px; font-size: 10.5px; letter-spacing: 0; overflow: hidden; } .lvf-badge b { font-size: 12.5px; letter-spacing: -.02em; } .lvf-badge b svg { width: 13px !important; height: 13px !important; } .lvf-badge img { width: 38px !important; }
