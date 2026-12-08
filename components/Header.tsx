@@ -8,6 +8,10 @@ import { useCart } from "./CartProvider";
 import TrackPanel from "./TrackPanel";
 import { useWishlist } from "@/lib/wishlist";
 
+const MAIN: [string, string][] = [["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"]];
+const SUB: [string, string][] = [["How it works", "/#how"], ["Our story", "/about"], ["Join the list", "/#list"]];
+const UTIL: [string, string][] = [["Track order", "/track"], ["Customer service", "/contact"], ["Shipping & returns", "/shipping-returns"]];
+
 export default function Header() {
   const { qty, setOpen } = useCart();
   const [menu, setMenu] = useState(false);
@@ -115,17 +119,18 @@ export default function Header() {
       </div>
 
       {track && <TrackPanel onClose={() => setTrack(false)} />}
-      {menu && (
-        <div className="menu">
-          <Link href="/products/fly-thread-pro" onClick={() => setMenu(false)}>Fly Thread Pro</Link>
-          <Link href="/products/fly-thread" onClick={() => setMenu(false)}>Fly Thread</Link>
-          <Link href="/products/fly-ring" onClick={() => setMenu(false)}>Fly Ring</Link>
-          <Link href="/#how" onClick={() => setMenu(false)}>How it works</Link>
-          <Link href="/about" onClick={() => setMenu(false)}>About It Flew!</Link>
-          <Link href="/#list" onClick={() => setMenu(false)}>Join the list</Link>
-          <Link href="/track" onClick={() => setMenu(false)}>Track order</Link>
+      <nav className={`menu${menu ? " is-open" : ""}`} aria-label="Menu" aria-hidden={!menu} inert={!menu}>
+        <div className="menu-main">
+          {MAIN.map(([l, h], i) => <Link key={h} href={h} style={{ ["--i" as string]: i }} onClick={() => setMenu(false)}>{l}</Link>)}
         </div>
-      )}
+        <div className="menu-sub">
+          {SUB.map(([l, h], i) => <Link key={h} href={h} style={{ ["--i" as string]: i + MAIN.length }} onClick={() => setMenu(false)}>{l}</Link>)}
+        </div>
+        <div className="menu-util">
+          {UTIL.map(([l, h], i) => <Link key={h} href={h} style={{ ["--i" as string]: i + MAIN.length + SUB.length }} onClick={() => setMenu(false)}>{l}</Link>)}
+          <p style={{ ["--i" as string]: MAIN.length + SUB.length + UTIL.length }}>Shipping : <span>Worldwide</span></p>
+        </div>
+      </nav>
     </header>
   );
 }

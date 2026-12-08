@@ -1948,3 +1948,23 @@ html[data-theme="dark"] .press-logo img { filter: none; }
 .lvf-badge b { display: inline-flex; align-items: center; gap: 3px; color: #191919; font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
 a.lvf-badge:hover { border-color: #191919; }
 .lvf-badges { flex-direction: column; align-items: center; } .lvf-badge { width: 230px; justify-content: center; }
+/* menu: full-height panel that drops down, items fade in one after another */
+.menu, .header.is-solid .menu {
+  position: absolute; top: 100%; left: 0; right: 0; height: calc(100lvh - var(--header-h)); background: #fff; color: #000;
+  display: flex; flex-direction: column; gap: 0; padding: 40px 24px calc(48px + env(safe-area-inset-bottom)); overflow-y: auto;
+  clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none;
+  transition: clip-path .55s cubic-bezier(.7, 0, .2, 1), visibility 0s linear .55s;
+}
+.menu.is-open, .header.is-solid .menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; pointer-events: auto; transition: clip-path .6s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+.menu a, .menu p { border: 0; padding: 0; opacity: 0; transform: translateY(-10px); transition: opacity .25s ease, transform .25s ease; }
+.menu.is-open a, .menu.is-open p { opacity: 1; transform: none; transition: opacity .5s ease calc(.22s + var(--i) * .06s), transform .5s ease calc(.22s + var(--i) * .06s); }
+.menu-main { display: flex; flex-direction: column; gap: 18px; }
+.menu-main a { font-family: var(--display); font-size: 30px; line-height: 1.15; letter-spacing: .01em; text-transform: none; }
+.menu-sub { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; }
+.menu-sub a { font-family: var(--display); font-size: 22px; line-height: 1.2; letter-spacing: .01em; text-transform: none; }
+.menu-util { display: flex; flex-direction: column; gap: 14px; margin-top: auto; padding-top: 40px; }
+.menu-util a, .menu-util p { margin: 0; font: 400 15px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: .02em; text-transform: uppercase; -webkit-text-stroke: 0; }
+.menu-util p { text-transform: none; }
+.menu-util p span { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.menu a:hover, .header.is-solid .menu a:hover { color: #000; opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .menu, .menu.is-open, .menu a, .menu p { transition: none !important; } }
