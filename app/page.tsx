@@ -127,6 +127,17 @@ export default async function Home() {
       {/* HOW — tutorial */}
       <Tutorial />
 
+      {/* who is behind the store */}
+      <section className="press" aria-label="Who we are">
+        <p className="press-kicker">Our team, as featured in</p>
+        <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener noreferrer" className="press-logo" aria-label="Read the Business Insider article about Viral Cartel">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/press/business-insider.webp" alt="Business Insider" width={3714} height={1280} loading="lazy" />
+        </a>
+        <p className="press-line">It Flew! is a brand of Viral Cartel Inc., the Stockholm team Business Insider covered for turning Hollywood trailers into viral TikTok edits.</p>
+        <Link href="/about" className="press-link">About us</Link>
+      </section>
+
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
     </main>

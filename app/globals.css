@@ -1892,3 +1892,13 @@ body:has(main.pd) { background: #fff; }
 .collection .collection-title { font-size: clamp(26px, 7.3vw, 72px); }
 .collection .slide-name { font-size: clamp(20px, 6.2vw, 44px); }
 .collection .slide { min-width: 0; }
+
+/* Home: press / ownership strip */
+.press { text-align: center; padding: 56px 16px 64px; background: #fff; color: #000; max-width: 560px; margin: 0 auto; }
+.press-kicker { margin: 0; font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #6e6e73; }
+.press-logo { display: block; width: min(240px, 62vw); margin: 18px auto 0; }
+.press-logo img { width: 100%; height: auto; display: block; }
+.press-line { margin: 20px 0 0; font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; color: #111; text-wrap: pretty; }
+.press-link { display: inline-block; margin-top: 18px; color: #000; font: 400 16px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; padding-bottom: 4px; border-bottom: 1px solid currentColor; }
+.lvf-ship a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="dark"] .press-logo img { filter: none; }

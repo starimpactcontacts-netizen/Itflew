@@ -94,7 +94,7 @@ export default function Footer() {
       </div>
 
       <div className="lvf-bar">
-        <p className="lvf-ship">Originated in Stockholm, Sweden · Shipping worldwide</p>
+        <p className="lvf-ship">It Flew! is a brand of Viral Cartel Inc., Stockholm, Sweden · Our team, as featured in <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener noreferrer">Business Insider</a> · Shipping worldwide</p>
         <nav className="lvf-legal" aria-label="Legal">
           <a href="/sitemap.xml">Sitemap</a>
           <Link href="/privacy">Legal &amp; privacy</Link>
@@ -105,7 +105,7 @@ export default function Footer() {
       </div>
       <div className="lvf-mark">
         <Image src="/wordmark-black.png" alt="It Flew!" width={672} height={140} />
-        <p>© {new Date().getFullYear()} It Flew! All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Viral Cartel Inc. It Flew! is a brand of Viral Cartel Inc. All rights reserved.</p>
       </div>
     </footer>
   );
