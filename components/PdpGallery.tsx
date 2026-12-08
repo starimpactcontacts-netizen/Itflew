@@ -8,8 +8,8 @@ import Inspector from "./Inspector";
 type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain" };
 
 const THREAD_SHOTS: Shot[] = [
-  { src: "/product/reel-three-v1.webp", alt: "Three Fly Thread reels with clips and invisible thread, the Buy 1, Get 3 pack", w: 896, h: 1200, bg: "#ffffff" },
-  { src: "/product/reel-close-v1.webp", alt: "Fly Thread close-up: clip, thread spool and the bead on the invisible thread", w: 896, h: 1200, bg: "#ffffff" },
+  { src: "/product/reel-three-v1-w.webp", alt: "Three Fly Thread reels with clips and invisible thread, the Buy 1, Get 3 pack", w: 896, h: 1200, bg: "#ffffff" },
+  { src: "/product/reel-close-v1-w.webp", alt: "Fly Thread close-up: clip, thread spool and the bead on the invisible thread", w: 896, h: 1200, bg: "#ffffff" },
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
