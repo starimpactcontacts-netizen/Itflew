@@ -27,12 +27,16 @@ export default function Tutorial() {
       const d = deck.current;
       const c = d?.querySelector<HTMLElement>(".tut-card.front");
       const n = c?.querySelector<HTMLElement>(".tut-note");
-      // layout sizes (ignore the slide animation): how far the note hangs below the deck
-      setNoteH(d && c && n ? c.offsetTop + n.offsetTop + n.offsetHeight - d.clientHeight : 0);
+      // layout sizes (ignore the slide animation): how far the card or its note hangs below the deck
+      if (!d || !c) return setNoteH(0);
+      const bottom = Math.max(c.offsetTop + c.offsetHeight, n ? c.offsetTop + n.offsetTop + n.offsetHeight : 0);
+      setNoteH(bottom - d.clientHeight);
     };
     measure();
+    const imgs = Array.from(deck.current?.querySelectorAll("img") ?? []);
+    imgs.forEach((im) => im.addEventListener("load", measure));
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => { window.removeEventListener("resize", measure); imgs.forEach((im) => im.removeEventListener("load", measure)); };
   }, [active]);
   const go = (d: number) => setActive((a) => (a + d + STEP_COUNT) % STEP_COUNT);
 
