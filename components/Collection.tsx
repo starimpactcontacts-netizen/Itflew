@@ -11,8 +11,7 @@ type Slide = { key: string; tag?: string; name: React.ReactNode; desc: string; p
 const SLIDES: Slide[] = [
   {
     key: "fly-thread-pro",
-    tag: "New",
-    name: <>Fly Thread<br />Pro</>,
+    name: "Fly Thread Pro",
     desc: "Make the can fly.",
     price: PRO.price,
     href: "/products/fly-thread-pro",
@@ -29,7 +28,7 @@ const SLIDES: Slide[] = [
   },
   {
     key: "thread",
-    name: <>Fly<br />Thread</>,
+    name: "Fly Thread",
     desc: "Make anything fly.",
     price: ITR.price,
     href: "/products/fly-thread",
@@ -37,7 +36,7 @@ const SLIDES: Slide[] = [
   },
   {
     key: "jacket",
-    name: <>No One<br />Sees It</>,
+    name: "No One Sees It",
     desc: "Hides inside your jacket.",
     href: "/products/fly-thread?view=jacket",
     media: (
@@ -53,7 +52,7 @@ const SLIDES: Slide[] = [
   },
   {
     key: "fly-ring",
-    name: <>Fly<br />Ring</>,
+    name: "Fly Ring",
     desc: "Move it with your mind.",
     price: RING.price,
     href: "/products/fly-ring",
@@ -70,7 +69,7 @@ const SLIDES: Slide[] = [
   },
   {
     key: "fly-ring-wear",
-    name: <>Looks Like<br />Any Ring</>,
+    name: "Looks Like Any Ring",
     desc: "Nobody knows it's magnetic.",
     href: "/products/fly-ring",
     media: (
@@ -127,20 +126,8 @@ export default function Collection() {
   return (
     <section className="collection" id="now-showing">
       <div className="collection-head">
-        <h2 className="display collection-title">Now Showing</h2>
         <div className="collection-bar">
-          <span className="shop-all">Telekinesis Signatures</span>
-          <div className="pager" aria-label="Carousel controls" hidden={!scrollable}>
-            <button aria-label="Previous" disabled={index === 0} onClick={() => go(-1)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M15 4l-8 8 8 8" /></svg>
-            </button>
-            <span>
-              {index + 1}/{SLIDES.length}
-            </span>
-            <button aria-label="Next" disabled={index === SLIDES.length - 1} onClick={() => go(1)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M9 4l8 8-8 8" /></svg>
-            </button>
-          </div>
+          <h2 className="display collection-title">Telekinesis Signatures</h2>
         </div>
       </div>
       <div className="collection-body">
@@ -149,11 +136,9 @@ export default function Collection() {
             <Link key={s.key} href={s.href} className="slide">
               <div className="slide-media">
                 {s.media}
-                {s.tag && <span className="slide-tag">{s.tag}</span>}
               </div>
               <div className="slide-copy">
                 <h3 className="slide-name">{s.name}</h3>
-                <p className="slide-desc">{s.desc}</p>
                 {s.price != null && <p className="slide-price">{formatPrice(s.price)}</p>}
               </div>
             </Link>
@@ -161,6 +146,19 @@ export default function Collection() {
         </div>
         <div className="rail-progress" aria-hidden hidden={!scrollable}>
           <span className="rail-thumb" style={{ left: `${thumb.left}%`, width: `${thumb.width}%` }} />
+        </div>
+        <div className="collection-foot">
+            <div className="pager" aria-label="Carousel controls" hidden={!scrollable}>
+              <button aria-label="Previous" disabled={index === 0} onClick={() => go(-1)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M15 4l-8 8 8 8" /></svg>
+              </button>
+              <span>
+                {index + 1}/{SLIDES.length}
+              </span>
+              <button aria-label="Next" disabled={index === SLIDES.length - 1} onClick={() => go(1)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M9 4l8 8-8 8" /></svg>
+              </button>
+            </div>
         </div>
       </div>
     </section>

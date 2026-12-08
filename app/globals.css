@@ -1863,3 +1863,13 @@ body:has(main.pd) { background: #fff; }
 @media (min-width: 860px) { .tut-intro { padding-top: 0; } }
 /* equal space above (empty bottom of the floating strip) and below the intro */
 .tut-intro + .tut-stage { margin-top: 92px; }
+
+/* Collection: title on the left with the pager, one-line names, no tag or description */
+.collection .collection-bar { margin-top: 0; gap: 16px; }
+.collection .collection-title { font-size: clamp(22px, 6.2vw, 48px); letter-spacing: .02em; }
+.collection .slide-name { white-space: nowrap; font-size: clamp(20px, 5.4vw, 30px); }
+.collection .slide-price { padding-top: 14px; }
+.collection-foot { display: flex; justify-content: flex-end; padding: 18px 4.2vw 0; }
+@media (min-width: 860px) { .collection-foot { padding-inline: 56px; } }
+.collection .collection-title { white-space: normal; }
+.collection .slide-name { font-size: clamp(17px, 4.6vw, 30px); }
