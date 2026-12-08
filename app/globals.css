@@ -1915,3 +1915,15 @@ html[data-theme="dark"] .press-logo img { filter: none; }
 .press-fine p:last-child { margin-bottom: 0; }
 .press-fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .lvf-fine { padding-top: 0; }
+/* footer trust row: accepted payments + Stripe + Trustpilot */
+.lvf-trust { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 4px 16px 48px; }
+.lvf-pay { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lvf-pay li { height: 30px; min-width: 50px; padding: 0 8px; border: 1px solid #d2d2d7; border-radius: 5px; justify-content: center; color: #1d1d1f; font-size: 13px; background: #fff; }
+.lvf-pay .pm-mc i { width: 14px; height: 14px; }
+.lvf-gpay { font-weight: 500; }
+.lvf-amex, .lvf-disc { font-size: 10px !important; font-weight: 800; letter-spacing: .04em; }
+.lvf-secure { margin: 0; display: inline-flex; align-items: center; gap: 6px; font: 400 13px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #6e6e73; }
+.lvf-pay { gap: 6px; flex-wrap: nowrap; }
+.lvf-pay li { min-width: 0; padding: 0 7px; height: 28px; }
+.lvf-amex, .lvf-disc { font-size: 9px !important; letter-spacing: .02em; }
+@media (max-width: 360px) { .lvf-pay { flex-wrap: wrap; } }

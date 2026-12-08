@@ -109,11 +109,20 @@ export default function Footer() {
       </div>
 
       {/* fine print */}
-      <div className="lvf-fine">
-        <a href="https://www.businessinsider.com/hollywood-trailers-tiktok-edits-teen-viral-cartel-2025-12" target="_blank" rel="noopener noreferrer" className="lvf-press" aria-label="Business Insider article about our team">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/press/business-insider.webp" alt="Business Insider" width={3714} height={1280} loading="lazy" />
-        </a>
+      <div className="lvf-trust">
+        <ul className="lvf-pay" aria-label="Accepted payment methods">
+          <li className="pm pm-apple"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.8 1.2-2 1.1-3.2-1 0-2.3.7-3 1.5-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z" /></svg>Pay</li>
+          <li className="pm lvf-gpay"><b>G</b>&nbsp;Pay</li>
+          <li className="pm pm-visa">VISA</li>
+          <li className="pm pm-mc" aria-label="Mastercard"><i /><i /></li>
+          <li className="pm lvf-amex">AMEX</li>
+          <li className="pm lvf-disc">DISCOVER</li>
+        </ul>
+        <p className="lvf-secure">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+          Secure checkout by Stripe
+        </p>
+        <TrustpilotBadge className="tp-trust" />
       </div>
     </footer>
   );
