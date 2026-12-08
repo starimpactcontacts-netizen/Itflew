@@ -13,7 +13,7 @@ const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
-export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge = "Buy 1, Get 3" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
+export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge = "" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
   const SHOTS = shots;
   // the tutorial clip sits second in the gallery so it's seen right away
   const SLIDES: (Shot | "video")[] = video ? [SHOTS[0], "video", ...SHOTS.slice(1)] : SHOTS;
