@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
-import AddToCart from "./AddToCart";
 import { StepImage, STEP_COUNT } from "./StepCard";
 
 const CAPTIONS = [
@@ -48,17 +46,6 @@ export default function Tutorial() {
 
   return (
     <section id="how" className="tutorial">
-      <div className="tut-head">
-        <p className="tut-kicker">How it flies</p>
-        <h2 className="tut-title">Fly Thread</h2>
-        <p className="tut-text">
-          Clip it on, pull out the thread, hook up whatever you dare and make it fly. Easy to learn, impossible to spot.
-        </p>
-        <div className="tut-ctas">
-          <AddToCart label="Add to cart" />
-          <Link href="/products/fly-thread" className="tut-link">Details</Link>
-        </div>
-      </div>
       <div
         className="tut-stage"
         onTouchStart={(e) => (start.current = e.touches[0].clientX)}
