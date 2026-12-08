@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Poster from "./Poster";
-import { ITR, RING, PRO, formatPrice } from "@/lib/products";
+import { ITR, RING, PRO } from "@/lib/products";
 
 type Slide = { key: string; tag?: string; name: React.ReactNode; desc: string; price?: number; href: string; media: React.ReactNode };
 
@@ -139,7 +139,7 @@ export default function Collection() {
               </div>
               <div className="slide-copy">
                 <h3 className="slide-name">{s.name}</h3>
-                {s.price != null && <p className="slide-price">{formatPrice(s.price)}</p>}
+                <span className="slide-shop">Shop now <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden><path d="M9 5l7 7-7 7" /></svg></span>
               </div>
             </Link>
           ))}
@@ -152,9 +152,6 @@ export default function Collection() {
               <button aria-label="Previous" disabled={index === 0} onClick={() => go(-1)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M15 4l-8 8 8 8" /></svg>
               </button>
-              <span>
-                {index + 1}/{SLIDES.length}
-              </span>
               <button aria-label="Next" disabled={index === SLIDES.length - 1} onClick={() => go(1)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M9 4l8 8-8 8" /></svg>
               </button>
