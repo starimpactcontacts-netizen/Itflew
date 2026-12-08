@@ -1858,3 +1858,6 @@ body:has(main.pd) { background: #fff; }
 .tut-intro p { margin-top: 14px; font-size: 16px; line-height: 1.5; letter-spacing: .01em; color: #111; text-wrap: pretty; }
 .tut-intro-links { gap: 12px 26px; margin-top: 22px; }
 .tut-intro-links a { font-size: 16px; letter-spacing: .01em; padding-bottom: 4px; border-bottom-width: 1px; }
+/* sit the intro midway between the floating objects and the cards */
+.tut-intro, .tut-intro:where(*) { padding-top: 0; }
+@media (min-width: 860px) { .tut-intro { padding-top: 0; } }
