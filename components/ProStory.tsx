@@ -20,7 +20,7 @@ const FAQ = [
   ["How is it different from Fly Thread?", "Fly Thread uses a fine invisible thread that's great for rings, bills and cards. Fly Thread Pro is built for the can trick: it lifts a full soda can without the thread snapping halfway through."],
   ["Is it hard to learn?", "No. Most people get it after a little practice in front of a mirror. Run through it a few times before you show anyone."],
   ["Can people see how it works?", "The rig is small and black and stays hidden in your hand, so close up and on camera nobody sees what's lifting the can."],
-  ["How long does delivery take?", "We dispatch within 24–48 hours. Delivery times depend on where you are. Shipping is a flat $7 per order."],
+  ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is a flat $7 per order."],
   ["What if it's not for me?", "Return it unused within 30 days for a full refund. Just email support@itflew.com."],
 ];
 
@@ -29,7 +29,7 @@ const Icon = ({ d }: { d: string }) => (
 );
 
 const PROMISES = [
-  ["M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "Ships within 48h", "Flat $7 per order"],
+  ["M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "Tracked shipping", "Flat $7 per order"],
   ["M4 12a8 8 0 1 0 3-6.2M4 4v4h4", "30-day returns", "Full refund, no fuss"],
   ["M6 10V7a6 6 0 0 1 12 0v3M5 10h14v11H5zM12 14v3", "Secure checkout", "Encrypted by Stripe"],
   ["M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "Real support", "Humans, not bots"],

@@ -83,7 +83,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
     <td valign="top" width="50%" style="padding-right:12px;font-family:${FONT};">
       <div style="font-size:16px;color:#777;">Arriving</div>
       <div style="margin-top:4px;font-size:17px;line-height:1.5;color:#000;">${esc(o.deliveryFrom)} – ${esc(o.deliveryTo)}</div>
-      <div style="font-size:15px;color:#777;">Ships within 48 hours. Most orders arrive within 1–3 days.</div>
+      <div style="font-size:15px;color:#777;">Ships within 1–3 business days. You'll get a tracking link when it ships.</div>
     </td>
     <td valign="top" width="50%" style="font-family:${FONT};">
       <div style="font-size:16px;color:#777;">Shipping to</div>
@@ -117,7 +117,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
     `Shipping: ${money(o.shipping)}`,
     `Total paid: ${money(o.total)}`,
     "",
-    `Arriving ${o.deliveryFrom} – ${o.deliveryTo} (ships within 48 hours; most orders arrive within 1–3 days)`,
+    `Arriving ${o.deliveryFrom} – ${o.deliveryTo} (ships within 1–3 business days; tracking link sent when it ships)`,
     addrLines.length ? `Shipping to: ${addrLines.join(", ")}` : null,
     "",
     `Track your order: ${SITE}/track`,

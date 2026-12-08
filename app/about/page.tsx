@@ -75,7 +75,7 @@ const VIRAL: { platform: "TikTok" | "Instagram"; handle: string; caption: string
 
 const WHY: [string, string][] = [
   ["The tutorial comes with it", "You get the reel and you learn the trick. A video tutorial and four illustrated steps take you from opening the box to your first levitation."],
-  ["Ships within 48 hours", "Every order is dispatched in 24–48 hours with flat $7 shipping, however many reels you buy. You see your delivery dates before you enter any details."],
+  ["Ships within 1–3 business days", "Every order ships within 1–3 business days with tracking and flat $7 shipping, however many reels you buy. You see your delivery dates before you enter any details."],
   ["30 days to change your mind", "Return unused reels within 30 days of delivery for a full refund of the item price. If one arrives damaged, we replace it free."],
   ["Checkout you can trust", "Payments run through Stripe with bank-level encryption. Apple Pay and all major cards are accepted, and we never see or store your card."],
   ["Real people answer", "Questions before or after you buy go to the It Flew! team, by chat on any page or by email. No bots, no ticket maze."],
@@ -198,7 +198,7 @@ export default function About() {
           <div><dt>Launched</dt><dd>November 2026</dd></div>
           <div><dt>Based in</dt><dd>Stockholm, Sweden</dd></div>
           <div><dt>What we sell</dt><dd>One product: Fly Thread</dd></div>
-          <div><dt>Ships to</dt><dd>Worldwide, dispatched within 48 hours</dd></div>
+          <div><dt>Ships to</dt><dd>Worldwide, ships within 1–3 business days</dd></div>
           <div><dt>Support</dt><dd><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
           <div><dt>Orders &amp; returns</dt><dd><a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a></dd></div>
           <div><dt>Everything else</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
