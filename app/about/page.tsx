@@ -96,7 +96,7 @@ export default function About() {
       "@type": "AboutPage",
       name: "About It Flew!",
       url: "https://itflew.com/about",
-      mainEntity: { "@id": "https://itflew.com/#organization", foundingDate: "2026-11" },
+      mainEntity: { "@id": "https://itflew.com/#organization", foundingDate: "2026" },
     },
     {
       "@context": "https://schema.org",
@@ -194,7 +194,8 @@ export default function About() {
         <h2>Who we are</h2>
         <dl>
           <div><dt>Company</dt><dd>It Flew!</dd></div>
-          <div><dt>Founded</dt><dd>November 2026</dd></div>
+          <div><dt>Founded</dt><dd>Summer 2026</dd></div>
+          <div><dt>Launched</dt><dd>November 2026</dd></div>
           <div><dt>Based in</dt><dd>Stockholm, Sweden</dd></div>
           <div><dt>What we sell</dt><dd>One product: Fly Thread</dd></div>
           <div><dt>Ships to</dt><dd>Worldwide, dispatched within 48 hours</dd></div>

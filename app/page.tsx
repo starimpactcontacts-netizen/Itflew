@@ -21,7 +21,7 @@ const jsonLd = [
     description:
       "The original viral telekinesis trick store. It Flew! is a magic brand based in Stockholm, Sweden. We make Fly Thread, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic.",
     slogan: "The original viral telekinesis trick store.",
-    foundingDate: "2026-11",
+    foundingDate: "2026",
     email: CONTACT_EMAIL,
     address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" },
     location: { "@type": "Place", name: "Stockholm, Sweden", address: { "@type": "PostalAddress", addressLocality: "Stockholm", addressCountry: "SE" } },
