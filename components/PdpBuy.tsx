@@ -43,7 +43,7 @@ const THREAD_OFFER: Offer = { title: "Buy 1, Get 3", lead: "Every Fly Thread shi
 
 export default function PdpBuy({
   slug = "fly-thread",
-  sub = "Small reel, one thread, endless tricks",
+  sub: _sub,
   offer = THREAD_OFFER,
   more = MORE,
   tutorial = true,
@@ -93,7 +93,6 @@ export default function PdpBuy({
         <a href="#reviews" className="dr-rating"><Stars value={rating.avg} size={15} /><span>({rating.count})</span></a>
       )}
       <p className="dr-price">{formatPrice(product.price)}</p>
-      <p className="dr-sub">{sub}</p>
 
       <div className="dr-opts">
         <button className="dr-link" onClick={() => setPick(!pick)} aria-expanded={pick}>
