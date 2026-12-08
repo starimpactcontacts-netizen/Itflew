@@ -1807,3 +1807,7 @@ body:has(main.pd) { background: #fff; }
 .pg-dots button { position: relative; }
 @media (min-width: 900px) { .pd-top .pg-dots { display: none; } }
 .pg .pg-zoom, .pg .pg-next { display: none !important; } /* tap the photo to zoom, swipe or use the dots to move */
+
+/* Product page photos: square 1:1 boxes on every screen */
+.pg-slide { padding-top: 100% !important; height: 0 !important; }
+.pd-top .pg-slide { padding-top: 100% !important; height: 0 !important; }

@@ -161,7 +161,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
                 unoptimized
                 priority={k === 0}
                 className="pg-img"
-                style={{ objectFit: s.fit ?? "contain", ...(zoom?.k === k ? { transform: "scale(2.4)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : {}) }}
+                style={{ objectFit: s.fit ?? "cover", ...(zoom?.k === k ? { transform: "scale(2.4)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : {}) }}
               />
             </div>
           )
