@@ -4,6 +4,7 @@ import Image from "next/image";
 import WaitlistForm from "./WaitlistForm";
 import ChatLink from "./ChatLink";
 import Accessibility from "./Accessibility";
+import PressFine from "./PressFine";
 
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Shop", links: [["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"], ["How it flies", "/#how"], ["Gift ideas", "/#now-showing"]] },
@@ -79,6 +80,11 @@ export default function Footer() {
           <h2 className="lvf-h">Connect</h2>
           <Connect />
         </div>
+      </div>
+
+      <PressFine />
+
+      <div className="lvf-acc">
         <details>
           <summary>Help<i aria-hidden /></summary>
           <Help />

@@ -1927,3 +1927,9 @@ html[data-theme="dark"] .press-logo img { filter: none; }
 .lvf-pay li { min-width: 0; padding: 0 7px; height: 28px; }
 .lvf-amex, .lvf-disc { font-size: 9px !important; letter-spacing: .02em; }
 @media (max-width: 360px) { .lvf-pay { flex-wrap: wrap; } }
+/* footer Trustpilot link: plain, no pill or circle */
+.tp-foot.tp-badge, .tp-trust.tp-badge { border: 0; border-radius: 0; padding: 0; gap: 6px; background: none; }
+.tp-foot.tp-badge:hover, .tp-trust.tp-badge:hover { background: none; color: #000; text-decoration: underline; text-underline-offset: 3px; }
+.tp-foot .tp-star, .tp-trust .tp-star, .tp-foot.tp-badge:hover .tp-star, .tp-trust.tp-badge:hover .tp-star { width: auto; height: auto; background: none; color: #000; border-radius: 0; }
+.lvf .press { border-bottom: 1px solid #e6e6e6; }
+.lvf .press { padding-left: 5vw; padding-right: 5vw; max-width: 760px; }
