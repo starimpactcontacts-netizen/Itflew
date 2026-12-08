@@ -1785,3 +1785,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .rv-lookup .rlf { width: 100%; max-width: 420px; }
 .rv { box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
 body:has(main.rv) { background: #fff; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 8px; border: 0; border-radius: 999px; background: #f2f2f2; color: #000; font: inherit; font-size: 15px; cursor: pointer; transition: background .2s; }
+.back-btn:hover { background: #e6e6e6; }
+.rv.rv-msg { position: relative; }
+.rv.rv-msg > .back-btn { position: absolute; top: 20px; left: 16px; }
+@media (min-width: 900px) { .rv.rv-lookup > .back-btn { left: 6vw; top: 32px; } }

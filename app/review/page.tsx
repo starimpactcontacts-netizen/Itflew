@@ -5,6 +5,7 @@ import { checkToken, orderProducts } from "@/lib/reviews";
 import { CATALOG } from "@/lib/products";
 import ReviewFlow from "./ReviewFlow";
 import ReviewLookup from "./ReviewLookup";
+import BackButton from "@/components/BackButton";
 
 export const metadata: Metadata = { title: "Write a review", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -33,6 +34,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
       if (!products.length) {
         return (
           <main className="rv rv-msg">
+            <BackButton />
             <h1>Thank you</h1>
             <p>You've already reviewed everything in this order.</p>
             <Link href="/" className="rv-btn">Back to It Flew!</Link>
@@ -47,6 +49,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   if (!products.length) {
     return (
       <main className="rv rv-msg">
+        <BackButton />
         <h1>Link not valid</h1>
         <p>Reviews are open to verified buyers. Use the link in your review email, or write to support@itflew.com.</p>
         <Link href="/" className="rv-btn">Back to It Flew!</Link>
