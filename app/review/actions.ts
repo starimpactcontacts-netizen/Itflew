@@ -3,9 +3,9 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { admin } from "@/lib/supabase/admin";
-import { checkToken, orderProducts, type ReviewMedia } from "@/lib/reviews";
+import { checkToken, orderProducts, reviewLink, type ReviewMedia } from "@/lib/reviews";
 import { sendEmail } from "@/lib/email/send";
-import { reviewThanksEmail } from "@/lib/email/review";
+import { reviewThanksEmail, reviewRequestEmail } from "@/lib/email/review";
 import { CATALOG } from "@/lib/products";
 
 const MAX_FILES = 6;
@@ -86,4 +86,25 @@ export async function submitReview(input: {
   revalidatePath(`/products/${input.product}`);
   revalidatePath("/");
   return { ok: true, code };
+}
+
+// "Write a review" from a product page: buyer gives order number + email, we email their personal review link.
+// Same answer whether or not it matches, so nobody can probe for orders.
+export async function emailReviewLink(orderNumber: string, email: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const o = String(orderNumber ?? "").trim().toUpperCase().replace(/^#/, "").slice(0, 20);
+  const e = String(email ?? "").trim().toLowerCase().slice(0, 200);
+  if (!o || !/^\S+@\S+\.\S+$/.test(e)) return { ok: false, error: "Enter your order number and the email you ordered with." };
+  try {
+    const { data: order } = await admin().from("orders").select("order_number,email,items,shipping,status").eq("order_number", o).maybeSingle();
+    if (order && order.status !== "cancelled" && String(order.email ?? "").trim().toLowerCase() === e) {
+      const first = String((order.shipping as { name?: string } | null)?.name ?? "").trim().split(/\s+/)[0] || "there";
+      const slugs = orderProducts(order.items as Record<string, number> | null);
+      const product = slugs.length === 1 ? CATALOG[slugs[0]].name : "order";
+      const hour = new Date().toISOString().slice(0, 13);
+      await sendEmail(order.email, reviewRequestEmail({ first, product, link: reviewLink(order.order_number) }), `review-link-${order.order_number}-${hour}`);
+    }
+  } catch (err) {
+    console.error("emailReviewLink failed", err);
+  }
+  return { ok: true };
 }

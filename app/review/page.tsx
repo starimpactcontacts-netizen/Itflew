@@ -4,6 +4,7 @@ import { admin } from "@/lib/supabase/admin";
 import { checkToken, orderProducts } from "@/lib/reviews";
 import { CATALOG } from "@/lib/products";
 import ReviewFlow from "./ReviewFlow";
+import ReviewLookup from "./ReviewLookup";
 
 export const metadata: Metadata = { title: "Write a review", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -40,6 +41,8 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
       }
     }
   }
+
+  if (!o && !t) return <ReviewLookup />;
 
   if (!products.length) {
     return (

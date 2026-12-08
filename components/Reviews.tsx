@@ -1,4 +1,5 @@
 import Stars from "./Stars";
+import Link from "next/link";
 import TrustpilotBadge from "./TrustpilotBadge";
 import type { Review, RatingSummary } from "@/lib/reviews";
 
@@ -8,9 +9,12 @@ export default function Reviews({ reviews, summary }: { reviews: Review[]; summa
   const dist = [5, 4, 3, 2, 1].map((n) => ({ n, c: reviews.filter((r) => r.rating === n).length }));
   return (
     <section className="ps-sec rvw" id="reviews">
-      <h2 className="ps-h2">Reviews</h2>
+      <div className="rvw-top">
+        <h2 className="ps-h2">Reviews</h2>
+        <Link href="/review" className="rvw-write">Write a review</Link>
+      </div>
       {summary.count === 0 ? (
-        <p className="rvw-empty">No reviews yet. Every review here comes from a verified buyer, invited by email after their order is delivered.</p>
+        <p className="rvw-empty">No reviews yet. Be the first to share how it went.</p>
       ) : (
         <>
           <div className="rvw-sum">
@@ -57,7 +61,6 @@ export default function Reviews({ reviews, summary }: { reviews: Review[]; summa
           </ul>
         </>
       )}
-      <p className="rvw-note">Reviews come only from verified buyers. Buyers who add a photo or video get 10% off their next order, whatever rating they give. We publish every review, good or bad, unless it breaks our terms.</p>
       <TrustpilotBadge className="tp-rvw" />
     </section>
   );
