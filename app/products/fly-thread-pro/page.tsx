@@ -22,6 +22,8 @@ export const metadata: Metadata = {
 
 const SHOTS = [
   { src: "/product/fly-thread-pro-1.webp", alt: "Fly Thread Pro, a compact black rig held in both hands", w: 843, h: 1264, bg: "#000000", fit: "cover" as const },
+  { src: "/product/fly-thread-pro-angle.webp", alt: "Fly Thread Pro from the side: thread spool, motor housing and button on a black base", w: 1024, h: 1024, bg: "#f1f5f6", fit: "cover" as const },
+  { src: "/product/fly-thread-pro-top.webp", alt: "Fly Thread Pro from above: spool of black thread beside the motor on its base", w: 1024, h: 1024, bg: "#f2f6f7", fit: "cover" as const },
 ];
 
 export const revalidate = 300;
