@@ -48,7 +48,7 @@ export default function Tutorial() {
   return (
     <section id="how" className="tutorial">
       <div className="tut-intro">
-        <h2>The Fly Thread by It Flew!</h2>
+        <h2>The Fly Thread</h2>
         <p>Clip the reel inside your sleeve, draw out the thread and hook it to a card, a bill or a ring. Lift your hand and it rises, then it winds back into the reel with nothing left to find.</p>
         <div className="tut-intro-links">
           <Link href="/products/fly-thread">Shop Fly Thread</Link>
