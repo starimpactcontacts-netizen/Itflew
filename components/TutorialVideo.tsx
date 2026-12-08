@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 // Tutorial player: plays muted while on screen, tap to pause/play, sound toggle.
-export default function TutorialVideo() {
+export default function TutorialVideo({
+  src = "/videos/tutorial-web.mp4",
+  poster = "/videos/tutorial-poster.webp",
+  label = "Fly Thread tutorial: the can rises into the hands",
+}: { src?: string; poster?: string; label?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [paused, setPaused] = useState(true);
@@ -49,15 +53,15 @@ export default function TutorialVideo() {
       <video
         ref={ref}
         className="tv-video"
-        src="/videos/tutorial-web.mp4"
-        poster="/videos/tutorial-poster.webp"
+        src={src}
+        poster={poster}
         muted={muted}
         loop
         playsInline
         preload="metadata"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
-        aria-label="Fly Thread tutorial: the can rises into the hands"
+        aria-label={label}
       />
       <button className={`pg-play${paused ? " is-paused" : ""}`} onClick={toggle} aria-label={paused ? "Play video" : "Pause video"}>
         <span className="pg-play-icon" aria-hidden>

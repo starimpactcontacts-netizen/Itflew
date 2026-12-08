@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TutorialVideo from "./TutorialVideo";
 import { PRO } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
@@ -91,9 +92,10 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
         ))}
       </ul>
 
-      <section className="ps-tut ring-how">
+      <section id="tutorial" className="ps-tut ring-how">
         <h2 className="ps-h2">Make the can fly</h2>
         <p className="ps-lede">Three steps. A little practice, then it's yours.</p>
+        <TutorialVideo src="/videos/pro-tutorial-web.mp4" poster="/videos/pro-tutorial-poster.webp" label="Fly Thread Pro tutorial: a can floats up into the hand" />
         <ol className="ring-steps">
           {STEPS.map(([t, d], i) => (
             <li key={t}>

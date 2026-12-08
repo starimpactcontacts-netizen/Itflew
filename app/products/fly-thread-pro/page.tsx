@@ -50,7 +50,6 @@ export default async function FlyThreadProPage() {
             offer={{ title: "Ready to perform", lead: "Everything you need is in the box.", unit: "Fly Thread Pro", per: 1 }}
             more=" Set a can on the table, hold your hand above it and watch it rise into your palm."
             rating={summary}
-            tutorial={false}
             wishKey="itflew-wish-pro"
           />
         </div>
