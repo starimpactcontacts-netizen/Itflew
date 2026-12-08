@@ -14,17 +14,16 @@ const Chev = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
 );
 
-function Row({ href, label, sub }: { href: string; label: string; sub?: string }) {
+function Acc({ title, open = false, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  const [on, setOn] = useState(open);
   return (
-    <li>
-      <Link href={href} className="dr-row">
-        <span>
-          {label}
-          {sub && <small>{sub}</small>}
-        </span>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
-      </Link>
-    </li>
+    <div className={`dr-acc-item${on ? " on" : ""}`}>
+      <button className="dr-acc-head" onClick={() => setOn(!on)} aria-expanded={on}>
+        <span>{title}</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M4 12h16" />{!on && <path d="M12 4v16" />}</svg>
+      </button>
+      <div className="dr-acc-body"><div>{children}</div></div>
+    </div>
   );
 }
 
@@ -55,7 +54,6 @@ export default function PdpBuy({
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [pick, setPick] = useState(false);
-  const [descOpen, setDescOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const [sticky, setSticky] = useState(false);
   const addRef = useRef<HTMLButtonElement>(null);
@@ -97,11 +95,6 @@ export default function PdpBuy({
       <p className="dr-price">{formatPrice(product.price)}</p>
       <p className="dr-sub">{sub}</p>
 
-      <div className="dr-offer">
-        <strong>{offer.title}</strong>
-        <span>{offer.lead} {qty > 1 ? `${qty} ordered = ${qty * offer.per} ${offer.unit}.` : `${offer.per} ${offer.unit} in every order.`}</span>
-      </div>
-
       <div className="dr-opts">
         <button className="dr-link" onClick={() => setPick(!pick)} aria-expanded={pick}>
           {qty === 1 ? "Select quantity" : `Quantity: ${qty}`}
@@ -135,36 +128,26 @@ export default function PdpBuy({
         </button>
       </div>}
 
-      <div className="dr-desc">
-        <p className={descOpen ? "open" : ""}>
-          {product.blurb}
-          {more}
-        </p>
-        {descOpen && (
+      <div className="dr-acc">
+        <Acc title="Description" open>
+          <p>{product.blurb}{more}</p>
+        </Acc>
+        <Acc title="Key Features">
           <ul className="dr-details">
-            {product.details.map((d) => <li key={d}>{d}</li>)}
+            {[offer.lead, ...product.details].map((d) => <li key={d}>{d}</li>)}
           </ul>
-        )}
-        <button className="dr-more" onClick={() => setDescOpen(!descOpen)}>{descOpen ? "See less" : "See more"}</button>
-      </div>
-
-      <ul className="dr-rows">
+        </Acc>
+        <Acc title="Shipping & Returns | Import Duty & Tax">
+          <p>Shipping is a flat $7 per order, however many you buy. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.{delivery.by ? ` Order now and it should arrive${delivery.place ? ` in ${delivery.place}` : ""} by ${delivery.by}.` : ""}</p>
+          <p>Return unused items within 30 days of delivery for a full refund of the item price. If something arrives damaged, we replace it free.</p>
+          <p>Prices include applicable duties and taxes for your country, so there are no extra customs fees to pay on delivery. <Link href="/shipping-returns">Full policy</Link></p>
+        </Acc>
         {tutorial && (
-          <li>
-            <button className="dr-row" onClick={() => window.dispatchEvent(new Event("itflew:show-tutorial"))}>
-              <span>How it works<small>Video tutorial and the four steps</small></span>
-              <Chev />
-            </button>
-          </li>
-        )}
-        <Row href="/shipping-returns" label="Delivery & Returns" sub={delivery.by ? `Arrives${delivery.place ? ` in ${delivery.place}` : ""} by ${delivery.by} · $7 · 30-day returns` : "$7 shipping · 30-day returns"} />
-        <li>
-          <button className="dr-row" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>
-            <span>Questions? Chat with us<small>Real answers from the It Flew! team</small></span>
-            <Chev />
+          <button className="dr-acc-link" onClick={() => window.dispatchEvent(new Event("itflew:show-tutorial"))}>
+            How it works <Chev />
           </button>
-        </li>
-      </ul>
+        )}
+      </div>
     </div>
   );
 }
