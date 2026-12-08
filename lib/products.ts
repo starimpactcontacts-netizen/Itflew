@@ -18,7 +18,6 @@ export const ITR: Product = {
   image: "/product/reel-angle-v2.webp",
   bagNote: (q) => `Buy 1, Get 3 · ${q * 3} reels included`,
   price: 19,
-  soldOut: true,
   blurb:
     "A pocket-sized reel loaded with invisible thread. Clip it on, pull it out, and make rings, bills and cards rise from your fingertips — then let it all vanish back into the reel.",
   details: [
@@ -37,7 +36,6 @@ export const RING: Product = {
   image: "/product/fly-ring-hands.webp",
   bagNote: (q) => `All 3 sizes included · ${q * 3} rings`,
   price: 29,
-  soldOut: true,
   blurb:
     "A stainless steel band with a strong rare-earth magnet hidden inside. It looks like any ring, yet it lets you slide coins, spin pens, move paper clips and swing a compass needle with nothing touching them.",
   details: [
@@ -56,8 +54,6 @@ export const PRO: Product = {
   image: "/product/fly-thread-pro-thumb.webp",
   bagNote: () => "Complete rig · ready to perform",
   price: 49,
-  soldOut: true,
-  comingSoon: true,
   blurb:
     "The big brother of Fly Thread. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm, with no thread snapping mid-trick.",
   details: [
