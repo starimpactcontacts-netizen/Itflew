@@ -1796,3 +1796,4 @@ body:has(main.pd) { background: #fff; }
 .header.header-dior.is-bare::before, .header-dior.is-bare .hd-ink { opacity: 0 !important; }
 .header.header-dior.is-bare, .header.header-dior.is-bare.ink-on { border-bottom-color: transparent; }
 .header-dior.is-bare.ink-on .hd-brand img, .header-dior.is-bare.ink-on .icon-btn svg { filter: drop-shadow(0 1px 4px rgba(0,0,0,.35)); }
+.pg-next, .pg-zoom, .pg-new.pg-offer { box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 10px rgba(0,0,0,.06); }
