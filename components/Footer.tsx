@@ -1,10 +1,12 @@
-import TrustpilotBadge from "./TrustpilotBadge";
+import TrustpilotBadge, { TRUSTPILOT_URL } from "./TrustpilotBadge";
 import Link from "next/link";
 import Image from "next/image";
 import WaitlistForm from "./WaitlistForm";
 import ChatLink from "./ChatLink";
 import Accessibility from "./Accessibility";
 import PressFine from "./PressFine";
+
+const PAY: [string, string][] = [["apple-pay", "Apple Pay"], ["google-pay", "Google Pay"], ["visa", "Visa"], ["mastercard", "Mastercard"], ["amex", "American Express"], ["discover", "Discover"]];
 
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Shop", links: [["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"], ["How it flies", "/#how"], ["Gift ideas", "/#now-showing"]] },
@@ -99,6 +101,26 @@ export default function Footer() {
         ))}
       </div>
 
+      <div className="lvf-trust">
+        <ul className="lvf-pay" aria-label="Accepted payment methods">
+          {PAY.map(([f, n]) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <li key={f}><img src={`/pay/${f}.svg`} alt={n} width={50} height={31} loading="lazy" /></li>
+          ))}
+        </ul>
+        <div className="lvf-badges">
+          <span className="lvf-badge" aria-label="Secure checkout powered by Stripe">
+            Powered by
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/pay/stripe.svg" alt="Stripe" width={48} height={20} loading="lazy" />
+          </span>
+          <a className="lvf-badge" href={TRUSTPILOT_URL} target="_blank" rel="noopener noreferrer" aria-label="Review us on Trustpilot (opens in a new tab)">
+            Review us on
+            <b><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden><path fill="#00b67a" d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z" /></svg>Trustpilot</b>
+          </a>
+        </div>
+      </div>
+
       <div className="lvf-bar">
         <p className="lvf-ship">Originated in Stockholm, Sweden · Shipping worldwide</p>
         <nav className="lvf-legal" aria-label="Legal">
@@ -115,21 +137,6 @@ export default function Footer() {
       </div>
 
       {/* fine print */}
-      <div className="lvf-trust">
-        <ul className="lvf-pay" aria-label="Accepted payment methods">
-          <li className="pm pm-apple"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.8 1.2-2 1.1-3.2-1 0-2.3.7-3 1.5-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.4z" /></svg>Pay</li>
-          <li className="pm lvf-gpay"><b>G</b>&nbsp;Pay</li>
-          <li className="pm pm-visa">VISA</li>
-          <li className="pm pm-mc" aria-label="Mastercard"><i /><i /></li>
-          <li className="pm lvf-amex">AMEX</li>
-          <li className="pm lvf-disc">DISCOVER</li>
-        </ul>
-        <p className="lvf-secure">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-          Secure checkout by Stripe
-        </p>
-        <TrustpilotBadge className="tp-trust" />
-      </div>
     </footer>
   );
 }
