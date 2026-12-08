@@ -1844,3 +1844,11 @@ body:has(main.pd) { background: #fff; }
 .tut-intro h2 span { position: relative; display: inline-block; padding: .06em .32em .1em; background: #000; color: #fff; border-radius: .22em; -webkit-text-stroke: .025em #fff; }
 .tut-intro h2 span::after { content: ""; position: absolute; right: -.22em; top: .1em; width: .7em; height: .55em; background: #000; border-radius: .14em; z-index: -1; }
 .tut-intro p { margin-top: 18px; }
+/* Burberry-style intro: serif title, plain paragraph, two underlined links */
+.tut-intro { max-width: 640px; margin: 0 auto; padding: 56px 6vw 8px; }
+.tut-intro h2 { white-space: normal; font-size: clamp(30px, 8.4vw, 48px); letter-spacing: .02em; }
+.tut-intro h2 span { all: unset; }
+.tut-intro p { margin: 18px 0 0; font: 400 clamp(17px, 4.6vw, 19px)/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #111; text-wrap: balance; }
+.tut-intro-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 26px; margin-top: 26px; }
+.tut-intro-links a { color: #000; font: 400 clamp(17px, 4.6vw, 19px)/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; text-decoration: none; padding-bottom: 5px; border-bottom: 1.5px solid currentColor; }
+.tut-intro-links a:hover { opacity: .6; }
