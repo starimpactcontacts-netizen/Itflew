@@ -10,11 +10,11 @@ import { PRO } from "@/lib/products";
 export const metadata: Metadata = {
   title: { absolute: "Fly Thread Pro – Telekinesis Can Trick | It Flew!" },
   description:
-    "Fly Thread Pro by It Flew!: a compact rig that hides in your hand and floats a soda can up off the table into your palm. No thread snapping mid-trick. $49.",
+    "Fly Thread Pro by It Flew!: a compact rig that hides in your hand and floats a soda can up off the table into your palm. $49.",
   alternates: { canonical: "/products/fly-thread-pro" },
   openGraph: {
     title: "Fly Thread Pro – Telekinesis Can Trick | It Flew!",
-    description: "Float a soda can up into your hand. No thread snapping mid-trick.",
+    description: "Float a soda can up into your hand.",
     url: "/products/fly-thread-pro",
     images: [{ url: "/product/fly-thread-pro-share.jpg", width: 1200, height: 1200, alt: "It Flew! Fly Thread Pro telekinesis can rig" }],
   },
@@ -46,9 +46,9 @@ export default async function FlyThreadProPage() {
         <div className="pd-info">
           <PdpBuy
             slug="fly-thread-pro"
-            sub="Make the can fly. No thread snapping mid-trick."
+            sub="Make the can fly."
             offer={{ title: "Ready to perform", lead: "Everything you need is in the box.", unit: "Fly Thread Pro", per: 1 }}
-            more=" Set a can on the table, hold your hand above it and watch it rise into your palm. Do it again and again, without reloading thread."
+            more=" Set a can on the table, hold your hand above it and watch it rise into your palm."
             rating={summary}
             tutorial={false}
             wishKey="itflew-wish-pro"

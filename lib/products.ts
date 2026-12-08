@@ -55,11 +55,11 @@ export const PRO: Product = {
   bagNote: () => "Complete rig · ready to perform",
   price: 49,
   blurb:
-    "The big brother of Fly Thread. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm, with no thread snapping mid-trick.",
+    "The big brother of Fly Thread. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm.",
   details: [
     "Lifts a standard soda can up into your hand",
     "Compact black rig that hides in your palm",
-    "Built for repeat performances, no thread to snap",
+    "Built for repeat performances",
     "Works close up, in person or on camera",
     "Easy to learn with a little practice",
   ],
