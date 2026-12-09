@@ -7,15 +7,17 @@ import { asCur, unitPrice } from "@/lib/currency";
 
 const SITE = "https://itflew.com";
 import { SHIP_COUNTRIES } from "@/lib/countries";
+import { referralFor } from "@/lib/affiliateServer";
 
 // Stripe-hosted checkout (used until a publishable key is configured).
 export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number; currency?: string };
     const cur = asCur(body.currency);
-    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, false, 0, cur);
+    const ref = await referralFor(req);
+    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, false, 0, cur, !!ref);
     const orderNumber = "IF" + Math.floor(100000 + Math.random() * 900000);
-    const meta = { product: "itflew", qty: String(p.qty), items: encodeItems(p.items), order_number: orderNumber };
+    const meta = { product: "itflew", qty: String(p.qty), items: encodeItems(p.items), order_number: orderNumber, ref: ref ?? "" };
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       excluded_payment_method_types: ["paypal", "amazon_pay"],
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            display_name: "Standard shipping",
+            display_name: ref ? "Free standard shipping" : "Standard shipping",
             fixed_amount: { amount: p.shipping, currency: cur.toLowerCase() },
             delivery_estimate: { minimum: { unit: "business_day", value: 1 }, maximum: { unit: "business_day", value: 5 } },
           },

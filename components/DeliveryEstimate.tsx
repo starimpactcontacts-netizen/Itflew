@@ -1,6 +1,7 @@
 "use client";
 
 import { fmt, shipPrice, type Cur } from "@/lib/currency";
+import { useReferral } from "@/lib/useReferral";
 import { useCurrency } from "@/lib/useCurrency";
 import { useDelivery } from "./useDelivery";
 
@@ -9,7 +10,8 @@ export default function DeliveryEstimate({ shipping, currency }: { shipping?: nu
   const { place, range } = useDelivery();
   const visitor = useCurrency();
   const cur = currency ?? visitor;
-  const ship = shipping ?? shipPrice(cur);
+  const free = useReferral();
+  const ship = shipping ?? (free ? 0 : shipPrice(cur));
   return (
     <div className="de">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
@@ -18,7 +20,7 @@ export default function DeliveryEstimate({ shipping, currency }: { shipping?: nu
       <div>
         <p className="de-when">Arrives {range ?? "in 7–15 business days"}</p>
         <p className="de-where">
-          Standard shipping{place ? <> to <strong>{place}</strong></> : null} ·<span translate="no"> {fmt(ship, cur)}</span>
+          Standard shipping{place ? <> to <strong>{place}</strong></> : null} ·<span translate="no"> {ship ? fmt(ship, cur) : "Free"}</span>
         </p>
         <p className="de-note">Holiday season: ships within 1–3 business days with tracking. Timing depends on your location.</p>
       </div>

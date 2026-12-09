@@ -7,6 +7,7 @@ import { useCart } from "./CartProvider";
 import { useDelivery } from "./useDelivery";
 import { CATALOG } from "@/lib/products";
 import { fmt, shipPrice, unitPrice } from "@/lib/currency";
+import { useReferral } from "@/lib/useReferral";
 import { useCurrency } from "@/lib/useCurrency";
 
 const MORE =
@@ -55,6 +56,7 @@ export default function PdpBuy({
   const product = CATALOG[slug];
   const { add } = useCart();
   const cur = useCurrency();
+  const free = useReferral();
   const [qty, setQty] = useState(1);
   const [pick, setPick] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -140,7 +142,7 @@ export default function PdpBuy({
           </ul>
         </Acc>
         <Acc title="Shipping & Returns | Import Duty & Tax">
-          <p>Shipping is a flat <span translate="no">{fmt(shipPrice(cur), cur)}</span> per order, however many you buy. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.{delivery.by ? ` Order now and it should arrive${delivery.place ? ` in ${delivery.place}` : ""} by ${delivery.by}.` : ""}</p>
+          <p>{free ? <>Shipping is free on this order, thanks to the creator who sent you.</> : <>Shipping is a flat <span translate="no">{fmt(shipPrice(cur), cur)}</span> per order, however many you buy.</>} Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.{delivery.by ? ` Order now and it should arrive${delivery.place ? ` in ${delivery.place}` : ""} by ${delivery.by}.` : ""}</p>
           <p>Return unused items within 30 days of delivery for a full refund of the item price. If something arrives damaged, we replace it free.</p>
           <p>Prices include applicable duties and taxes for your country, so there are no extra customs fees to pay on delivery. <Link href="/shipping-returns">Full policy</Link></p>
         </Acc>

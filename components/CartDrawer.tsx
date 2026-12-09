@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { CATALOG } from "@/lib/products";
 import { fmt, shipPrice, unitPrice } from "@/lib/currency";
+import { useReferral } from "@/lib/useReferral";
 import { useCurrency } from "@/lib/useCurrency";
 import { useCart } from "./CartProvider";
 import DeliveryEstimate from "./DeliveryEstimate";
@@ -12,7 +13,8 @@ import DeliveryEstimate from "./DeliveryEstimate";
 export default function CartDrawer() {
   const { items, qty, setItem, open, setOpen } = useCart();
   const cur = useCurrency();
-  const ship = shipPrice(cur);
+  const free = useReferral();
+  const ship = free ? 0 : shipPrice(cur);
   const subtotal = Object.entries(items).reduce((t, [slug, n]) => t + (CATALOG[slug] ? unitPrice(slug, cur) : 0) * n, 0);
 
   useEffect(() => {
@@ -78,7 +80,7 @@ export default function CartDrawer() {
             })}
             <div className="bag-foot">
               <div className="bag-line"><span>Subtotal</span><span translate="no">{fmt(subtotal, cur)}</span></div>
-              <div className="bag-line"><span>Delivery</span><span translate="no">{fmt(ship, cur)}</span></div>
+              <div className="bag-line"><span>Delivery</span><span translate="no">{ship ? fmt(ship, cur) : "Free"}</span></div>
               <DeliveryEstimate />
               <Link href="/checkout" className="co-primary" onClick={() => setOpen(false)}>
                 <span>Continue to checkout</span>

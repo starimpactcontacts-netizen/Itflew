@@ -1,9 +1,9 @@
 import { SANS as FONT, TITLE } from "./style";
 
 const SITE = "https://itflew.com";
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-function shell(inner: string) {
+export function shell(inner: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ ${inner}
 </table></td></tr></table></body></html>`;
 }
 
-const button = (href: string, label: string) =>
+export const button = (href: string, label: string) =>
   `<a href="${esc(href)}" style="display:inline-block;background:#000;background-image:linear-gradient(#000,#000);color:#fff;text-decoration:none;${TITLE}font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:15px 34px;border-radius:8px;">${esc(label)}</a>`;
 
 export function reviewRequestEmail(o: { first: string; product: string; link: string }) {

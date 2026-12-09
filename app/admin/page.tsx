@@ -5,6 +5,7 @@ import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/
 import { logout, sendConfirmation, sendReviewRequest, updateOrder } from "./actions";
 import { HEARD_OPTIONS, heardLabel } from "@/lib/email/heard";
 import { itemsLabel } from "@/lib/cart";
+import { admin } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -33,7 +34,13 @@ function address(o: Order) {
 
 export default async function AdminPage() {
   const me = await requireAdmin();
-  const [{ orders, stripeOk, backfilled }, support, waitlist] = await Promise.all([loadOrders(), loadSupport(), waitlistCount()]);
+  const [{ orders, stripeOk, backfilled }, support, waitlist, affiliates] = await Promise.all([loadOrders(), loadSupport(), waitlistCount(), admin().from("affiliates").select("code,name,email,payout,handle,status,created_at").order("created_at", { ascending: false }).then((r) => r.data ?? [], () => [])]);
+  const affStats = (code: string) => {
+    const list = orders.filter((o) => o.affiliate_code === code && o.status !== "cancelled");
+    const owed: Record<string, number> = {};
+    for (const o of list) { const c = (o.currency || "usd").toUpperCase(); owed[c] = (owed[c] || 0) + (o.affiliate_commission || 0); }
+    return { count: list.length, owed };
+  };
   const startOfToday = (() => {
     const now = new Date();
     const local = new Date(now.toLocaleString("en-US", { timeZone: TZ }));
@@ -155,6 +162,22 @@ export default async function AdminPage() {
                     </form>
                   </div>
                 </details>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="ad-sec">
+        <h2>Affiliates ({affiliates.length})</h2>
+        {affiliates.length === 0 && <p className="ad-empty">No affiliates yet. Sign-ups at itflew.com/affiliates show here.</p>}
+        <ul className="ad-msgs">
+          {affiliates.map((a) => {
+            const s = affStats(a.code);
+            return (
+              <li key={a.code}>
+                <p className="ad-msg-top"><strong>{a.name} · {a.code}{a.status !== "active" ? " (paused)" : ""}</strong><span>Joined {day(a.created_at)}</span></p>
+                <p className="ad-msg">{s.count} orders · commission {moneyMix(s.owed)}{"\n"}Pay to PayPal: {a.payout}{"\n"}<a href={`mailto:${a.email}`}>{a.email}</a>{a.handle ? ` · ${a.handle}` : ""}</p>
               </li>
             );
           })}

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { COMMISSION } from "@/lib/affiliate";
 import type Stripe from "stripe";
 import { createClient as createAdmin } from "@supabase/supabase-js";
 import { stripe, webhookSecret } from "@/lib/stripe/server";
@@ -54,6 +55,7 @@ export async function POST(req: Request) {
         shipping ??= cs?.collected_information?.shipping_details ?? null;
       } catch {}
     }
+    const ref = /^[A-Z0-9]{3,20}$/.test(pi.metadata.ref ?? "") ? pi.metadata.ref : null;
     const { error } = await db.from("orders").upsert(
       {
         order_number: pi.metadata.order_number ?? pi.id,
@@ -65,6 +67,8 @@ export async function POST(req: Request) {
         currency: pi.currency,
         payment_intent: pi.id,
         shipping,
+        affiliate_code: ref,
+        affiliate_commission: ref ? Math.round((pi.amount_received || pi.amount) * COMMISSION) : null,
       },
       { onConflict: "payment_intent" }
     );
@@ -82,6 +86,7 @@ export async function POST(req: Request) {
       promo: pi.metadata.promo || null,
       welcome: pi.metadata.welcome === "1",
       currency: pi.currency,
+      freeShipping: !!ref,
     });
     if (pi.metadata.promo) {
       const { error: promoError } = await db.rpc("redeem_promo", { p_code: pi.metadata.promo, p_payment_intent: pi.id });

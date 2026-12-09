@@ -9,7 +9,7 @@ export const SHIPPING_CENTS = 700; // flat $7 standard shipping per order (USD; 
 // All amounts in minor units (cents, öre…) of `cur`, computed on the server only.
 // Discounts never stack: the order gets whichever is bigger, the 10% welcome offer or a promo code.
 // Codes apply to the whole order subtotal, so they work on any product in the cart.
-export function priceFor(itemsIn: CartItems, welcome: boolean, promoPercent = 0, cur: Cur = "USD") {
+export function priceFor(itemsIn: CartItems, welcome: boolean, promoPercent = 0, cur: Cur = "USD", freeShipping = false) {
   let items = cleanItems(itemsIn);
   if (!Object.keys(items).length) {
     if (CATALOG["fly-thread"].soldOut) throw new Error("SOLD_OUT");
@@ -21,6 +21,6 @@ export function priceFor(itemsIn: CartItems, welcome: boolean, promoPercent = 0,
   const pct = Math.max(welcomePct, promoPercent);
   const discount = Math.round((subtotal * pct) / 100);
   const discountKind: "promo" | "welcome" | null = pct === 0 ? null : promoPercent >= welcomePct && promoPercent > 0 ? "promo" : "welcome";
-  const shipping = Math.round(shipPrice(cur) * 100);
+  const shipping = freeShipping ? 0 : Math.round(shipPrice(cur) * 100); // free on affiliate-referred orders
   return { currency: cur, items, lines, qty: itemCount(items), subtotal, discount, discountPercent: pct, discountKind, shipping, total: subtotal - discount + shipping };
 }

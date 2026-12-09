@@ -39,6 +39,7 @@ type OrderForEmail = {
   promo?: string | null;
   welcome?: boolean;
   currency?: string | null;
+  freeShipping?: boolean;
 };
 
 export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
@@ -47,7 +48,7 @@ export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
     .filter(([slug]) => CATALOG[slug])
     .map(([slug, qty]) => ({ name: CATALOG[slug].name, qty, note: CATALOG[slug].bagNote(qty).split(" · ").pop() ?? "", amount: Math.round(unitPrice(slug, cur) * 100) * qty }));
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
-  const shipping = Math.round(shipPrice(cur) * 100);
+  const shipping = o.freeShipping ? 0 : Math.round(shipPrice(cur) * 100);
   const discount = Math.max(0, subtotal + shipping - o.total);
   const email = orderConfirmationEmail({
     orderNumber: o.orderNumber,
