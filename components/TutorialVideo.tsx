@@ -26,6 +26,15 @@ export default function TutorialVideo({
       { threshold: 0.4 }
     );
     io.observe(v);
+    // iOS: never let the player go full screen or show its native controls
+    const noFs = () => {
+      const w = v as HTMLVideoElement & { webkitExitFullscreen?: () => void };
+      try { w.webkitExitFullscreen?.(); } catch {}
+      v.controls = false;
+      v.play().catch(() => {});
+    };
+    v.addEventListener("webkitbeginfullscreen", noFs);
+    v.addEventListener("webkitendfullscreen", noFs);
     const show = () => {
       userPaused.current = false;
       v.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -34,6 +43,8 @@ export default function TutorialVideo({
     window.addEventListener("itflew:show-tutorial", show);
     return () => {
       io.disconnect();
+      v.removeEventListener("webkitbeginfullscreen", noFs);
+      v.removeEventListener("webkitendfullscreen", noFs);
       window.removeEventListener("itflew:show-tutorial", show);
     };
   }, []);
@@ -51,6 +62,8 @@ export default function TutorialVideo({
   };
 
   return (
+    <div className="tv-frame">
+    <span className="tv-corner tl" aria-hidden /><span className="tv-corner tr" aria-hidden /><span className="tv-corner bl" aria-hidden /><span className="tv-corner br" aria-hidden />
     <div className="tv">
       <video
         ref={ref}
@@ -60,6 +73,13 @@ export default function TutorialVideo({
         muted={muted}
         loop
         playsInline
+        controls={false}
+        disablePictureInPicture
+        disableRemotePlayback
+        controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
+        x-webkit-airplay="deny"
+        webkit-playsinline="true"
+        tabIndex={-1}
         preload="metadata"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
@@ -98,6 +118,7 @@ export default function TutorialVideo({
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13" /></svg>
         )}
       </button>
+    </div>
     </div>
   );
 }
