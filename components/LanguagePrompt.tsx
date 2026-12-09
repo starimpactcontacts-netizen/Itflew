@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CURRENCIES, CUR_CODES, fmt, shipPrice, type Cur } from "@/lib/currency";
+import { readCurrency, setCurrency } from "@/lib/useCurrency";
 
 // Suggests a language from the visitor's country, then translates the page with Google Translate.
-// Prices stay in US dollars; we ship to every country at the same rate.
+// Prices follow the visitor's currency (lib/currency.ts); the chooser can change both.
 const KEY = "itflew-lang";
 
 const BY_COUNTRY: Record<string, string> = {
@@ -39,7 +41,7 @@ function setCookie(lang: string) {
   }
 }
 // Keep dollar amounts in plain text untranslated (the translator otherwise swaps "$49" for "49 kr").
-const MONEY = /\s?(?:(?:US)?\$\s?\d[\d,]*(?:\.\d+)?|It Flew!?|Fly Thread Pro|Fly Thread|Fly Ring|Viral Cartel Inc\.?)\s?/g; // surrounding spaces stay inside the span so the translator keeps them
+const MONEY = /\s?(?:(?:US|CA|A|NZ)?\$\s?\d[\d,.]*|[€£]\s?\d[\d,.]*|\d[\d,.]*\s?(?:kr|zł|CHF|€)|CHF\s?\d[\d,.]*|It Flew!?|Fly Thread Pro|Fly Thread|Fly Ring|Viral Cartel Inc\.?)\s?/g; // surrounding spaces stay inside the span so the translator keeps them
 function protectMoney(root: Node) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => {
@@ -104,17 +106,19 @@ export default function LanguagePrompt() {
   const [open, setOpen] = useState(false);
   const [country, setCountry] = useState("");
   const [lang, setLang] = useState("en");
+  const [cur, setCur] = useState<Cur>("USD");
 
   useEffect(() => {
-    const cur = current();
-    setLang(cur);
-    if (cur !== "en") loadTranslate();
-    const o = () => { setLang(current()); setOpen(true); };
+    const now = current();
+    setLang(now);
+    setCur(readCurrency());
+    if (now !== "en") loadTranslate();
+    const o = () => { setLang(current()); setCur(readCurrency()); setOpen(true); };
     window.addEventListener("itflew:lang", o);
     let seen = false;
     try { seen = !!localStorage.getItem(KEY); } catch {}
     let t: ReturnType<typeof setTimeout> | undefined;
-    if (!seen && cur === "en") {
+    if (!seen && now === "en") {
       fetch("/api/geo").then((r) => r.json()).then(({ country: cc }: { country: string }) => {
         const l = BY_COUNTRY[cc];
         if (!cc || !l) return;
@@ -139,6 +143,7 @@ export default function LanguagePrompt() {
   };
   const confirm = () => {
     try { localStorage.setItem(KEY, lang); } catch {}
+    if (cur !== readCurrency()) setCurrency(cur);
     if (lang === current()) { setOpen(false); return; }
     setCookie(lang);
     location.reload();
@@ -164,8 +169,15 @@ export default function LanguagePrompt() {
               </select>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
             </div>
+            <label className="lang-label" htmlFor="lang-cur">Currency</label>
+            <div className="lang-select">
+              <select id="lang-cur" value={cur} onChange={(e) => setCur(e.target.value as Cur)}>
+                {CUR_CODES.map((c) => <option key={c} value={c}>{CURRENCIES[c].name} ({c})</option>)}
+              </select>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
+            </div>
             <button type="button" className="lang-go" onClick={confirm}>Confirm</button>
-            <p className="lang-note">{country ? `We ship to ${countryName(country)}. ` : "We ship worldwide. "}$7 tracked shipping. Prices are in US dollars.</p>
+            <p className="lang-note">{country ? `We ship to ${countryName(country)}. ` : "We ship worldwide. "}{fmt(shipPrice(cur), cur)} tracked shipping. Prices in {CURRENCIES[cur].name}.</p>
           </div>
         </div>
       )}

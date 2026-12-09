@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CATALOG, formatPrice } from "@/lib/products";
+import { CATALOG } from "@/lib/products";
+import Price from "@/components/Price";
 import { useWishlist } from "@/lib/wishlist";
 import { useCart } from "@/components/CartProvider";
 
@@ -37,7 +38,7 @@ function Card({ slug, saved, toggle }: { slug: string; saved: boolean; toggle: (
         </button>
       </div>
       <Link href={href} className="wl-name">{p.name}</Link>
-      <p className="wl-price" translate="no">{formatPrice(p.price)}</p>
+      <p className="wl-price"><Price slug={p.slug} /></p>
       <button type="button" className="wl-add" onClick={() => add(1, slug)} disabled={p.soldOut}>{p.soldOut ? "Out of stock" : "Add to cart"}</button>
     </article>
   );

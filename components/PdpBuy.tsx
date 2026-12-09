@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 import { useDelivery } from "./useDelivery";
-import { CATALOG, formatPrice } from "@/lib/products";
+import { CATALOG } from "@/lib/products";
+import { fmt, shipPrice, unitPrice } from "@/lib/currency";
+import { useCurrency } from "@/lib/useCurrency";
 
 const MORE =
   " Clip it inside a collar or jacket, draw out the thread and hook it to a can, a ring, a card or a bill. Lift your hands and it rises. When you are done, the thread winds back into the reel and nothing is left to find.";
@@ -52,6 +54,7 @@ export default function PdpBuy({
 }: BuyProps) {
   const product = CATALOG[slug];
   const { add } = useCart();
+  const cur = useCurrency();
   const [qty, setQty] = useState(1);
   const [pick, setPick] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -92,7 +95,7 @@ export default function PdpBuy({
       {rating && rating.count > 0 && (
         <a href="#reviews" className="dr-rating"><Stars value={rating.avg} size={15} /><span>({rating.count})</span></a>
       )}
-      <p className="dr-price" translate="no">{formatPrice(product.price)}</p>
+      <p className="dr-price" translate="no">{fmt(unitPrice(product.slug, cur), cur)}</p>
 
       <div className="dr-opts">
         <button className="dr-link" onClick={() => setPick(!pick)} aria-expanded={pick}>
@@ -116,14 +119,14 @@ export default function PdpBuy({
       )}
 
       <button ref={addRef} className="dr-add dr-pill" onClick={() => add(qty, product.slug)} disabled={product.soldOut}>
-        {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart{qty > 1 ? <> · <span translate="no">{formatPrice(product.price * qty)}</span></> : ""}</>}
+        {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart{qty > 1 ? <> · <span translate="no">{fmt(unitPrice(product.slug, cur) * qty, cur)}</span></> : ""}</>}
       </button>
       <button className="dr-advisor" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>Questions? Chat with us</button>
       <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? product.comingSoon ? <><strong className="dr-instock">Coming soon</strong> · Tap the heart to save it.</> : <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Holiday season: arrives in 7–15 business days · 30-day returns.</>}</span></p>
 
       {!product.soldOut && <div className={`dr-sticky${sticky ? " show" : ""}`} aria-hidden={!sticky}>
         <button className="dr-add dr-pill" onClick={() => add(qty, product.slug)} tabIndex={sticky ? 0 : -1} disabled={product.soldOut}>
-          {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart · <span translate="no">{formatPrice(product.price * qty)}</span></>}
+          {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart · <span translate="no">{fmt(unitPrice(product.slug, cur) * qty, cur)}</span></>}
         </button>
       </div>}
 
@@ -137,7 +140,7 @@ export default function PdpBuy({
           </ul>
         </Acc>
         <Acc title="Shipping & Returns | Import Duty & Tax">
-          <p>Shipping is a flat $7 per order, however many you buy. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.{delivery.by ? ` Order now and it should arrive${delivery.place ? ` in ${delivery.place}` : ""} by ${delivery.by}.` : ""}</p>
+          <p>Shipping is a flat <span translate="no">{fmt(shipPrice(cur), cur)}</span> per order, however many you buy. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.{delivery.by ? ` Order now and it should arrive${delivery.place ? ` in ${delivery.place}` : ""} by ${delivery.by}.` : ""}</p>
           <p>Return unused items within 30 days of delivery for a full refund of the item price. If something arrives damaged, we replace it free.</p>
           <p>Prices include applicable duties and taxes for your country, so there are no extra customs fees to pay on delivery. <Link href="/shipping-returns">Full policy</Link></p>
         </Acc>

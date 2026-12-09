@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShipPrice } from "@/components/Price";
 import LegalPage from "@/components/LegalPage";
 import { ORDERS_EMAIL } from "@/lib/contact";
 
-export const metadata: Metadata = { title: "Shipping & Returns", description: "It Flew! shipping and returns: flat $7 standard shipping, ships within 1–3 business days, delivery in 7–15 business days dost), 30-day returns.", alternates: { canonical: "/shipping-returns" } };
+export const metadata: Metadata = { title: "Shipping & Returns", description: "It Flew! shipping and returns: flat-rate tracked standard shipping, ships within 1–3 business days, delivery in 7–15 business days, 30-day returns.", alternates: { canonical: "/shipping-returns" } };
 
 export default function Shipping() {
   return (
     <LegalPage title="Shipping & Returns" updated="December 3, 2026">
       <h2>Shipping</h2>
-      <p><strong>Standard Shipping: $7.00, 7–15 business days.</strong> One flat rate per order, however many reels you buy.</p>
+      <p><strong>Standard Shipping: <ShipPrice />, 7–15 business days.</strong> One flat rate per order, however many reels you buy.</p>
       <p>Holiday season: carriers are busier than usual, so please allow a little extra time. Orders ship within 1–3 business days. Delivery usually takes 7–15 business days, depending on your location. You get a tracking link by email as soon as your order ships. You&apos;ll get a confirmation email with your order number as soon as you pay.</p>
       <p>Once your order ships you can follow it on our <Link href="/track">Track your order</Link> page with your email and order number.</p>
       <h2>Returns</h2>

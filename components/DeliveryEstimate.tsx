@@ -1,11 +1,15 @@
 "use client";
 
-import { formatPrice } from "@/lib/products";
+import { fmt, shipPrice, type Cur } from "@/lib/currency";
+import { useCurrency } from "@/lib/useCurrency";
 import { useDelivery } from "./useDelivery";
 
 // Shown before any details are entered: when it arrives, where, and what it costs.
-export default function DeliveryEstimate({ shipping = 7 }: { shipping?: number }) {
+export default function DeliveryEstimate({ shipping, currency }: { shipping?: number; currency?: Cur }) {
   const { place, range } = useDelivery();
+  const visitor = useCurrency();
+  const cur = currency ?? visitor;
+  const ship = shipping ?? shipPrice(cur);
   return (
     <div className="de">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
@@ -14,7 +18,7 @@ export default function DeliveryEstimate({ shipping = 7 }: { shipping?: number }
       <div>
         <p className="de-when">Arrives {range ?? "in 7–15 business days"}</p>
         <p className="de-where">
-          Standard shipping{place ? <> to <strong>{place}</strong></> : null} ·<span translate="no"> {formatPrice(shipping)}</span>
+          Standard shipping{place ? <> to <strong>{place}</strong></> : null} ·<span translate="no"> {fmt(ship, cur)}</span>
         </p>
         <p className="de-note">Holiday season: ships within 1–3 business days with tracking. Timing depends on your location.</p>
       </div>

@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe/server";
-import { priceFor, SHIPPING_CENTS } from "@/lib/pricing";
+import { priceFor } from "@/lib/pricing";
 import { encodeItems, itemsLabel, type CartItems } from "@/lib/cart";
 import { CATALOG } from "@/lib/products";
+import { asCur, unitPrice } from "@/lib/currency";
 
 const SITE = "https://itflew.com";
 import { SHIP_COUNTRIES } from "@/lib/countries";
@@ -10,8 +11,9 @@ import { SHIP_COUNTRIES } from "@/lib/countries";
 // Stripe-hosted checkout (used until a publishable key is configured).
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number };
-    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, false);
+    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number; currency?: string };
+    const cur = asCur(body.currency);
+    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, false, 0, cur);
     const orderNumber = "IF" + Math.floor(100000 + Math.random() * 900000);
     const meta = { product: "itflew", qty: String(p.qty), items: encodeItems(p.items), order_number: orderNumber };
     const session = await stripe().checkout.sessions.create({
@@ -20,8 +22,8 @@ export async function POST(req: Request) {
       line_items: p.lines.map((l) => ({
         quantity: l.qty,
         price_data: {
-          currency: "usd",
-          unit_amount: Math.round(CATALOG[l.slug].price * 100),
+          currency: cur.toLowerCase(),
+          unit_amount: Math.round(unitPrice(l.slug, cur) * 100),
           product_data: { name: CATALOG[l.slug].name, description: CATALOG[l.slug].bagNote(1), images: [`${SITE}${CATALOG[l.slug].image}`] },
         },
       })),
@@ -31,7 +33,7 @@ export async function POST(req: Request) {
           shipping_rate_data: {
             type: "fixed_amount",
             display_name: "Standard shipping",
-            fixed_amount: { amount: SHIPPING_CENTS, currency: "usd" },
+            fixed_amount: { amount: p.shipping, currency: cur.toLowerCase() },
             delivery_estimate: { minimum: { unit: "business_day", value: 1 }, maximum: { unit: "business_day", value: 5 } },
           },
         },

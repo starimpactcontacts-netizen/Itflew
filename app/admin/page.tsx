@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fmtMinor } from "@/lib/currency";
 import { requireAdmin } from "@/lib/admin/session";
 import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/orders";
 import { logout, sendConfirmation, sendReviewRequest, updateOrder } from "./actions";
@@ -9,7 +10,9 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false, foll
 export const dynamic = "force-dynamic";
 
 const TZ = "Europe/Stockholm";
-const money = (c: number) => `$${(c / 100).toFixed(2)}`;
+const money = (c: number, cur = "USD") => fmtMinor(c, cur);
+// Revenue per currency, e.g. "$120.00 · 499 kr"
+const moneyMix = (by: Record<string, number>) => Object.entries(by).map(([c, v]) => money(v, c)).join(" · ") || money(0);
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { timeZone: TZ, day: "numeric", month: "short", year: "numeric" });
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
 const LABEL: Record<string, string> = { processing: "To ship", shipped: "Shipped", out_for_delivery: "Out for delivery", delivered: "Delivered", cancelled: "Cancelled" };
@@ -17,7 +20,9 @@ const CARRIERS = ["", "USPS", "UPS", "FedEx", "DHL", "PostNord", "YunExpress", "
 
 function stats(orders: Order[], sinceMs: number) {
   const list = orders.filter((o) => o.status !== "cancelled" && Date.now() - new Date(o.created_at).getTime() < sinceMs);
-  return { revenue: list.reduce((s, o) => s + (o.amount_total || 0), 0), orders: list.length, pods: list.reduce((s, o) => s + (o.quantity || 1), 0) };
+  const revenue: Record<string, number> = {};
+  for (const o of list) { const c = (o.currency || "usd").toUpperCase(); revenue[c] = (revenue[c] || 0) + (o.amount_total || 0); }
+  return { revenue, orders: list.length, pods: list.reduce((s, o) => s + (o.quantity || 1), 0) };
 }
 
 function address(o: Order) {
@@ -59,7 +64,7 @@ export default async function AdminPage() {
         {cards.map(([label, s]) => (
           <div key={label} className="ad-stat">
             <p>{label}</p>
-            <strong>{money(s.revenue)}</strong>
+            <strong>{moneyMix(s.revenue)}</strong>
             <span>{s.orders} {s.orders === 1 ? "order" : "orders"} · {s.pods} {s.pods === 1 ? "unit" : "units"}</span>
           </div>
         ))}
@@ -96,7 +101,7 @@ export default async function AdminPage() {
                   <summary>
                     <span className="ad-on">{o.order_number}</span>
                     <span className="ad-who">{o.shipping?.name || o.email || "Customer"}</span>
-                    <span className="ad-amt">{money(o.amount_total)}</span>
+                    <span className="ad-amt">{money(o.amount_total, o.currency)}</span>
                     <span className={`ad-pill s-${o.status}${late ? " late" : ""}`}>{late ? "Overdue" : LABEL[o.status] ?? o.status}</span>
                     <span className="ad-date">{day(o.created_at)} · {time(o.created_at)}</span>
                   </summary>

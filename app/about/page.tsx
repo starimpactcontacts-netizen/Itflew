@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Price from "@/components/Price";
 import { AboutHero, AboutTimeline, type Chapter } from "@/components/AboutStory";
 import Link from "next/link";
-import { ITR, formatPrice } from "@/lib/products";
+import { ITR } from "@/lib/products";
 import { CONTACT_EMAIL, ORDERS_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -75,7 +76,7 @@ const VIRAL: { platform: "TikTok" | "Instagram"; handle: string; caption: string
 
 const WHY: [string, string][] = [
   ["The tutorial comes with it", "You get the reel and you learn the trick. A video tutorial and four illustrated steps take you from opening the box to your first levitation."],
-  ["Ships within 1–3 business days", "Every order ships within 1–3 business days with tracking and flat $7 shipping, however many reels you buy. You see your delivery dates before you enter any details."],
+  ["Ships within 1–3 business days", "Every order ships within 1–3 business days with tracking and one flat shipping rate, however many reels you buy. You see your delivery dates before you enter any details."],
   ["30 days to change your mind", "Return unused reels within 30 days of delivery for a full refund of the item price. If one arrives damaged, we replace it free."],
   ["Checkout you can trust", "Payments run through Stripe with bank-level encryption. Apple Pay and all major cards are accepted, and we never see or store your card."],
   ["Real people answer", "Questions before or after you buy go to the It Flew! team, by chat on any page or by email. No bots, no ticket maze."],
@@ -211,7 +212,7 @@ export default function About() {
         <h2>Ready to make something fly?</h2>
         <Link href="/products/fly-thread" className="ab-buy">
           <span>Shop {ITR.name}</span>
-          <span translate="no">{formatPrice(ITR.price)}</span>
+          <Price slug={ITR.slug} />
         </Link>
         <p>
           Questions first? <Link href="/contact">Contact us</Link> or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.

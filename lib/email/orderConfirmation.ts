@@ -1,4 +1,5 @@
 import { SANS, TITLE } from "./style";
+import { fmtMinor } from "@/lib/currency";
 // Order confirmation email (HTML + plain text), styled like the store: Marcellus, black and white, real wordmark.
 export type ConfirmationInput = {
   orderNumber: string;
@@ -9,6 +10,7 @@ export type ConfirmationInput = {
   discountLabel?: string | null;
   shipping: number; // cents
   total: number; // cents
+  currency?: string; // ISO code, default USD
   address?: {
     line1?: string | null;
     line2?: string | null;
@@ -24,11 +26,13 @@ export type ConfirmationInput = {
 
 const SITE = "https://itflew.com";
 const FONT = SANS;
-const money = (c: number) => `$${(c / 100).toFixed(2)}`;
+let CUR = "USD";
+const money = (c: number) => fmtMinor(c, CUR);
 const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ESC[ch]);
 
 export function orderConfirmationEmail(o: ConfirmationInput) {
+  CUR = (o.currency || "USD").toUpperCase();
   const first = (o.name ?? "").trim().split(/\s+/)[0] || "there";
   const addrLines = o.address
     ? [

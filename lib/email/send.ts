@@ -3,8 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { heardLinks } from "./heard";
 import { orderConfirmationEmail, type ConfirmationInput } from "./orderConfirmation";
 import { addBusinessDays, DELIVERY_MAX_DAYS, DELIVERY_MIN_DAYS, fmtDay } from "@/lib/delivery";
-import { SHIPPING_CENTS } from "@/lib/pricing";
 import { CATALOG } from "@/lib/products";
+import { asCur, shipPrice, unitPrice } from "@/lib/currency";
 import type { CartItems } from "@/lib/cart";
 
 // Flip to true once the owner approves the preview: paid orders then get the confirmation instantly.
@@ -38,14 +38,16 @@ type OrderForEmail = {
   createdAt: Date;
   promo?: string | null;
   welcome?: boolean;
+  currency?: string | null;
 };
 
 export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
+  const cur = asCur(o.currency);
   const lines = Object.entries(o.items)
     .filter(([slug]) => CATALOG[slug])
-    .map(([slug, qty]) => ({ name: CATALOG[slug].name, qty, note: CATALOG[slug].bagNote(qty).split(" · ").pop() ?? "", amount: Math.round(CATALOG[slug].price * 100) * qty }));
+    .map(([slug, qty]) => ({ name: CATALOG[slug].name, qty, note: CATALOG[slug].bagNote(qty).split(" · ").pop() ?? "", amount: Math.round(unitPrice(slug, cur) * 100) * qty }));
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
-  const shipping = SHIPPING_CENTS;
+  const shipping = Math.round(shipPrice(cur) * 100);
   const discount = Math.max(0, subtotal + shipping - o.total);
   const email = orderConfirmationEmail({
     orderNumber: o.orderNumber,
@@ -56,6 +58,7 @@ export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
     discountLabel: o.promo ? `Code ${o.promo}` : o.welcome ? "Welcome offer (10%)" : "Discount",
     shipping,
     total: o.total,
+    currency: cur,
     address: o.address,
     deliveryFrom: fmtDay(addBusinessDays(o.createdAt, DELIVERY_MIN_DAYS)),
     deliveryTo: fmtDay(addBusinessDays(o.createdAt, DELIVERY_MAX_DAYS)),

@@ -2,14 +2,18 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { CATALOG, formatPrice } from "@/lib/products";
+import { CATALOG } from "@/lib/products";
+import { fmt, shipPrice, unitPrice } from "@/lib/currency";
+import { useCurrency } from "@/lib/useCurrency";
 import { useCart } from "./CartProvider";
 import DeliveryEstimate from "./DeliveryEstimate";
 
 // Dior-style bag: white bottom sheet on phones (about half the screen), side panel on desktop.
 export default function CartDrawer() {
   const { items, qty, setItem, open, setOpen } = useCart();
-  const subtotal = Object.entries(items).reduce((t, [slug, n]) => t + (CATALOG[slug]?.price ?? 0) * n, 0);
+  const cur = useCurrency();
+  const ship = shipPrice(cur);
+  const subtotal = Object.entries(items).reduce((t, [slug, n]) => t + (CATALOG[slug] ? unitPrice(slug, cur) : 0) * n, 0);
 
   useEffect(() => {
     if (!open) return;
@@ -66,19 +70,19 @@ export default function CartDrawer() {
                         </div>
                         <button className="co-u co-muted bag-remove" onClick={() => setItem(slug, 0)}>Remove</button>
                       </div>
-                      <span translate="no">{formatPrice(p.price * n)}</span>
+                      <span translate="no">{fmt(unitPrice(slug, cur) * n, cur)}</span>
                     </div>
                   </div>
                 </div>
               );
             })}
             <div className="bag-foot">
-              <div className="bag-line"><span>Subtotal</span><span translate="no">{formatPrice(subtotal)}</span></div>
-              <div className="bag-line"><span>Delivery</span><span translate="no">{formatPrice(7)}</span></div>
+              <div className="bag-line"><span>Subtotal</span><span translate="no">{fmt(subtotal, cur)}</span></div>
+              <div className="bag-line"><span>Delivery</span><span translate="no">{fmt(ship, cur)}</span></div>
               <DeliveryEstimate />
               <Link href="/checkout" className="co-primary" onClick={() => setOpen(false)}>
                 <span>Continue to checkout</span>
-                <span translate="no">{formatPrice(subtotal + 7)}</span>
+                <span translate="no">{fmt(subtotal + ship, cur)}</span>
               </Link>
             </div>
           </>

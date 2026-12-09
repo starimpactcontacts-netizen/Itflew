@@ -14,7 +14,9 @@ import {
   useStripe,
 } from "@stripe/react-stripe-js";
 import { useCart } from "./CartProvider";
-import { CATALOG, formatPrice } from "@/lib/products";
+import { CATALOG } from "@/lib/products";
+import { asCur, fmtMinor } from "@/lib/currency";
+import { readCurrency } from "@/lib/useCurrency";
 import { encodeItems, type CartItems } from "@/lib/cart";
 
 type Intent = {
@@ -30,13 +32,15 @@ type Intent = {
   discountKind?: "promo" | "welcome" | null;
   shipping: number;
   total: number;
+  currency?: string;
   welcome: boolean;
   promo?: string | null;
   promoError?: string | null;
   error?: string;
 };
 
-const money = (cents: number) => <span translate="no">{formatPrice(cents / 100)}</span>;
+let INTENT_CUR = "USD";
+const money = (cents: number) => <span translate="no">{fmtMinor(cents, INTENT_CUR)}</span>;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const appearance = {
@@ -67,9 +71,9 @@ export default function Checkout() {
   useEffect(() => {
     if (qty < 1 || started.current) return;
     started.current = true;
-    callIntent({ items }).then(async (i) => {
+    callIntent({ items, currency: readCurrency() }).then(async (i) => {
       if ((i as unknown as { hosted?: boolean }).hosted) {
-        const r = await fetch("/api/checkout/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
+        const r = await fetch("/api/checkout/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, currency: readCurrency() }) });
         const d = (await r.json()) as { url?: string; error?: string };
         if (d.url) return window.location.assign(d.url);
         return setFailed(d.error ?? "Checkout is unavailable right now.");
@@ -127,6 +131,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const stripe = useStripe();
   const elements = useElements();
   const { qty, items, setItem } = useCart();
+  INTENT_CUR = (intent.currency || "usd").toUpperCase();
   const [step, setStep] = useState<"review" | "details">("review");
   const delivery = useDelivery();
   const [editQty, setEditQty] = useState<string | null>(null);
@@ -142,7 +147,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const refresh = useCallback(
     async (next: { items?: CartItems; email?: string; promo?: string }) => {
       const promo = next.promo ?? intent.promo ?? "";
-      const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo });
+      const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo, currency: intent.currency });
       if (i.error) return setMsg(i.error);
       setIntent({ ...intent, ...i, clientSecret: intent.clientSecret });
       await (elements as StripeElements | null)?.fetchUpdates();
@@ -273,7 +278,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             )}
             {codeMsg && <p className="co-err">{codeMsg}</p>}
           </div>
-          <DeliveryEstimate shipping={intent.shipping / 100} />
+          <DeliveryEstimate shipping={intent.shipping / 100} currency={asCur(intent.currency)} />
           <button className="co-primary" onClick={() => go("details")}>
             <span>Continue to checkout</span>
             <span>{money(intent.total)}</span>
@@ -381,10 +386,10 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             <p>Already ordered? <Link href="/track">Track your order</Link> with your email and the order number from your confirmation.</p>
           </Acc>
           <Acc
-            title="Standard shipping $7"
+            title={`Standard shipping ${fmtMinor(intent.shipping, INTENT_CUR)}`}
             icon={<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg>}
           >
-            <p>Standard Shipping: $7.00 flat per order. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.</p>
+            <p>Standard Shipping: {money(intent.shipping)} flat per order. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.</p>
           </Acc>
           <Acc
             title="Free returns within 30 days"

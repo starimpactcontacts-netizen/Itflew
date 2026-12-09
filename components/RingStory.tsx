@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { ShipPrice } from "./Price";
 import { RING } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
@@ -22,12 +24,12 @@ const FAQ = [
   ["What can it move?", "Anything with steel or iron in it: most coins, paper clips, keys, pens with a steel clip, and a compass needle. It won't move aluminium cans, plastic or paper on its own."],
   ["Can people tell it's magnetic?", "No. It looks like a plain silver and black band. The magnet is inside, so nobody sees anything."],
   ["How do I look after it?", "The magnet inside is strong but brittle, so avoid dropping it on hard floors and keep it away from cards, phones and pacemakers. Take it off for sports and store it in its box."],
-  ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is a flat $7 per order."],
+  ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is one flat rate per order, shown in your currency before you pay."],
   ["What if it's not for me?", "Return unused rings within 30 days for a full refund. Just email support@itflew.com."],
 ];
 
-const PROMISES = [
-  ["$7", "Tracked shipping"],
+const PROMISES: [ReactNode, string][] = [
+  [<ShipPrice key="ship" />, "Tracked shipping"],
   ["30 days", "Returns"],
   ["Stripe", "Secure checkout"],
   ["Real people", "Support"],

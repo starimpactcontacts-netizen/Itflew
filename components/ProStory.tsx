@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { ShipPrice } from "./Price";
 import TutorialVideo from "./TutorialVideo";
 import { PRO } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
@@ -23,12 +25,12 @@ const FAQ = [
   ["How is it different from Fly Thread?", "Fly Thread uses a fine invisible thread that's great for rings, bills and cards. Fly Thread Pro is built for the can trick: its motorised reel pulls a light, empty soda can up into your hand at the press of a button."],
   ["Is it hard to learn?", "No. Most people get it after a little practice in front of a mirror. Run through it a few times before you show anyone."],
   ["Can people see how it works?", "The rig is small and black and stays hidden in your hand, so close up and on camera nobody sees what's lifting the can."],
-  ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is a flat $7 per order."],
+  ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is one flat rate per order, shown in your currency before you pay."],
   ["What if it's not for me?", "Return it unused within 30 days for a full refund. Just email support@itflew.com."],
 ];
 
-const PROMISES = [
-  ["$7", "Tracked shipping"],
+const PROMISES: [ReactNode, string][] = [
+  [<ShipPrice key="ship" />, "Tracked shipping"],
   ["30 days", "Returns"],
   ["Stripe", "Secure checkout"],
   ["Real people", "Support"],
