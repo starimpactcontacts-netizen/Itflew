@@ -4,9 +4,11 @@ import { PRO } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
 const STEPS = [
-  ["Set it up", "Place a soda can on the table and keep the rig hidden in your hand."],
-  ["Hover", "Hold your open hand above the can, like you're pulling it with your mind."],
-  ["Make it fly", "The can lifts off the table and rises up into your palm. Reset and do it again."],
+  ["Pick your can", "Use a light, empty soda can with a ring pull. A full or heavy can is too much for the reel to pull up."],
+  ["Tie the thread", "Pull a little thread out of the reel and tie it to the ring pull with at least three tight knots. Trim the loose end."],
+  ["Hide the reel", "Clamp the reel between your fingers, palm down, so it stays hidden. Hold the can in the same hand."],
+  ["Drop the can", "Toss or let the can fall to the floor. The thread runs out of the reel as it falls, so it looks like you just dropped it."],
+  ["Make it fly", "Press and hold the button. The motor winds the thread in and the can flies up into your hand. Let go of the button as soon as it lands, then drop it again."],
 ];
 
 const SPECS = [
@@ -18,7 +20,7 @@ const SPECS = [
 ];
 
 const FAQ = [
-  ["How is it different from Fly Thread?", "Fly Thread uses a fine invisible thread that's great for rings, bills and cards. Fly Thread Pro is built for the can trick: its motorised reel lifts a full soda can up into your hand."],
+  ["How is it different from Fly Thread?", "Fly Thread uses a fine invisible thread that's great for rings, bills and cards. Fly Thread Pro is built for the can trick: its motorised reel pulls a light, empty soda can up into your hand at the press of a button."],
   ["Is it hard to learn?", "No. Most people get it after a little practice in front of a mirror. Run through it a few times before you show anyone."],
   ["Can people see how it works?", "The rig is small and black and stays hidden in your hand, so close up and on camera nobody sees what's lifting the can."],
   ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is a flat $7 per order."],
@@ -94,7 +96,7 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
 
       <section id="tutorial" className="ps-tut ring-how">
         <h2 className="ps-h2">Make the can fly</h2>
-        <p className="ps-lede">Three steps. A little practice, then it's yours.</p>
+        <p className="ps-lede">Five steps. A little practice, then it's yours.</p>
         <TutorialVideo src="/videos/pro-tutorial-web.mp4" poster="/videos/pro-tutorial-poster.webp" label="Fly Thread Pro tutorial: a can floats up into the hand"
           captions={[
             { from: 0, text: "Use a light, empty can with a ring pull." },
