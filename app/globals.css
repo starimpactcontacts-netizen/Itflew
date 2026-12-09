@@ -2015,3 +2015,4 @@ a.lvf-badge:hover { border-color: #191919; }
 body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 font[style] { background: none !important; box-shadow: none !important; }
+.a11y-fab-btn { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: grab; } .a11y-fab-btn:active { cursor: grabbing; }

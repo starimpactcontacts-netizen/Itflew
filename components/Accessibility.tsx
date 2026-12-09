@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { A11Y_KEY as KEY } from "@/lib/a11y";
 
 // Accessibility & display settings. Saved per browser, applied as data attributes on <html>
@@ -35,6 +35,7 @@ function Switch({ label, hint, on, set }: { label: string; hint: string; on: boo
 }
 
 const FAB_KEY = "itflew-a11y-fab-hidden";
+const POS_KEY = "itflew-a11y-fab-pos";
 
 // Footer link: opens the shared panel.
 export default function Accessibility() {
@@ -54,6 +55,39 @@ export function AccessibilityFab() {
     window.addEventListener("itflew:a11y", o);
     return () => window.removeEventListener("itflew:a11y", o);
   }, []);
+  // drag to move: a short tap opens the panel, a drag moves the button (position remembered)
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ dx: number; dy: number; sx: number; sy: number; moved: boolean } | null>(null);
+  const clamp = (x: number, y: number) => ({
+    x: Math.min(Math.max(8, x), window.innerWidth - 60),
+    y: Math.min(Math.max(60, y), window.innerHeight - 60),
+  });
+  useEffect(() => {
+    try { const p = JSON.parse(localStorage.getItem(POS_KEY) || "null"); if (p) setPos(clamp(p.x, p.y)); } catch {}
+    const r = () => setPos((p) => (p ? clamp(p.x, p.y) : p));
+    window.addEventListener("resize", r);
+    return () => window.removeEventListener("resize", r);
+  }, []);
+  const onDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const box = (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect();
+    drag.current = { dx: e.clientX - box.left, dy: e.clientY - box.top, sx: e.clientX, sy: e.clientY, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6) return;
+    d.moved = true;
+    setPos(clamp(e.clientX - d.dx, e.clientY - d.dy));
+  };
+  const onUp = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    if (!d.moved) { setOpen(true); return; }
+    setPos((p) => { if (p) { try { localStorage.setItem(POS_KEY, JSON.stringify(p)); } catch {} } return p; });
+  };
+
   const hideFab = () => {
     setFab(false);
     try { localStorage.setItem(FAB_KEY, "1"); } catch {}
@@ -75,8 +109,10 @@ export function AccessibilityFab() {
   return (
     <>
       {fab && !open && (
-        <div className="a11y-fab">
-          <button type="button" className="a11y-fab-btn" aria-label="Accessibility settings" onClick={() => setOpen(true)}>
+        <div className="a11y-fab" style={pos ? { left: pos.x, top: pos.y, bottom: "auto" } : undefined}>
+          <button type="button" className="a11y-fab-btn" aria-label="Accessibility settings (drag to move)"
+            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; }}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(true); } }}>
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none" />
               <path d="M5 8.4c2.4.7 4.7 1 7 1s4.6-.3 7-1M12 9.4v4.4M12 13.8l-3 6.2M12 13.8l3 6.2" />
