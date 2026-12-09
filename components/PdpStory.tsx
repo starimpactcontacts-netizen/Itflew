@@ -111,7 +111,6 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
 
       <section id="tutorial" className="ps-tut">
         <h2 className="ps-h2">Learn it in a minute</h2>
-        <p className="ps-lede">Five moves. No experience needed. Watch once, then try it yourself.</p>
         <TutorialVideo />
         <ol className="ps-steps">
           {STEPS.map(([t, d], i) => (
