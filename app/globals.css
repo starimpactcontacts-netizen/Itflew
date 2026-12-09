@@ -1978,3 +1978,10 @@ a.lvf-badge:hover { border-color: #191919; }
 @media (max-width: 350px) { .lvf-pay, .lvf-badges { width: 100%; } .lvf-badges { flex-direction: column; } }
 .lvf-badge b svg { flex-shrink: 0; width: 15px !important; height: 15px !important; } a.lvf-badge { color: #425466; }
 .lvf-badge { padding: 0 6px; gap: 4px; font-size: 10.5px; letter-spacing: 0; overflow: hidden; } .lvf-badge b { font-size: 12.5px; letter-spacing: -.02em; } .lvf-badge b svg { width: 13px !important; height: 13px !important; } .lvf-badge img { width: 38px !important; }
+/* tutorial step captions: real text over the video, so browser translation works */
+.tv-caps { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; z-index: 2; }
+.tv-caps li { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px 18px 16px; text-align: center; color: #fff; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0)); opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease; }
+.tv-caps li.is-on { opacity: 1; transform: none; }
+.tv-cap-n { font: 500 11px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: .14em; opacity: .75; }
+.tv-cap-t { font: 500 15px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; max-width: 30em; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+@media (min-width: 900px) { .tv-cap-t { font-size: 18px; } }

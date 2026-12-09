@@ -7,11 +7,13 @@ export default function TutorialVideo({
   src = "/videos/tutorial-web.mp4",
   poster = "/videos/tutorial-poster.webp",
   label = "Fly Thread tutorial: the can rises into the hands",
-}: { src?: string; poster?: string; label?: string }) {
+  captions,
+}: { src?: string; poster?: string; label?: string; captions?: { from: number; text: string }[] }) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [paused, setPaused] = useState(true);
   const [muted, setMuted] = useState(true);
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     const v = ref.current;
@@ -61,8 +63,25 @@ export default function TutorialVideo({
         preload="metadata"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
+        onTimeUpdate={captions ? (e) => {
+          const t = e.currentTarget.currentTime;
+          let i = 0;
+          captions.forEach((c, k) => { if (t >= c.from) i = k; });
+          setStep(i);
+        } : undefined}
         aria-label={label}
       />
+      {captions && (
+        // Plain page text (not burned into the video), so browser translation turns it into any language.
+        <ol className="tv-caps" aria-label="Steps">
+          {captions.map((c, k) => (
+            <li key={k} className={k === step ? "is-on" : ""} aria-current={k === step ? "step" : undefined}>
+              <span className="tv-cap-n">{k + 1}/{captions.length}</span>
+              <span className="tv-cap-t">{c.text}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       <button className={`pg-play${paused ? " is-paused" : ""}`} onClick={toggle} aria-label={paused ? "Play video" : "Pause video"}>
         <span className="pg-play-icon" aria-hidden>
           {paused ? (

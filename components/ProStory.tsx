@@ -95,7 +95,15 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
       <section id="tutorial" className="ps-tut ring-how">
         <h2 className="ps-h2">Make the can fly</h2>
         <p className="ps-lede">Three steps. A little practice, then it's yours.</p>
-        <TutorialVideo src="/videos/pro-tutorial-web.mp4" poster="/videos/pro-tutorial-poster.webp" label="Fly Thread Pro tutorial: a can floats up into the hand" />
+        <TutorialVideo src="/videos/pro-tutorial-web.mp4" poster="/videos/pro-tutorial-poster.webp" label="Fly Thread Pro tutorial: a can floats up into the hand"
+          captions={[
+            { from: 0, text: "Use a light, empty can with a ring pull." },
+            { from: 4.5, text: "Tie the thread to the ring pull with at least three knots." },
+            { from: 10.5, text: "Hide the reel between your fingers, palm down." },
+            { from: 15, text: "Drop the can. The thread runs out as it falls." },
+            { from: 20, text: "Press the button and the can flies into your hand. Let go of the button once it lands." },
+          ]}
+        />
         <ol className="ring-steps">
           {STEPS.map(([t, d], i) => (
             <li key={t}>
