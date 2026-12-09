@@ -10,6 +10,8 @@ import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
 import ScrollReveal from "@/components/ScrollReveal";
 import SupportChat from "@/components/SupportChat";
+import { AccessibilityFab } from "@/components/Accessibility";
+import LanguagePrompt from "@/components/LanguagePrompt";
 import CookieBanner from "@/components/CookieBanner";
 import PublicOnly from "@/components/PublicOnly";
 import { A11Y_BOOT } from "@/lib/a11y";
@@ -54,6 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </SiteChrome>
             <CartDrawer />
             <SupportChat />
+            <AccessibilityFab />
+            <LanguagePrompt />
             <CookieBanner />
             <ScrollReveal />
           </PublicOnly>

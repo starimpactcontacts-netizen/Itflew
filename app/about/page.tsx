@@ -117,8 +117,8 @@ export default function About() {
         <p className="av-kicker">As seen going viral</p>
         <h2>The Trick The Internet Can&rsquo;t Stop Watching</h2>
         <div className="av-stats">
-          <div><strong>17M+</strong><span>likes</span></div>
-          <div><strong>158M+</strong><span>views</span></div>
+          <div><strong translate="no">17M+</strong><span>likes</span></div>
+          <div><strong translate="no">158M+</strong><span>views</span></div>
         </div>
         <p className="av-lede">
           Telekinesis pranks are all over TikTok and Instagram: cans sliding across tables, cards rising out of hands, strangers losing their minds. This is the trick behind them, and It Flew! is the store built around it, with the reel, the tutorial and real people to help.
@@ -211,7 +211,7 @@ export default function About() {
         <h2>Ready to make something fly?</h2>
         <Link href="/products/fly-thread" className="ab-buy">
           <span>Shop {ITR.name}</span>
-          <span>{formatPrice(ITR.price)}</span>
+          <span translate="no">{formatPrice(ITR.price)}</span>
         </Link>
         <p>
           Questions first? <Link href="/contact">Contact us</Link> or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.

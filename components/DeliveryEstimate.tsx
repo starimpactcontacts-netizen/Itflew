@@ -14,7 +14,7 @@ export default function DeliveryEstimate({ shipping = 7 }: { shipping?: number }
       <div>
         <p className="de-when">Arrives {range ?? "in 7–15 business days"}</p>
         <p className="de-where">
-          Standard shipping{place ? <> to <strong>{place}</strong></> : null} · {formatPrice(shipping)}
+          Standard shipping{place ? <> to <strong>{place}</strong></> : null} ·<span translate="no"> {formatPrice(shipping)}</span>
         </p>
         <p className="de-note">Holiday season: ships within 1–3 business days with tracking. Timing depends on your location.</p>
       </div>

@@ -138,7 +138,7 @@ export default function Collection() {
                 {s.media}
               </div>
               <div className="slide-copy">
-                <h3 className="slide-name">{s.name}</h3>
+                <h3 className="slide-name" translate="no">{s.name}</h3>
                 <span className="slide-shop">Shop now <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden><path d="M9 5l7 7-7 7" /></svg></span>
               </div>
             </Link>

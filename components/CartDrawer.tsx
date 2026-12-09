@@ -55,7 +55,7 @@ export default function CartDrawer() {
                     <img src={p.image} alt={p.name} />
                   </div>
                   <div className="bag-info">
-                    <p className="bag-name">{p.name}</p>
+                    <p className="bag-name" translate="no">{p.name}</p>
                     <p className="bag-sub">{p.bagNote(n)}</p>
                     <div className="bag-row">
                       <div className="bag-ctrl">
@@ -66,19 +66,19 @@ export default function CartDrawer() {
                         </div>
                         <button className="co-u co-muted bag-remove" onClick={() => setItem(slug, 0)}>Remove</button>
                       </div>
-                      <span>{formatPrice(p.price * n)}</span>
+                      <span translate="no">{formatPrice(p.price * n)}</span>
                     </div>
                   </div>
                 </div>
               );
             })}
             <div className="bag-foot">
-              <div className="bag-line"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
-              <div className="bag-line"><span>Delivery</span><span>{formatPrice(7)}</span></div>
+              <div className="bag-line"><span>Subtotal</span><span translate="no">{formatPrice(subtotal)}</span></div>
+              <div className="bag-line"><span>Delivery</span><span translate="no">{formatPrice(7)}</span></div>
               <DeliveryEstimate />
               <Link href="/checkout" className="co-primary" onClick={() => setOpen(false)}>
                 <span>Continue to checkout</span>
-                <span>{formatPrice(subtotal + 7)}</span>
+                <span translate="no">{formatPrice(subtotal + 7)}</span>
               </Link>
             </div>
           </>

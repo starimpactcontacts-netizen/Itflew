@@ -27,10 +27,10 @@ export default async function AlsoLike({ current }: { current: string }) {
               <Link href={`/products/${slug}`} className="aml-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.img} alt={p.name} width={c.w} height={c.h} loading="lazy" />
-                <span className="aml-name">{p.name}</span>
+                <span className="aml-name" translate="no">{p.name}</span>
                 {r?.count ? <span className="aml-rating"><Stars value={r.avg} size={13} /> ({r.count})</span> : null}
                 <span className="aml-tag">{c.tag}</span>
-                <span className="aml-price">{formatPrice(p.price)}{p.soldOut && <small>{p.comingSoon ? "Coming soon" : "Out of stock"}</small>}</span>
+                <span className="aml-price"><span translate="no">{formatPrice(p.price)}</span>{p.soldOut && <small>{p.comingSoon ? "Coming soon" : "Out of stock"}</small>}</span>
                 <span className="aml-cta">Discover<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M4 12h16M14 6l6 6-6 6" /></svg></span>
               </Link>
             </li>

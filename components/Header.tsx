@@ -120,7 +120,7 @@ export default function Header() {
 
       {track && <TrackPanel onClose={() => setTrack(false)} />}
       <nav className={`menu${menu ? " is-open" : ""}`} aria-label="Menu" aria-hidden={!menu} inert={!menu}>
-        <div className="menu-main">
+        <div className="menu-main" translate="no">
           {MAIN.map(([l, h], i) => <Link key={h} href={h} style={{ ["--i" as string]: i }} onClick={() => setMenu(false)}>{l}</Link>)}
         </div>
         <div className="menu-sub">

@@ -1,16 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Approximate visitor location from Vercel's edge headers (no lookup, no storage).
 export const dynamic = "force-dynamic";
 
+// Visitor's country from Vercel's edge (ISO 3166-1 alpha-2), used to suggest a language.
 export function GET(req: NextRequest) {
-  const h = req.headers;
-  const dec = (v: string | null) => {
-    if (!v) return null;
-    try { return decodeURIComponent(v); } catch { return v; }
-  };
-  return NextResponse.json(
-    { city: dec(h.get("x-vercel-ip-city")), region: dec(h.get("x-vercel-ip-country-region")), country: dec(h.get("x-vercel-ip-country")) },
-    { headers: { "Cache-Control": "private, no-store" } }
-  );
+  const country = (req.headers.get("x-vercel-ip-country") || "").toUpperCase();
+  return NextResponse.json({ country }, { headers: { "Cache-Control": "private, no-store" } });
 }

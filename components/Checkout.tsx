@@ -36,7 +36,7 @@ type Intent = {
   error?: string;
 };
 
-const money = (cents: number) => formatPrice(cents / 100);
+const money = (cents: number) => <span translate="no">{formatPrice(cents / 100)}</span>;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const appearance = {
@@ -219,7 +219,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                 <img src={p.image} alt={p.name} />
               </div>
               <div className="co-item-info">
-                <p className="co-item-name">{p.name}</p>
+                <p className="co-item-name" translate="no">{p.name}</p>
                 <p className="co-item-sub">{p.bagNote(n)}</p>
                 <p className="co-item-qty">
                   Qty: {n}{" "}
