@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { REF_COOKIE } from "./affiliate";
 
-// True when the visitor arrived through an affiliate link (free shipping).
+// True when the visitor arrived through a partner link (itflew.com/r/CODE) (free shipping).
 export function useReferral() {
   const [ref, setRef] = useState(false);
   useEffect(() => {

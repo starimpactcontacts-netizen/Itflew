@@ -36,6 +36,7 @@ type Intent = {
   welcome: boolean;
   promo?: string | null;
   promoError?: string | null;
+  partner?: string | null;
   error?: string;
 };
 
@@ -146,7 +147,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
 
   const refresh = useCallback(
     async (next: { items?: CartItems; email?: string; promo?: string }) => {
-      const promo = next.promo ?? intent.promo ?? "";
+      const promo = next.promo ?? intent.promo ?? intent.partner ?? "";
       const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo, currency: intent.currency });
       if (i.error) return setMsg(i.error);
       setIntent({ ...intent, ...i, clientSecret: intent.clientSecret });
@@ -252,13 +253,18 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
           <h2 className="co-h2">Total</h2>
           {totals}
           <div className="co-promo">
-            {intent.promo ? (
+            {intent.partner ? (
+              <p className="co-ok">
+                Partner code <span translate="no">{intent.partner}</span> applied: free shipping.{" "}
+                <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
+              </p>
+            ) : intent.promo ? (
               <p className="co-ok">
                 Code {intent.promo} applied: {intent.discountPercent}% off.{" "}
                 <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
               </p>
             ) : !codeOpen ? (
-              <button type="button" className="co-u co-muted" onClick={() => setCodeOpen(true)}>Have a promo code?</button>
+              <button type="button" className="co-u co-muted" onClick={() => setCodeOpen(true)}>Have a promo or partner code?</button>
             ) : (
               <form
                 className="co-promo-row"
@@ -269,10 +275,10 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                   setCodeMsg("");
                   const i = await refresh({ promo: c });
                   if (i?.promoError) setCodeMsg(i.promoError);
-                  else if (i && i.discountKind !== "promo") setCodeMsg("Your welcome offer is already the bigger discount.");
+                  else if (i && !i.partner && i.discountKind !== "promo") setCodeMsg("Your welcome offer is already the bigger discount.");
                 }}
               >
-                <input className="co-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Promo code" autoCapitalize="characters" autoComplete="off" aria-label="Promo code" />
+                <input className="co-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Promo or partner code" autoCapitalize="characters" autoComplete="off" aria-label="Promo or partner code" />
                 <button className="co-apply">Apply</button>
               </form>
             )}

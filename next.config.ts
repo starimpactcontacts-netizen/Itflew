@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
       { source: "/products/itr", destination: "/products/fly-thread", permanent: true },
       { source: "/products/levitation-pod", destination: "/products/fly-thread", permanent: true },
       { source: "/products/invisible-thread", destination: "/products/fly-thread", permanent: true },
+      { source: "/affiliates", destination: "/partners", permanent: true },
+      { source: "/affiliates/me/:token", destination: "/partners/me/:token", permanent: true },
     ];
   },
   images: {

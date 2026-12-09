@@ -169,8 +169,8 @@ export default async function AdminPage() {
       </section>
 
       <section className="ad-sec">
-        <h2>Affiliates ({affiliates.length})</h2>
-        {affiliates.length === 0 && <p className="ad-empty">No affiliates yet. Sign-ups at itflew.com/affiliates show here.</p>}
+        <h2>Partners ({affiliates.length})</h2>
+        {affiliates.length === 0 && <p className="ad-empty">No partners yet. Sign-ups at itflew.com/partners show here.</p>}
         <ul className="ad-msgs">
           {affiliates.map((a) => {
             const s = affStats(a.code);

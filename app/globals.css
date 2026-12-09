@@ -2041,3 +2041,4 @@ font[style] { background: none !important; box-shadow: none !important; }
 .af-steps li { margin-bottom: 10px; }
 .af-orders { list-style: none; padding: 0; margin: 0; }
 .af-orders li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+.af-big { font-family: var(--display); font-size: 26px !important; letter-spacing: .08em; -webkit-text-stroke: .025em currentColor; }

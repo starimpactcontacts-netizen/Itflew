@@ -5,17 +5,16 @@ import LegalPage from "@/components/LegalPage";
 import CopyButton from "@/components/CopyButton";
 import { admin } from "@/lib/supabase/admin";
 import { fmtMinor } from "@/lib/currency";
-import { refLink } from "@/lib/affiliate";
-import { COMMENT_TEMPLATE, CREATOR_TIP, PLAYBOOK, RULES, dmTemplate } from "@/lib/affiliatePlaybook";
+import { COMMENT_TEMPLATE, PLAYBOOK, RULES, creatorTip, dmTemplate } from "@/lib/affiliatePlaybook";
 
-export const metadata: Metadata = { title: "Your affiliate dashboard", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Your partner dashboard", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 const RETURN_DAYS = 14;
 const mix = (by: Record<string, number>) => Object.entries(by).map(([c, v]) => fmtMinor(v, c)).join(" · ") || fmtMinor(0, "USD");
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-export default async function AffiliateDashboard({ params }: { params: Promise<{ token: string }> }) {
+export default async function PartnerDashboard({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) notFound();
   const db = admin();
@@ -36,16 +35,15 @@ export default async function AffiliateDashboard({ params }: { params: Promise<{
     earned[c] = (earned[c] || 0) + v;
     if (Date.now() - new Date(o.created_at).getTime() > RETURN_DAYS * 86400000) ready[c] = (ready[c] || 0) + v;
   }
-  const link = refLink(aff.code);
 
   return (
     <LegalPage title={`Hi, ${aff.name.split(" ")[0]}`}>
-      {aff.status !== "active" && <p className="af-warn">Your affiliate account is paused. Write to support@itflew.com if you think this is a mistake.</p>}
+      {aff.status !== "active" && <p className="af-warn">Your partner account is paused. Write to support@itflew.com if you think this is a mistake.</p>}
       <p className="af-lead">Bookmark this page. It's private to you.</p>
 
-      <h2>Your link</h2>
-      <div className="af-link"><span>{link}</span><CopyButton text={link} /></div>
-      <p className="af-small">Everyone who uses it gets free shipping. Want to send people straight to a product? Use <span className="af-code">{refLink(aff.code, "fly-thread-pro")}</span> or <span className="af-code">{refLink(aff.code, "fly-ring")}</span>.</p>
+      <h2>Your code</h2>
+      <div className="af-link"><span className="af-big" translate="no">{aff.code}</span><CopyButton text={aff.code} /></div>
+      <p className="af-small">Anyone who enters it at checkout gets free shipping, and you earn 20% of their order.</p>
 
       <dl className="af-stats">
         <div><dt>Orders</dt><dd>{orders.length}</dd></div>
@@ -62,13 +60,13 @@ export default async function AffiliateDashboard({ params }: { params: Promise<{
       <h3>Comment reply</h3>
       <div className="af-tpl"><p>{COMMENT_TEMPLATE}</p><CopyButton text={COMMENT_TEMPLATE} /></div>
       <h3>DM message</h3>
-      <div className="af-tpl"><p>{dmTemplate(link)}</p><CopyButton text={dmTemplate(link)} /></div>
+      <div className="af-tpl"><p>{dmTemplate(aff.code)}</p><CopyButton text={dmTemplate(aff.code)} /></div>
       <p className="af-small">Change the wording so it sounds like you. Replies that look copy-pasted get hidden.</p>
-      <p>{CREATOR_TIP}</p>
+      <p>{creatorTip(aff.code)}</p>
 
       <h2>The rules</h2>
       <ul>{RULES.map((r) => <li key={r}>{r}</li>)}</ul>
-      <p className="af-small">Full <Link href="/affiliates#terms">affiliate terms</Link>.</p>
+      <p className="af-small">Full <Link href="/partners#terms">partner terms</Link>.</p>
 
       <h2>Your orders</h2>
       {orders.length === 0 ? <p>No orders yet. Your first one will show up here.</p> : (

@@ -18,7 +18,7 @@ const IMAGES: Record<string, string[]> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/products/fly-thread-pro", "/products/fly-thread", "/products/fly-ring", "/about", "/track", "/contact", "/shipping-returns", "/affiliates", "/privacy", "/terms"].map((p) => ({
+  return ["", "/products/fly-thread-pro", "/products/fly-thread", "/products/fly-ring", "/about", "/track", "/contact", "/shipping-returns", "/partners", "/privacy", "/terms"].map((p) => ({
     url: BASE + p,
     changeFrequency: p === "" || p === "/products/fly-thread" ? "weekly" : "monthly",
     priority: p === "" ? 1 : p === "/products/fly-thread" ? 0.9 : p === "/about" ? 0.7 : 0.4,

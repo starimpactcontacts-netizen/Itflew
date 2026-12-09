@@ -3,8 +3,7 @@
 import { randomBytes } from "node:crypto";
 import { admin } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email/send";
-import { affiliateWelcomeEmail } from "@/lib/email/affiliate";
-import { refLink } from "@/lib/affiliate";
+import { partnerWelcomeEmail } from "@/lib/email/affiliate";
 
 export type AffiliateState = { ok: boolean; message: string; token?: string } | null;
 
@@ -14,7 +13,7 @@ const clean = (v: FormDataEntryValue | null, max: number) => String(v ?? "").tri
 
 async function welcome(to: string, name: string, code: string, token: string, again = false) {
   try {
-    await sendEmail(to, affiliateWelcomeEmail({ first: name.split(" ")[0], link: refLink(code), dashboard: `${SITE}/affiliates/me/${token}`, again }));
+    await sendEmail(to, partnerWelcomeEmail({ first: name.split(" ")[0], code, dashboard: `${SITE}/partners/me/${token}`, again }));
   } catch (e) {
     console.error("affiliate welcome email", e);
   }
@@ -28,14 +27,14 @@ export async function joinAffiliate(_: AffiliateState, fd: FormData): Promise<Af
   if (!name) return { ok: false, message: "Add your name." };
   if (!EMAIL.test(email)) return { ok: false, message: "That email doesn't look right." };
   if (!EMAIL.test(payout)) return { ok: false, message: "Add the PayPal email we should pay you at." };
-  if (fd.get("agree") !== "on") return { ok: false, message: "Please accept the affiliate terms." };
+  if (fd.get("agree") !== "on") return { ok: false, message: "Please accept the partner terms." };
 
   const db = admin();
   const { data: existing } = await db.from("affiliates").select("code,token,name").eq("email", email).maybeSingle();
   if (existing) {
     // Never reveal the dashboard here: the link goes to the inbox that owns it.
     await welcome(email, existing.name, existing.code, existing.token, true);
-    return { ok: true, message: "You're already an affiliate. We've emailed your link and dashboard again." };
+    return { ok: true, message: "You're already a partner. We've emailed your code and dashboard again." };
   }
 
   const base = (name.normalize("NFKD").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10) || "FLY").padEnd(3, "X");
@@ -48,7 +47,7 @@ export async function joinAffiliate(_: AffiliateState, fd: FormData): Promise<Af
       return { ok: true, message: "You're in.", token };
     }
     if (error.code !== "23505") break;
-    if (/email/.test(error.message)) return { ok: true, message: "You're already an affiliate. Check your email for your link." };
+    if (/email/.test(error.message)) return { ok: true, message: "You're already a partner. Check your email for your code." };
   }
   return { ok: false, message: "Something went wrong. Try again." };
 }

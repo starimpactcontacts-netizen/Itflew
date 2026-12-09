@@ -5,7 +5,7 @@ import { priceFor } from "@/lib/pricing";
 import { asCur } from "@/lib/currency";
 import { encodeItems, itemsLabel, type CartItems } from "@/lib/cart";
 import { admin } from "@/lib/supabase/admin";
-import { referralFor } from "@/lib/affiliateServer";
+import { activeAffiliate, referralFor } from "@/lib/affiliateServer";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -40,7 +40,12 @@ export async function POST(req: Request) {
     const cur = asCur(body.currency);
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : undefined;
     const promo = typeof body.promo === "string" ? body.promo.trim().toUpperCase().slice(0, 40) : "";
-    const [welcome, pct, ref] = await Promise.all([welcomeEligible(email), promoPercent(promo), referralFor(req, email)]);
+    const [welcome, pct, linkRef] = await Promise.all([welcomeEligible(email), promoPercent(promo), referralFor(req, email)]);
+    // A partner code typed in the code box: free shipping, and the partner gets the sale. Not on your own code.
+    const partnerAff = promo && !pct ? await activeAffiliate(promo) : null;
+    const ownCode = !!partnerAff && !!email && partnerAff.email === email;
+    const partner = partnerAff && !ownCode ? partnerAff.code : null;
+    const ref = partner ?? linkRef;
     const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, welcome, pct, cur, !!ref);
     const usedPromo = p.discountKind === "promo" ? promo : "";
     const metadata = { qty: String(p.qty), items: encodeItems(p.items), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, ref: ref ?? "", product: "itflew" };
@@ -80,7 +85,8 @@ export async function POST(req: Request) {
       ...p,
       welcome: p.discountKind === "welcome",
       promo: usedPromo || null,
-      promoError: promo && !pct ? "That code isn't valid or has already been used." : null,
+      partner,
+      promoError: ownCode ? "You can't use your own partner code." : promo && !pct && !partner ? "That code isn't valid or has already been used." : null,
     });
   } catch (e) {
     if (e instanceof Error && e.message === "SOLD_OUT") return NextResponse.json({ error: "Sorry, that's sold out right now. We're restocking soon." }, { status: 409 });
