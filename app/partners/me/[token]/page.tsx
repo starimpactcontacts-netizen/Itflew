@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import CopyButton from "@/components/CopyButton";
+import PartnerCodeChange from "@/components/PartnerCodeChange";
+import { CODE_CHANGE_DAYS } from "@/lib/partnerCode";
 import { admin } from "@/lib/supabase/admin";
 import { fmtMinor } from "@/lib/currency";
 import { COMMENT_TEMPLATE, PLAYBOOK, RULES, creatorTip, dmTemplate } from "@/lib/affiliatePlaybook";
@@ -18,7 +20,7 @@ export default async function PartnerDashboard({ params }: { params: Promise<{ t
   const { token } = await params;
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) notFound();
   const db = admin();
-  const { data: aff } = await db.from("affiliates").select("code,name,payout,status").eq("token", token).maybeSingle();
+  const { data: aff } = await db.from("affiliates").select("code,name,payout,status,code_changed_at").eq("token", token).maybeSingle();
   if (!aff) notFound();
   const { data: rows } = await db
     .from("orders")
@@ -26,6 +28,8 @@ export default async function PartnerDashboard({ params }: { params: Promise<{ t
     .eq("affiliate_code", aff.code)
     .order("created_at", { ascending: false })
     .limit(200);
+  const nextAt = aff.code_changed_at ? new Date(aff.code_changed_at).getTime() + CODE_CHANGE_DAYS * 86400000 : 0;
+  const nextChange = nextAt > Date.now() ? new Date(nextAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : null;
   const orders = (rows ?? []).filter((o) => o.status !== "cancelled");
   const earned: Record<string, number> = {};
   const ready: Record<string, number> = {};
@@ -44,6 +48,10 @@ export default async function PartnerDashboard({ params }: { params: Promise<{ t
       <h2>Your code</h2>
       <div className="af-link"><span className="af-big" translate="no">{aff.code}</span><CopyButton text={aff.code} /></div>
       <p className="af-small">Anyone who enters it at checkout gets free shipping, and you earn 20% of their order.</p>
+      <details className="af-edit">
+        <summary>Change your code</summary>
+        <PartnerCodeChange token={token} current={aff.code} nextChange={nextChange} />
+      </details>
 
       <dl className="af-stats">
         <div><dt>Orders</dt><dd>{orders.length}</dd></div>

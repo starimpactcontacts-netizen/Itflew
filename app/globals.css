@@ -2042,3 +2042,19 @@ font[style] { background: none !important; box-shadow: none !important; }
 .af-orders { list-style: none; padding: 0; margin: 0; }
 .af-orders li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 15px; }
 .af-big { font-family: var(--display); font-size: 26px !important; letter-spacing: .08em; -webkit-text-stroke: .025em currentColor; }
+.cp-row { display: flex; align-items: flex-end; gap: 12px; }
+.cp-row .tk-field { flex: 1; }
+.cp-row .tk-field input { letter-spacing: .06em; }
+.cp-dice { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid #222; border-radius: 8px; background: #fff; color: #222; font: inherit; font-size: 15px; cursor: pointer; }
+.cp-dice:disabled { opacity: .6; }
+.cp-dice .spin { animation: cp-spin .5s linear infinite; }
+@keyframes cp-spin { to { transform: rotate(360deg); } }
+.cp-ok, .cp-bad { margin: 8px 0 0; font-size: 14px !important; }
+.cp-ok { color: #1a7f37 !important; }
+.cp-bad { color: var(--red) !important; }
+.af-change { display: grid; gap: 16px; margin-top: 14px; }
+.af-change .tk-btn { height: 50px; }
+.af-hint { margin: 8px 0 0; }
+.af-edit { margin-top: 10px; }
+.af-edit summary { cursor: pointer; font-size: 15px; color: #222; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.af-edit summary::-webkit-details-marker { display: none; }
