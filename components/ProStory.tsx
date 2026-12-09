@@ -96,7 +96,6 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
 
       <section id="tutorial" className="ps-tut ring-how">
         <h2 className="ps-h2">Make the can fly</h2>
-        <p className="ps-lede">Five steps. A little practice, then it's yours.</p>
         <TutorialVideo src="/videos/pro-tutorial-web.mp4" poster="/videos/pro-tutorial-poster.webp" label="Fly Thread Pro tutorial: a can floats up into the hand"
           captions={[
             { from: 0, text: "Use a light, empty can with a ring pull." },

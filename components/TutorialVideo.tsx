@@ -62,8 +62,6 @@ export default function TutorialVideo({
   };
 
   return (
-    <div className="tv-frame">
-    <span className="tv-corner tl" aria-hidden /><span className="tv-corner tr" aria-hidden /><span className="tv-corner bl" aria-hidden /><span className="tv-corner br" aria-hidden />
     <div className="tv">
       <video
         ref={ref}
@@ -118,7 +116,6 @@ export default function TutorialVideo({
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13" /></svg>
         )}
       </button>
-    </div>
     </div>
   );
 }

@@ -797,7 +797,7 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
   .ps-tut { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6vw; padding: 96px 6vw; }
   .ps-tut > .ps-kicker, .ps-tut > .ps-h2, .ps-tut > .ps-lede { grid-column: 1 / -1; }
   .ps-steps { margin-top: 0; align-content: start; gap: 28px; }
-  .ps-tut .tv-frame { position: sticky; top: 110px; align-self: start; }
+  .ps-tut .tv { position: sticky; top: 110px; align-self: start; }
   .ps-sec { padding: 96px 6vw; max-width: 1100px; margin: 0 auto; border-bottom: 0; }
 }
 
@@ -1988,9 +1988,6 @@ a.lvf-badge:hover { border-color: #191919; }
 /* tutorial video: no native player UI, and a stage frame around it */
 .tv-video { pointer-events: none; -webkit-touch-callout: none; user-select: none; }
 .tv-video::-webkit-media-controls, .tv-video::-webkit-media-controls-enclosure, .tv-video::-webkit-media-controls-panel, .tv-video::-webkit-media-controls-start-playback-button, .tv-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
-.tv-frame { position: relative; padding: 10px; border: 1px solid rgba(255,255,255,.55); }
-.tv-frame::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.22); pointer-events: none; }
-.tv-frame .tv { outline: 1px solid rgba(255,255,255,.55); }
-.tv-corner { position: absolute; width: 9px; height: 9px; background: #000; border: 1px solid #fff; transform: rotate(45deg); z-index: 3; }
-.tv-corner.tl { top: -5px; left: -5px; } .tv-corner.tr { top: -5px; right: -5px; }
-.tv-corner.bl { bottom: -5px; left: -5px; } .tv-corner.br { bottom: -5px; right: -5px; }
+/* tutorial video: full bleed, no box */
+.ps-tut .tv { outline: 0; margin: 28px -5vw 0; }
+@media (min-width: 900px) { .ps-tut .tv { margin: 0; } }
