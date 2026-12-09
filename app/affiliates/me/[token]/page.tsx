@@ -11,7 +11,7 @@ import { COMMENT_TEMPLATE, CREATOR_TIP, PLAYBOOK, RULES, dmTemplate } from "@/li
 export const metadata: Metadata = { title: "Your affiliate dashboard", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-const RETURN_DAYS = 30;
+const RETURN_DAYS = 14;
 const mix = (by: Record<string, number>) => Object.entries(by).map(([c, v]) => fmtMinor(v, c)).join(" · ") || fmtMinor(0, "USD");
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -52,7 +52,7 @@ export default async function AffiliateDashboard({ params }: { params: Promise<{
         <div><dt>Earned</dt><dd translate="no">{mix(earned)}</dd></div>
         <div><dt>Ready to pay</dt><dd translate="no">{mix(ready)}</dd></div>
       </dl>
-      <p className="af-small">Commissions become ready to pay {RETURN_DAYS} days after the order, once the return window closes. Paid monthly to {aff.payout}.</p>
+      <p className="af-small">Commissions become ready to pay {RETURN_DAYS} days after the order and are paid monthly to {aff.payout}. If an order is refunded, its commission is removed, or taken off your next payout if it was already paid.</p>
 
       <h2>How to get sales</h2>
       <ol className="af-steps">

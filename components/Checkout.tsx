@@ -392,10 +392,10 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             <p>Standard Shipping: {money(intent.shipping)} flat per order. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.</p>
           </Acc>
           <Acc
-            title="Free returns within 30 days"
+            title="Free returns within 14 days"
             icon={<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden><rect x="4" y="5" width="16" height="15" rx="1" /><path d="M4 9h16M9 3v4M15 3v4" /></svg>}
           >
-            <p>Return unused items within 30 days for a full refund. <Link href="/shipping-returns">Shipping &amp; Returns</Link></p>
+            <p>Return unused items within 14 days for a full refund. <Link href="/shipping-returns">Shipping &amp; Returns</Link></p>
           </Acc>
         </div>
       </section>

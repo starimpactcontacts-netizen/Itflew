@@ -77,7 +77,7 @@ const VIRAL: { platform: "TikTok" | "Instagram"; handle: string; caption: string
 const WHY: [string, string][] = [
   ["The tutorial comes with it", "You get the reel and you learn the trick. A video tutorial and four illustrated steps take you from opening the box to your first levitation."],
   ["Ships within 1–3 business days", "Every order ships within 1–3 business days with tracking and one flat shipping rate, however many reels you buy. You see your delivery dates before you enter any details."],
-  ["30 days to change your mind", "Return unused reels within 30 days of delivery for a full refund of the item price. If one arrives damaged, we replace it free."],
+  ["14 days to change your mind", "Return unused reels within 14 days of delivery for a full refund of the item price. If one arrives damaged, we replace it free."],
   ["Checkout you can trust", "Payments run through Stripe with bank-level encryption. Apple Pay and all major cards are accepted, and we never see or store your card."],
   ["Real people answer", "Questions before or after you buy go to the It Flew! team, by chat on any page or by email. No bots, no ticket maze."],
   ["One product, done properly", "We make Fly Thread and nothing else. Every photo, video and instruction on this site is about the exact reel you receive."],
@@ -87,7 +87,7 @@ const DIRECT: [string, string, string][] = [
   ["What arrives", "The It Flew! Fly Thread shown on this site", "Depends on the seller"],
   ["Learning the trick", "Video tutorial and step-by-step cards", "Often the reel alone"],
   ["Help when you're stuck", "The It Flew! team, by chat or email", "A marketplace help form"],
-  ["Returns", "30 days, handled by us", "Varies by seller"],
+  ["Returns", "14 days, handled by us", "Varies by seller"],
 ];
 
 export default function About() {

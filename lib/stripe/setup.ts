@@ -8,7 +8,7 @@ import { stripe } from "./server";
 const SITE = "https://itflew.vercel.app";
 const DOMAINS = ["itflew.vercel.app", "itflew.com", "www.itflew.com"];
 const HOOK_URL = `${SITE}/api/stripe/webhook`;
-const EVENTS = ["payment_intent.succeeded", "payment_intent.payment_failed"] as const;
+const EVENTS = ["payment_intent.succeeded", "payment_intent.payment_failed", "charge.refunded"] as const;
 
 let done: Promise<void> | null = null;
 

@@ -26,12 +26,12 @@ const FAQ = [
   ["Is it hard to learn?", "No. Most people get it after a little practice in front of a mirror. Run through it a few times before you show anyone."],
   ["Can people see how it works?", "The rig is small and black and stays hidden in your hand, so close up and on camera nobody sees what's lifting the can."],
   ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is one flat rate per order, shown in your currency before you pay."],
-  ["What if it's not for me?", "Return it unused within 30 days for a full refund. Just email support@itflew.com."],
+  ["What if it's not for me?", "Return it unused within 14 days for a full refund. Just email support@itflew.com."],
 ];
 
 const PROMISES: [ReactNode, string][] = [
   [<ShipPrice key="ship" />, "Tracked shipping"],
-  ["30 days", "Returns"],
+  ["14 days", "Returns"],
   ["Stripe", "Secure checkout"],
   ["Real people", "Support"],
 ];
@@ -65,7 +65,7 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
           "@type": "MerchantReturnPolicy",
           applicableCountry: [...SHIP_COUNTRIES],
           returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-          merchantReturnDays: 30,
+          merchantReturnDays: 14,
           returnMethod: "https://schema.org/ReturnByMail",
         },
       },

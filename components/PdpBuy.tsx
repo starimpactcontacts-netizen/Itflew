@@ -124,7 +124,7 @@ export default function PdpBuy({
         {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart{qty > 1 ? <> · <span translate="no">{fmt(unitPrice(product.slug, cur) * qty, cur)}</span></> : ""}</>}
       </button>
       <button className="dr-advisor" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>Questions? Chat with us</button>
-      <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? product.comingSoon ? <><strong className="dr-instock">Coming soon</strong> · Tap the heart to save it.</> : <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Holiday season: arrives in 7–15 business days · 30-day returns.</>}</span></p>
+      <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? product.comingSoon ? <><strong className="dr-instock">Coming soon</strong> · Tap the heart to save it.</> : <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Holiday season: arrives in 7–15 business days · 14-day returns.</>}</span></p>
 
       {!product.soldOut && <div className={`dr-sticky${sticky ? " show" : ""}`} aria-hidden={!sticky}>
         <button className="dr-add dr-pill" onClick={() => add(qty, product.slug)} tabIndex={sticky ? 0 : -1} disabled={product.soldOut}>
@@ -143,7 +143,7 @@ export default function PdpBuy({
         </Acc>
         <Acc title="Shipping & Returns | Import Duty & Tax">
           <p>{free ? <>Shipping is free on this order, thanks to the creator who sent you.</> : <>Shipping is a flat <span translate="no">{fmt(shipPrice(cur), cur)}</span> per order, however many you buy.</>} Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.{delivery.by ? ` Order now and it should arrive${delivery.place ? ` in ${delivery.place}` : ""} by ${delivery.by}.` : ""}</p>
-          <p>Return unused items within 30 days of delivery for a full refund of the item price. If something arrives damaged, we replace it free.</p>
+          <p>Return unused items within 14 days of delivery for a full refund of the item price. If something arrives damaged, we replace it free.</p>
           <p>Prices include applicable duties and taxes for your country, so there are no extra customs fees to pay on delivery. <Link href="/shipping-returns">Full policy</Link></p>
         </Acc>
         {tutorial && (

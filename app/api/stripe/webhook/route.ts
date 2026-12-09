@@ -94,5 +94,24 @@ export async function POST(req: Request) {
     }
   }
 
+  // Refunds take the affiliate commission down with them (partial refunds reduce it proportionally).
+  if (event.type === "charge.refunded") {
+    const ch = await stripe().charges.retrieve((event.data.object as Stripe.Charge).id);
+    const piId = typeof ch.payment_intent === "string" ? ch.payment_intent : ch.payment_intent?.id;
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
+    if (piId && serviceKey) {
+      const db = createAdmin(SUPABASE_URL, serviceKey, { auth: { persistSession: false } });
+      const { error } = await db
+        .from("orders")
+        .update({ affiliate_commission: Math.round(Math.max(0, ch.amount - ch.amount_refunded) * COMMISSION) })
+        .eq("payment_intent", piId)
+        .not("affiliate_code", "is", null);
+      if (error) {
+        console.error("webhook: commission reversal failed", error);
+        return NextResponse.json({ error: "db" }, { status: 500 });
+      }
+    }
+  }
+
   return NextResponse.json({ received: true });
 }

@@ -31,7 +31,7 @@ const FAQ = [
   ["How do I get the best results?", "Give it 10–15 minutes of practice in front of a mirror and you'll look like a pro. Perform against a busy or dark background and avoid bright light directly behind you, and the thread disappears completely."],
   ["What if the thread snaps?", "It happens to every invisible thread now and then, even for professionals. Just draw out a fresh length from the reel, tie it off and you're ready again in under a minute. Message us anytime and we'll walk you through it."],
   ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. You get a tracking link as soon as it ships. Your exact dates show in the bag before you enter any details. Shipping is one flat rate per order, shown in your currency before you pay."],
-  ["What if it's not for me?", "Return unused reels within 30 days for a full refund. No forms, just email support@itflew.com."],
+  ["What if it's not for me?", "Return unused reels within 14 days for a full refund. No forms, just email support@itflew.com."],
   ["Is this the telekinesis prank trick?", "Yes. Fly Thread is the trick behind the viral telekinesis prank videos: clip it to your jacket, attach it to a can and lift your hands. People see the can move toward you with nothing touching it."],
   ["Who is behind It Flew!?", "It Flew! is a small magic brand based in Stockholm, Sweden. We sell one product, Fly Thread, and we answer every message ourselves. Reach us at support@itflew.com, orders@itflew.com or contact@itflew.com, or use the chat on any page."],
   ["Is checkout secure?", "Payments are processed by Stripe with bank-level encryption. We never see or store your card details. Apple Pay and all major cards are accepted."],
@@ -41,7 +41,7 @@ const SHIP_TO = [...SHIP_COUNTRIES];
 
 const PROMISES: [ReactNode, string][] = [
   [<ShipPrice key="ship" />, "Tracked shipping"],
-  ["30 days", "Returns"],
+  ["14 days", "Returns"],
   ["Stripe", "Secure checkout"],
   ["Real people", "Support"],
 ];
@@ -80,7 +80,7 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
           "@type": "MerchantReturnPolicy",
           applicableCountry: SHIP_TO,
           returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-          merchantReturnDays: 30,
+          merchantReturnDays: 14,
           returnMethod: "https://schema.org/ReturnByMail",
         },
       },

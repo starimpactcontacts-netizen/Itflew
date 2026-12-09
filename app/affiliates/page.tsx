@@ -41,7 +41,7 @@ export default function Affiliates() {
       <ul className="af-terms">
         <li>Commission is 20% of what the customer pays, after any discount. Shipping is free on referred orders, so it isn't included.</li>
         <li>An order counts if it's placed within 30 days of the customer tapping your link. If they tap someone else's link later, the newest link gets the sale.</li>
-        <li>Commissions are paid monthly by PayPal once the 30-day return window has passed. Refunded or returned orders don't earn commission.</li>
+        <li>Commissions become ready to pay 14 days after the order and are paid monthly by PayPal. Refunded or returned orders don't earn commission: if one is refunded after you've been paid, that amount comes off your next payout.</li>
         <li>Orders you place through your own link don't earn commission.</li>
         <li>You must say you earn from your link whenever you share it (for example “affiliate link” or #ad).</li>
         <li>Be honest that it's a trick. No spam, fake accounts, fake reviews, pretending to be It Flew!, or ads bidding on the It Flew! name.</li>
