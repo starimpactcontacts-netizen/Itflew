@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { stripe, publishableKey } from "@/lib/stripe/server";
 import { ensureStripeSetup } from "@/lib/stripe/setup";
-import { priceFor } from "@/lib/pricing";
+import { asShip, priceFor } from "@/lib/pricing";
 import { asCur } from "@/lib/currency";
 import { encodeItems, itemsLabel, type CartItems } from "@/lib/cart";
 import { admin } from "@/lib/supabase/admin";
@@ -31,12 +31,12 @@ async function promoPercent(code: string | undefined) {
 
 const orderNumber = () => "IF" + Math.floor(100000 + Math.random() * 900000);
 
-// POST { items | qty, email?, id?, promo? } -> creates or updates the PaymentIntent. Price is always set here.
+// POST { items | qty, email?, id?, promo?, shipping? } -> creates or updates the PaymentIntent. Price is always set here.
 export async function POST(req: Request) {
   try {
     void ensureStripeSetup();
     if (!publishableKey()) return NextResponse.json({ hosted: true });
-    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number; email?: string; id?: string; promo?: string; currency?: string };
+    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number; email?: string; id?: string; promo?: string; currency?: string; shipping?: string };
     const cur = asCur(body.currency);
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : undefined;
     const promo = typeof body.promo === "string" ? body.promo.trim().toUpperCase().slice(0, 40) : "";
@@ -46,9 +46,9 @@ export async function POST(req: Request) {
     const ownCode = !!partnerAff && !!email && partnerAff.email === email;
     const partner = partnerAff && !ownCode ? partnerAff.code : null;
     const ref = partner ?? linkRef;
-    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, welcome, pct, cur, !!ref);
+    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, welcome, pct, cur, !!ref, asShip(body.shipping));
     const usedPromo = p.discountKind === "promo" ? promo : "";
-    const metadata = { qty: String(p.qty), items: encodeItems(p.items), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, ref: ref ?? "", product: "itflew" };
+    const metadata = { qty: String(p.qty), items: encodeItems(p.items), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, ref: ref ?? "", ship: p.shippingMethod, ship_amt: String(p.shipping), product: "itflew" };
     const description = itemsLabel(p.items);
 
     let intent;

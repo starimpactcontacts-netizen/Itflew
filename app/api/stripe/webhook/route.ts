@@ -1,3 +1,5 @@
+import { asShip, shippingCost } from "@/lib/pricing";
+import { asCur } from "@/lib/currency";
 import { NextResponse } from "next/server";
 import { COMMISSION } from "@/lib/affiliate";
 import type Stripe from "stripe";
@@ -48,14 +50,20 @@ export async function POST(req: Request) {
     // hosted checkout: email + shipping live on the Checkout Session
     let email = pi.receipt_email ?? "";
     let shipping: unknown = pi.shipping ?? null;
+    let hostedShip: number | null = null;
     if (!email || !shipping) {
       try {
         const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1 })).data[0];
         email ||= cs?.customer_details?.email ?? "";
         shipping ??= cs?.collected_information?.shipping_details ?? null;
+        hostedShip = cs?.shipping_cost?.amount_total ?? null;
       } catch {}
     }
     const ref = /^[A-Z0-9]{3,20}$/.test(pi.metadata.ref ?? "") ? pi.metadata.ref : null;
+    const paid = pi.amount_received || pi.amount;
+    const cur = asCur(pi.currency);
+    const shipAmount = /^\d+$/.test(pi.metadata.ship_amt ?? "") ? Number(pi.metadata.ship_amt) : hostedShip ?? shippingCost(cur, "standard", !!ref);
+    const shipMethod = pi.metadata.ship ? asShip(pi.metadata.ship) : shipAmount > shippingCost(cur, "standard", !!ref) ? "express" : "standard";
     const { error } = await db.from("orders").upsert(
       {
         order_number: pi.metadata.order_number ?? pi.id,
@@ -68,7 +76,10 @@ export async function POST(req: Request) {
         payment_intent: pi.id,
         shipping,
         affiliate_code: ref,
-        affiliate_commission: ref ? Math.round((pi.amount_received || pi.amount) * COMMISSION) : null,
+        shipping_method: shipMethod,
+        shipping_amount: shipAmount,
+        // Commission is on the products only, never on the shipping fee.
+        affiliate_commission: ref ? Math.round(Math.max(0, paid - shipAmount) * COMMISSION) : null,
       },
       { onConflict: "payment_intent" }
     );
@@ -87,6 +98,8 @@ export async function POST(req: Request) {
       welcome: pi.metadata.welcome === "1",
       currency: pi.currency,
       freeShipping: !!ref,
+      shippingAmount: shipAmount,
+      shippingMethod: shipMethod,
     });
     if (pi.metadata.promo) {
       const { error: promoError } = await db.rpc("redeem_promo", { p_code: pi.metadata.promo, p_payment_intent: pi.id });
@@ -101,9 +114,11 @@ export async function POST(req: Request) {
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
     if (piId && serviceKey) {
       const db = createAdmin(SUPABASE_URL, serviceKey, { auth: { persistSession: false } });
+      const { data: row } = await db.from("orders").select("shipping_amount").eq("payment_intent", piId).maybeSingle();
+      const ship = row?.shipping_amount ?? 0;
       const { error } = await db
         .from("orders")
-        .update({ affiliate_commission: Math.round(Math.max(0, ch.amount - ch.amount_refunded) * COMMISSION) })
+        .update({ affiliate_commission: Math.round(Math.max(0, ch.amount - ch.amount_refunded - ship) * COMMISSION) })
         .eq("payment_intent", piId)
         .not("affiliate_code", "is", null);
       if (error) {

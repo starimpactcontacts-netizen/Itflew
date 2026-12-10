@@ -35,15 +35,18 @@ export function useDelivery() {
   const [place, setPlace] = useState<string | null>(null);
   const [range, setRange] = useState<string | null>(null);
   const [by, setBy] = useState<string | null>(null);
+  const [expressRange, setExpressRange] = useState<string | null>(null);
 
   useEffect(() => {
     const { from, to } = deliveryWindow();
     setRange(`${fmtDay(from)} – ${fmtDay(to)}`);
     setBy(fmtDay(to));
+    const x = deliveryWindow(new Date(), true);
+    setExpressRange(`${fmtDay(x.from)} – ${fmtDay(x.to)}`);
     let live = true;
     loadGeo().then((g) => live && setPlace(placeName(g)));
     return () => { live = false; };
   }, []);
 
-  return { place, range, by };
+  return { place, range, by, expressRange };
 }

@@ -1,6 +1,9 @@
 // Standard shipping: ships in 1–3 business days, arrives in 7–15 business days from order.
 export const DELIVERY_MIN_DAYS = 7;
 export const DELIVERY_MAX_DAYS = 15;
+// Express: arrives in 3–5 business days from order.
+export const EXPRESS_MIN_DAYS = 3;
+export const EXPRESS_MAX_DAYS = 5;
 
 export function addBusinessDays(from: Date, n: number) {
   const d = new Date(from);
@@ -14,6 +17,8 @@ export function addBusinessDays(from: Date, n: number) {
 
 export const fmtDay = (d: Date) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 
-export function deliveryWindow(now = new Date()) {
-  return { from: addBusinessDays(now, DELIVERY_MIN_DAYS), to: addBusinessDays(now, DELIVERY_MAX_DAYS) };
+export function deliveryWindow(now = new Date(), express = false) {
+  return express
+    ? { from: addBusinessDays(now, EXPRESS_MIN_DAYS), to: addBusinessDays(now, EXPRESS_MAX_DAYS) }
+    : { from: addBusinessDays(now, DELIVERY_MIN_DAYS), to: addBusinessDays(now, DELIVERY_MAX_DAYS) };
 }

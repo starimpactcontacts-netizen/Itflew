@@ -9,6 +9,7 @@ export type ConfirmationInput = {
   discount: number; // cents
   discountLabel?: string | null;
   shipping: number; // cents
+  express?: boolean;
   total: number; // cents
   currency?: string; // ISO code, default USD
   address?: {
@@ -76,7 +77,7 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">
       ${o.lines.map((l) => row(`${esc(l.name)} × ${l.qty} <span style="color:#777;font-size:14px;">(${esc(l.note)})</span>`, money(l.amount))).join("")}
       ${o.discount > 0 ? row(esc(o.discountLabel || "Discount"), `−${money(o.discount)}`) : ""}
-      ${row("Shipping", o.shipping ? money(o.shipping) : "Free")}
+      ${row(o.express ? "Express shipping" : "Shipping", o.shipping ? money(o.shipping) : "Free")}
       <tr><td colspan="2" style="border-top:1px solid #eee;padding-top:2px;font-size:0;line-height:0;">&nbsp;</td></tr>
       ${row("Total paid", money(o.total), true)}
     </table>
@@ -118,10 +119,10 @@ export function orderConfirmationEmail(o: ConfirmationInput) {
     `Order ${o.orderNumber}`,
     ...o.lines.map((l) => `${l.name} × ${l.qty} (${l.note}): ${money(l.amount)}`),
     o.discount > 0 ? `${o.discountLabel || "Discount"}: -${money(o.discount)}` : null,
-    `Shipping: ${o.shipping ? money(o.shipping) : "Free"}`,
+    `${o.express ? "Express shipping" : "Shipping"}: ${o.shipping ? money(o.shipping) : "Free"}`,
     `Total paid: ${money(o.total)}`,
     "",
-    `Arriving ${o.deliveryFrom} – ${o.deliveryTo} (ships within 1–3 business days; tracking link sent when it ships)`,
+    `Arriving ${o.deliveryFrom} – ${o.deliveryTo} (${o.express ? "express" : "ships within 1–3 business days"}; tracking link sent when it ships)`,
     addrLines.length ? `Shipping to: ${addrLines.join(", ")}` : null,
     "",
     `Track your order: ${SITE}/track`,

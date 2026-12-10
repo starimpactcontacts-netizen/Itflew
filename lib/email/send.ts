@@ -2,9 +2,10 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { heardLinks } from "./heard";
 import { orderConfirmationEmail, type ConfirmationInput } from "./orderConfirmation";
-import { addBusinessDays, DELIVERY_MAX_DAYS, DELIVERY_MIN_DAYS, fmtDay } from "@/lib/delivery";
+import { deliveryWindow, fmtDay } from "@/lib/delivery";
 import { CATALOG } from "@/lib/products";
-import { asCur, shipPrice, unitPrice } from "@/lib/currency";
+import { asCur, unitPrice } from "@/lib/currency";
+import { shippingCost } from "@/lib/pricing";
 import type { CartItems } from "@/lib/cart";
 
 // Flip to true once the owner approves the preview: paid orders then get the confirmation instantly.
@@ -40,6 +41,8 @@ type OrderForEmail = {
   welcome?: boolean;
   currency?: string | null;
   freeShipping?: boolean;
+  shippingAmount?: number | null;
+  shippingMethod?: string | null;
 };
 
 export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
@@ -48,7 +51,9 @@ export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
     .filter(([slug]) => CATALOG[slug])
     .map(([slug, qty]) => ({ name: CATALOG[slug].name, qty, note: CATALOG[slug].bagNote(qty).split(" · ").pop() ?? "", amount: Math.round(unitPrice(slug, cur) * 100) * qty }));
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
-  const shipping = o.freeShipping ? 0 : Math.round(shipPrice(cur) * 100);
+  const express = o.shippingMethod === "express";
+  const shipping = o.shippingAmount ?? shippingCost(cur, express ? "express" : "standard", !!o.freeShipping);
+  const win = deliveryWindow(o.createdAt, express);
   const discount = Math.max(0, subtotal + shipping - o.total);
   const email = orderConfirmationEmail({
     orderNumber: o.orderNumber,
@@ -58,11 +63,12 @@ export function confirmationFor(o: OrderForEmail, subjectPrefix = "") {
     discount,
     discountLabel: o.promo ? `Code ${o.promo}` : o.welcome ? "Welcome offer (10%)" : "Discount",
     shipping,
+    express,
     total: o.total,
     currency: cur,
     address: o.address,
-    deliveryFrom: fmtDay(addBusinessDays(o.createdAt, DELIVERY_MIN_DAYS)),
-    deliveryTo: fmtDay(addBusinessDays(o.createdAt, DELIVERY_MAX_DAYS)),
+    deliveryFrom: fmtDay(win.from),
+    deliveryTo: fmtDay(win.to),
     heardLinks: heardLinks(o.orderNumber),
   });
   return subjectPrefix ? { ...email, subject: `${subjectPrefix}${email.subject}` } : email;

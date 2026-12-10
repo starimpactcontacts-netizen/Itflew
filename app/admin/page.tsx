@@ -107,7 +107,7 @@ export default async function AdminPage() {
               <li key={o.payment_intent}>
                 <details open={o.status === "processing"}>
                   <summary>
-                    <span className="ad-on">{o.order_number}</span>
+                    <span className="ad-on">{o.order_number}{o.shipping_method === "express" && <b className="ad-x">Express</b>}</span>
                     <span className="ad-who">{o.shipping?.name || o.email || "Customer"}</span>
                     <span className="ad-amt">{money(o.amount_total, o.currency)}</span>
                     <span className={`ad-pill s-${o.status}${late ? " late" : ""}`}>{late ? "Overdue" : LABEL[o.status] ?? o.status}</span>
@@ -118,6 +118,7 @@ export default async function AdminPage() {
                       <div><dt>Email</dt><dd>{o.email ? <a href={`mailto:${o.email}`}>{o.email}</a> : "—"}</dd></div>
                       <div><dt>Ship to</dt><dd>{o.shipping?.name ? <>{o.shipping.name}<br /></> : null}{address(o) ?? "—"}</dd></div>
                       {o.shipping?.phone && <div><dt>Phone</dt><dd>{o.shipping.phone}</dd></div>}
+                      <div><dt>Shipping</dt><dd>{o.shipping_method === "express" ? <strong>EXPRESS · deliver in 3–5 business days</strong> : "Standard"}{o.shipping_amount != null ? ` · ${o.shipping_amount ? money(o.shipping_amount, o.currency) : "free"}` : ""}</dd></div>
                       <div><dt>Items</dt><dd>{itemsLabel(o.items ?? { "fly-thread": o.quantity || 1 })}</dd></div>
                       <div><dt>Found us</dt><dd>{heardLabel(o.heard_from) ?? "—"}</dd></div>
                       <div><dt>Payment</dt><dd><a href={`https://dashboard.stripe.com/payments/${o.payment_intent}`} target="_blank" rel="noopener noreferrer">View in Stripe</a></dd></div>

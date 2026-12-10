@@ -35,13 +35,13 @@ const MORE: [keyof typeof ICON, string, string][] = [
   ["book", "Toolkit", "The comment-section method that turns “how?!” into sales."],
   ["wallet", "Payouts", "Request a withdrawal and we send it to your PayPal."],
   ["dice", "Your code, your way", "Pick any free code, or tap Random. Change it every 10 days."],
-  ["truck", "Free shipping", "Your code gives everyone free shipping, so it's easy to say yes."],
+  ["truck", "Free shipping", "Your code gives free standard shipping and money off express, so it's easy to say yes."],
   ["shield", "Account safety", "Password plus an authenticator app, so your earnings stay yours."],
 ];
 
 const SPECS: [string, string][] = [
   ["20%", "Of every order made with your code"],
-  ["Free", "Shipping for everyone who uses it"],
+  ["Free", "Standard shipping for everyone who uses your code"],
   ["14 days", "Until earnings are ready to withdraw"],
   ["0", "Followers needed to join"],
 ];
@@ -49,7 +49,7 @@ const SPECS: [string, string][] = [
 const FAQ: [string, string][] = [
   ["What is the It Flew! Partner Program?", "A way to earn from sharing Fly Thread. You get your own code. When someone enters it at checkout, they get free shipping and you earn 20% of their order."],
   ["Who can join?", "Anyone. It works best for creators who post magic, pranks or reaction videos, and for people who like to comment and help in comment sections. There's no follower minimum."],
-  ["How much do I earn?", "20% of what the customer pays, after any discount. Shipping is free on orders with your code, so it isn't included."],
+  ["How much do I earn?", "20% of what the customer pays for the products, after any discount. Shipping isn't included, even when they pick express."],
   ["When do I get paid?", "Commissions are held for 14 days in case of returns, then they're ready to withdraw. Once you're over the minimum, tap Request payout and we send it to your PayPal, usually within 7 days."],
   ["Can I pick my own code?", "Yes. Choose any code that isn't taken, or tap Random until you like one. You can change it once every 10 days, and your sales stay with you."],
   ["How do I get sales?", "Your Toolkit has the full method: find levitation and telekinesis videos where people are asking how it's done, answer them, and share your code. It also has copy-ready messages."],
@@ -57,7 +57,7 @@ const FAQ: [string, string][] = [
 ];
 
 const TERMS = [
-  "Commission is 20% of what the customer pays, after any discount. Shipping is free on orders with your code, so it isn't included.",
+  "Commission is 20% of what the customer pays for the products, after any discount. Shipping isn't included. Your code makes standard shipping free and takes the standard fee off express.",
   "An order counts when the customer enters your code at checkout. Orders you place with your own code don't earn commission.",
   "Commissions are held for 14 days, then can be withdrawn by PayPal once you reach the minimum payout. Refunded or returned orders don't earn commission: if one is refunded after you've been paid, that amount comes off your next payout.",
   "You can change your code once every 10 days. The old code stops working when you change it; your sales and earnings stay with you.",

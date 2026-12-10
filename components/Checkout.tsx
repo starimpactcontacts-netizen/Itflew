@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import DeliveryEstimate from "./DeliveryEstimate";
 import { useDelivery } from "./useDelivery";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadStripe, type Stripe as StripeJs, type StripeElements } from "@stripe/stripe-js";
@@ -15,7 +14,7 @@ import {
 } from "@stripe/react-stripe-js";
 import { useCart } from "./CartProvider";
 import { CATALOG } from "@/lib/products";
-import { asCur, fmtMinor } from "@/lib/currency";
+import { fmtMinor } from "@/lib/currency";
 import { readCurrency } from "@/lib/useCurrency";
 import { encodeItems, type CartItems } from "@/lib/cart";
 
@@ -31,6 +30,9 @@ type Intent = {
   discountPercent?: number;
   discountKind?: "promo" | "welcome" | null;
   shipping: number;
+  shippingMethod?: "standard" | "express";
+  shipOptions?: { standard: number; express: number };
+  shipFees?: { standard: number; express: number };
   total: number;
   currency?: string;
   welcome: boolean;
@@ -144,11 +146,20 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const [msg, setMsg] = useState("");
   const [expressReady, setExpressReady] = useState(false);
   const top = useRef<HTMLDivElement>(null);
+  const shipMethod = intent.shippingMethod ?? "standard";
+  const express = shipMethod === "express";
+  const opts = intent.shipOptions ?? { standard: intent.shipping, express: intent.shipping };
+  // Fees without a partner code (a code makes standard free and takes the standard fee off express).
+  const stdFee = intent.shipFees?.standard ?? opts.standard;
+  const expFee = intent.shipFees?.express ?? opts.express;
+  const standardRate = { id: "standard", displayName: "Standard shipping (7–15 business days)", amount: opts.standard, deliveryEstimate: { minimum: { unit: "business_day" as const, value: 7 }, maximum: { unit: "business_day" as const, value: 15 } } };
+  const expressRate = { id: "express", displayName: "Express shipping (3–5 business days)", amount: opts.express, deliveryEstimate: { minimum: { unit: "business_day" as const, value: 3 }, maximum: { unit: "business_day" as const, value: 5 } } };
 
   const refresh = useCallback(
-    async (next: { items?: CartItems; email?: string; promo?: string }) => {
+    async (next: { items?: CartItems; email?: string; promo?: string; ship?: "standard" | "express" }) => {
       const promo = next.promo ?? intent.promo ?? intent.partner ?? "";
-      const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo, currency: intent.currency });
+      const shipping = next.ship ?? intent.shippingMethod ?? "standard";
+      const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo, currency: intent.currency, shipping });
       if (i.error) return setMsg(i.error);
       setIntent({ ...intent, ...i, clientSecret: intent.clientSecret });
       await (elements as StripeElements | null)?.fetchUpdates();
@@ -202,7 +213,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
           <dd>−{money(intent.discount)}</dd>
         </div>
       )}
-      <div><dt>Delivery</dt><dd>{intent.shipping ? money(intent.shipping) : "Free"}</dd></div>
+      <div><dt>{express ? "Express delivery" : "Delivery"}</dt><dd>{intent.shipping ? money(intent.shipping) : "Free"}</dd></div>
       {(intent.discount > 0 || intent.shipping > 0) && <div className="co-grand"><dt>Total</dt><dd>{money(intent.total)}</dd></div>}
     </dl>
   );
@@ -255,7 +266,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
           <div className="co-promo">
             {intent.partner ? (
               <p className="co-ok">
-                Partner code <span translate="no">{intent.partner}</span> applied: free shipping.{" "}
+                Partner code <span translate="no">{intent.partner}</span> applied: {express ? <>{money(stdFee)} off express</> : "free shipping"}.{" "}
                 <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
               </p>
             ) : intent.promo ? (
@@ -284,7 +295,20 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             )}
             {codeMsg && <p className="co-err">{codeMsg}</p>}
           </div>
-          <DeliveryEstimate shipping={intent.shipping / 100} currency={asCur(intent.currency)} />
+          <fieldset className="co-ship">
+            <legend>Delivery{delivery.place ? <> to <strong>{delivery.place}</strong></> : null}</legend>
+            {([
+              ["standard", "Standard", delivery.range ?? "in 7–15 business days", opts.standard],
+              ["express", "Express", delivery.expressRange ?? "in 3–5 business days", opts.express],
+            ] as const).map(([k, label, when, amt]) => (
+              <label key={k} className={shipMethod === k ? "on" : ""}>
+                <input type="radio" name="ship" checked={shipMethod === k} onChange={() => refresh({ ship: k })} />
+                <span className="co-ship-t"><strong>{label}</strong><span>Arrives {when.replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), /g, "")}</span></span>
+                <span className="co-ship-p">{amt ? money(amt) : "Free"}</span>
+              </label>
+            ))}
+            {!intent.partner && <p className="co-ship-hint">Have a partner code? It makes standard shipping free and takes {money(stdFee)} off express.</p>}
+          </fieldset>
           <button className="co-primary" onClick={() => go("details")}>
             <span>Continue to checkout</span>
             <span>{money(intent.total)}</span>
@@ -304,9 +328,13 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                 resolve({
                   emailRequired: true,
                   shippingAddressRequired: true,
-                  shippingRates: [{ id: "standard", displayName: "Standard shipping (7–15 business days)", amount: intent.shipping, deliveryEstimate: { minimum: { unit: "business_day", value: 7 }, maximum: { unit: "business_day", value: 15 } } }],
+                  shippingRates: (shipMethod === "express" ? [expressRate, standardRate] : [standardRate, expressRate]),
                 })
               }
+              onShippingRateChange={async (ev) => {
+                await refresh({ ship: ev.shippingRate.id === "express" ? "express" : "standard" });
+                ev.resolve();
+              }}
               onConfirm={async (ev) => {
                 if (!stripe || !elements) return;
                 const mail = ev.billingDetails?.email ?? undefined;
@@ -351,7 +379,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             <h2 className="co-h2">Delivery</h2>
             <div className="co-card">
               <AddressElement options={{ mode: "shipping", fields: { phone: "never" } }} />
-              <p className="co-note">Standard shipping{delivery.place ? ` to ${delivery.place}` : ""} {money(intent.shipping)} · arrives {delivery.range ?? "in 7–15 business days"}</p>
+              <p className="co-note">{express ? "Express" : "Standard"} shipping{delivery.place ? ` to ${delivery.place}` : ""} {intent.shipping ? money(intent.shipping) : "free"} · arrives {(express ? delivery.expressRange : delivery.range) ?? (express ? "in 3–5 business days" : "in 7–15 business days")} · <button type="button" className="co-u co-muted" onClick={() => go("review")}>change</button></p>
             </div>
           </section>
           <section className="co-block">
@@ -392,10 +420,12 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             <p>Already ordered? <Link href="/track">Track your order</Link> with your email and the order number from your confirmation.</p>
           </Acc>
           <Acc
-            title={`Standard shipping ${fmtMinor(intent.shipping, INTENT_CUR)}`}
+            title="Standard or express shipping"
             icon={<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg>}
           >
-            <p>Standard Shipping: {money(intent.shipping)} flat per order. Holiday season: orders ship within 1–3 business days and usually arrive in 7–15 business days, with tracking.</p>
+            <p>Standard: {money(stdFee)} flat per order. Ships within 1–3 business days and usually arrives in 7–15 business days, with tracking.</p>
+            <p>Express: {money(expFee)} flat per order. Arrives in 3–5 business days, with tracking.</p>
+            <p>A partner code makes standard shipping free and takes {money(stdFee)} off express.</p>
           </Acc>
           <Acc
             title="Free returns within 14 days"

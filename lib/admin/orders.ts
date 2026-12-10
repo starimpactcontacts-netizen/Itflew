@@ -24,6 +24,8 @@ export type Order = {
   review_requested_at: string | null;
   affiliate_code?: string | null;
   affiliate_commission?: number | null;
+  shipping_method?: "standard" | "express" | null;
+  shipping_amount?: number | null;
 };
 
 const PRODUCTS = ["itflew", "fly-thread", "levitation-pod", "invisible-thread"];
@@ -94,7 +96,7 @@ export async function loadOrders(): Promise<{ orders: Order[]; stripeOk: boolean
 
   const { data } = await db
     .from("orders")
-    .select("order_number,payment_intent,email,status,quantity,items,amount_total,currency,carrier,tracking_number,tracking_url,shipping,created_at,shipped_at,heard_from,confirmation_sent_at,review_requested_at,affiliate_code,affiliate_commission")
+    .select("order_number,payment_intent,email,status,quantity,items,amount_total,currency,carrier,tracking_number,tracking_url,shipping,created_at,shipped_at,heard_from,confirmation_sent_at,review_requested_at,affiliate_code,affiliate_commission,shipping_method,shipping_amount")
     .not("payment_intent", "is", null)
     .order("created_at", { ascending: false })
     .limit(1000);

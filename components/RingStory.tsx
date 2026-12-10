@@ -24,7 +24,7 @@ const FAQ = [
   ["What can it move?", "Anything with steel or iron in it: most coins, paper clips, keys, pens with a steel clip, and a compass needle. It won't move aluminium cans, plastic or paper on its own."],
   ["Can people tell it's magnetic?", "No. It looks like a plain silver and black band. The magnet is inside, so nobody sees anything."],
   ["How do I look after it?", "The magnet inside is strong but brittle, so avoid dropping it on hard floors and keep it away from cards, phones and pacemakers. Take it off for sports and store it in its box."],
-  ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Shipping is one flat rate per order, shown in your currency before you pay."],
+  ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Need it sooner? Express arrives in 3–5 business days. Shipping is one flat rate per order, shown in your currency before you pay."],
   ["What if it's not for me?", "Return unused rings within 14 days for a full refund. Just email support@itflew.com."],
 ];
 

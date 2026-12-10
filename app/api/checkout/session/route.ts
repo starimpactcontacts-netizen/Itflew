@@ -35,8 +35,18 @@ export async function POST(req: Request) {
           shipping_rate_data: {
             type: "fixed_amount",
             display_name: ref ? "Free standard shipping" : "Standard shipping",
-            fixed_amount: { amount: p.shipping, currency: cur.toLowerCase() },
-            delivery_estimate: { minimum: { unit: "business_day", value: 1 }, maximum: { unit: "business_day", value: 5 } },
+            fixed_amount: { amount: p.shipOptions.standard, currency: cur.toLowerCase() },
+            delivery_estimate: { minimum: { unit: "business_day", value: 7 }, maximum: { unit: "business_day", value: 15 } },
+            metadata: { ship: "standard" },
+          },
+        },
+        {
+          shipping_rate_data: {
+            type: "fixed_amount",
+            display_name: "Express shipping",
+            fixed_amount: { amount: p.shipOptions.express, currency: cur.toLowerCase() },
+            delivery_estimate: { minimum: { unit: "business_day", value: 3 }, maximum: { unit: "business_day", value: 5 } },
+            metadata: { ship: "express" },
           },
         },
       ],

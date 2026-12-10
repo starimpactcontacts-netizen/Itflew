@@ -93,7 +93,7 @@ export async function sendConfirmation(form: FormData) {
   const db = admin();
   const { data: o } = await db
     .from("orders")
-    .select("order_number,email,shipping,quantity,items,amount_total,currency,created_at,payment_intent,affiliate_code")
+    .select("order_number,email,shipping,quantity,items,amount_total,currency,created_at,payment_intent,affiliate_code,shipping_method,shipping_amount")
     .eq("payment_intent", pi)
     .maybeSingle();
   if (!o?.email) return;
@@ -107,6 +107,8 @@ export async function sendConfirmation(form: FormData) {
     address: ship.address ?? null,
     createdAt: new Date(o.created_at),
     freeShipping: !!o.affiliate_code,
+    shippingAmount: o.shipping_amount,
+    shippingMethod: o.shipping_method,
   });
   await sendEmail(o.email, email, `order-confirmation-manual-${pi}-${Date.now()}`);
   await db.from("orders").update({ confirmation_sent_at: new Date().toISOString() }).eq("payment_intent", pi);
