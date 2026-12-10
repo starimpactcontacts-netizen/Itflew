@@ -11,6 +11,9 @@ import { partnerResetEmail, partnerWelcomeEmail } from "@/lib/email/affiliate";
 import { CODE_CHANGE_DAYS, cleanCode } from "@/lib/partnerCode";
 import { codeProblem } from "@/lib/partnerCodeServer";
 import { loadPartner, partnerSession } from "@/lib/partnerAuth";
+import { partnerEarnings } from "@/lib/partnerEarnings";
+import { fmtMinor } from "@/lib/currency";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export type FormState = { ok?: boolean; message?: string; step?: "2fa" } | null;
 export type TotpSetup = { factorId: string; qr: string; secret: string } | { error: string };
@@ -237,4 +240,28 @@ export async function changePartnerCode(_: FormState, fd: FormData): Promise<For
   if (moveErr) console.error("partner code change: orders not moved", old, code, moveErr);
   revalidatePath("/partners/dashboard");
   return { ok: true, message: `Your code is now ${code}.` };
+}
+
+// Ask for the balance that's past the 14-day hold and over the minimum. We pay it by PayPal and mark it paid in admin.
+export async function requestPayout(_: FormState, fd: FormData): Promise<FormState> {
+  void fd;
+  const me = await signedIn();
+  if (!me) return { message: "Please log in again." };
+  if (me.partner.status !== "active") return { message: "Your partner account is paused." };
+  if (!me.partner.payout) return { message: "Add your PayPal email in Settings first." };
+  const e = await partnerEarnings(me.partner.code, me.user.id);
+  if (e.openRequest) return { message: "You already have a payout on the way." };
+  if (!Object.keys(e.payable).length) return { message: "You don't have enough ready to withdraw yet." };
+  const { error } = await admin().from("partner_payouts").insert({ user_id: me.user.id, code: me.partner.code, amounts: e.payable, paypal: me.partner.payout });
+  if (error) return { message: "Couldn't request your payout. Try again." };
+  const total = Object.entries(e.payable).map(([c, v]) => fmtMinor(v, c)).join(" + ");
+  try {
+    await sendEmail(SUPPORT_EMAIL, {
+      subject: `Partner payout request: ${me.partner.code} (${total})`,
+      html: `<p>${me.partner.name} (${me.partner.code}) asked for a payout of <strong>${total}</strong>.</p><p>PayPal: ${me.partner.payout}</p><p>Pay it, then mark it paid in admin: https://itflew.com/admin</p>`,
+      text: `${me.partner.name} (${me.partner.code}) asked for a payout of ${total}.\nPayPal: ${me.partner.payout}\nPay it, then mark it paid in admin: https://itflew.com/admin`,
+    });
+  } catch (err) { console.error("payout request email", err); }
+  revalidatePath("/partners/dashboard");
+  return { ok: true, message: `Payout of ${total} requested. We'll send it to ${me.partner.payout} within 7 days.` };
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { fmtMinor } from "@/lib/currency";
 import { requireAdmin } from "@/lib/admin/session";
 import { loadOrders, loadSupport, waitlistCount, type Order } from "@/lib/admin/orders";
-import { logout, sendConfirmation, sendReviewRequest, updateOrder } from "./actions";
+import { logout, markPayoutPaid, sendConfirmation, sendReviewRequest, updateOrder } from "./actions";
 import { HEARD_OPTIONS, heardLabel } from "@/lib/email/heard";
 import { itemsLabel } from "@/lib/cart";
 import { admin } from "@/lib/supabase/admin";
@@ -35,6 +35,7 @@ function address(o: Order) {
 export default async function AdminPage() {
   const me = await requireAdmin();
   const [{ orders, stripeOk, backfilled }, support, waitlist, affiliates] = await Promise.all([loadOrders(), loadSupport(), waitlistCount(), admin().from("affiliates").select("code,name,email,payout,handle,status,created_at").order("created_at", { ascending: false }).then((r) => r.data ?? [], () => [])]);
+  const { data: payoutReqs } = await admin().from("partner_payouts").select("id,code,amounts,paypal,status,created_at").eq("status", "requested").order("created_at");
   const affStats = (code: string) => {
     const list = orders.filter((o) => o.affiliate_code === code && o.status !== "cancelled");
     const owed: Record<string, number> = {};
@@ -170,6 +171,17 @@ export default async function AdminPage() {
 
       <section className="ad-sec">
         <h2>Partners ({affiliates.length})</h2>
+        {(payoutReqs ?? []).length > 0 && (
+          <ul className="ad-msgs" style={{ marginBottom: 14 }}>
+            {(payoutReqs ?? []).map((r) => (
+              <li key={r.id}>
+                <p className="ad-msg-top"><strong>Payout request · {r.code}</strong><span>{day(r.created_at)}</span></p>
+                <p className="ad-msg">Send {moneyMix(r.amounts as Record<string, number>)} by PayPal to {r.paypal}</p>
+                <form action={markPayoutPaid}><input type="hidden" name="id" value={r.id} /><button className="ad-btn" style={{ marginTop: 10, height: 40, padding: "0 16px" }}>Mark paid</button></form>
+              </li>
+            ))}
+          </ul>
+        )}
         {affiliates.length === 0 && <p className="ad-empty">No partners yet. Sign-ups at itflew.com/partners show here.</p>}
         <ul className="ad-msgs">
           {affiliates.map((a) => {

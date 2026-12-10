@@ -1,16 +1,15 @@
 import Link from "next/link";
-import { logOut } from "@/app/actions/partner";
 
-export default function PartnerTop({ name, tab }: { name: string; tab: "overview" | "settings" }) {
+const TABS = [["earnings", "Earnings", "/partners/dashboard"], ["toolkit", "Toolkit", "/partners/toolkit"], ["settings", "Settings", "/partners/settings"]] as const;
+
+export default function PartnerTop({ name, tab }: { name: string; tab: (typeof TABS)[number][0] }) {
   return (
-    <header className="pt-bar">
-      <p className="pt-kicker">It Flew! Partner</p>
+    <div className="pt-bar">
+      <p className="pt-kicker">Partner account</p>
       <h1 className="pt-t">Hi, {name.split(" ")[0]}</h1>
       <nav className="pt-tabs">
-        <Link href="/partners/dashboard" className={tab === "overview" ? "on" : ""}>Overview</Link>
-        <Link href="/partners/settings" className={tab === "settings" ? "on" : ""}>Settings</Link>
-        <form action={logOut}><button>Log out</button></form>
+        {TABS.map(([k, l, h]) => <Link key={k} href={h} className={tab === k ? "on" : ""}>{l}</Link>)}
       </nav>
-    </header>
+    </div>
   );
 }

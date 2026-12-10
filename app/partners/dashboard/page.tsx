@@ -2,91 +2,87 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PartnerTop from "../PartnerTop";
 import CopyButton from "@/components/CopyButton";
-import CodeChange from "@/components/partner/CodeChange";
+import PayoutButton from "@/components/partner/PayoutButton";
 import { requirePartner } from "@/lib/partnerAuth";
-import { admin } from "@/lib/supabase/admin";
-import { fmtMinor } from "@/lib/currency";
-import { CODE_CHANGE_DAYS } from "@/lib/partnerCode";
-import { COMMENT_TEMPLATE, PLAYBOOK, RULES, creatorTip, dmTemplate } from "@/lib/affiliatePlaybook";
+import { HOLD_DAYS, MIN_PAYOUT, partnerEarnings } from "@/lib/partnerEarnings";
+import { asCur, fmt, fmtMinor } from "@/lib/currency";
 
-export const metadata: Metadata = { title: "Partner dashboard", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Partner earnings", robots: { index: false, follow: false } };
 
-const HOLD_DAYS = 14;
-const mix = (by: Record<string, number>) => Object.entries(by).map(([c, v]) => fmtMinor(v, c)).join(" · ") || fmtMinor(0, "USD");
+const mix = (m: Record<string, number>) => Object.entries(m).filter(([, v]) => v).map(([c, v]) => fmtMinor(v, c)).join(" · ") || fmtMinor(0, "USD");
+const monthName = (k: string) => new Date(`${k}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-export default async function Dashboard() {
-  const { partner: p } = await requirePartner();
-  const { data: rows } = await admin()
-    .from("orders")
-    .select("order_number,amount_total,currency,affiliate_commission,status,created_at")
-    .eq("affiliate_code", p.code)
-    .order("created_at", { ascending: false })
-    .limit(200);
-  const orders = (rows ?? []).filter((o) => o.status !== "cancelled");
-  const earned: Record<string, number> = {};
-  const ready: Record<string, number> = {};
-  for (const o of orders) {
-    const c = (o.currency || "usd").toUpperCase();
-    const v = o.affiliate_commission || 0;
-    earned[c] = (earned[c] || 0) + v;
-    if (Date.now() - new Date(o.created_at).getTime() > HOLD_DAYS * 86400000) ready[c] = (ready[c] || 0) + v;
-  }
-  const nextAt = p.code_changed_at ? new Date(p.code_changed_at).getTime() + CODE_CHANGE_DAYS * 86400000 : 0;
-  const nextChange = nextAt > Date.now() ? new Date(nextAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : null;
+export default async function Earnings() {
+  const { partner: p, user } = await requirePartner();
+  const e = await partnerEarnings(p.code, user.id);
+  const canPay = !!p.payout && !e.openRequest && Object.keys(e.payable).length > 0 && p.status === "active";
+  const mainCur = asCur(Object.keys(e.earned)[0] ?? "USD");
+
+  let note: React.ReactNode;
+  if (p.status !== "active") note = <>Your partner account is paused. Write to support@itflew.com if you think this is a mistake.</>;
+  else if (!p.payout) note = <>Add your PayPal email so we can pay you. <Link href="/partners/settings">Add PayPal email</Link></>;
+  else if (e.openRequest) note = <>A payout of {mix(e.openRequest.amounts)} is on its way to {p.payout}. It usually arrives within 7 days.</>;
+  else if (!canPay) note = <>Your balance is lower than the minimum payout for PayPal. This keeps transfer fees from eating your earnings. <Link href="/partners/settings">Change PayPal email?</Link></>;
+  else note = <>Your balance is ready. We pay by PayPal to {p.payout}.</>;
 
   return (
     <main className="pt">
-      <PartnerTop name={p.name} tab="overview" />
-      {p.status !== "active" && <p className="pt-banner">Your partner account is paused. Write to support@itflew.com if you think this is a mistake.</p>}
-      {!p.payout && <p className="pt-banner soft">Add your PayPal email so we can pay you. <Link href="/partners/settings">Add it in Settings</Link></p>}
+      <PartnerTop name={p.name} tab="earnings" />
 
       <section className="pt-sec">
-        <div className="pt-code">
-          <p className="pt-kicker">Your code</p>
-          <p className="pt-t pt-code-big" translate="no">{p.code}</p>
-          <CopyButton text={p.code} label="Copy code" />
-          <p className="pt-code-sub">Free shipping for them. 20% of the order for you.</p>
+        <div className="pe-head">
+          <h2 className="pt-t">Earnings</h2>
+          <PayoutButton disabled={!canPay} />
         </div>
-        <details className="pt-more">
-          <summary>Change your code</summary>
-          <CodeChange current={p.code} nextChange={nextChange} />
-        </details>
-
-        <dl className="pt-stats">
-          <div><dt>Orders</dt><dd>{orders.length}</dd></div>
-          <div><dt>Earned</dt><dd translate="no">{mix(earned)}</dd></div>
-          <div><dt>Ready to pay</dt><dd translate="no">{mix(ready)}</dd></div>
-        </dl>
-        <p className="pt-hint">Commissions are ready to pay {HOLD_DAYS} days after the order and are paid monthly{p.payout ? ` to ${p.payout}` : ""}. Refunded orders don&apos;t count.</p>
+        <div className="pe-note">
+          <strong>Minimum payout is {fmt(MIN_PAYOUT[mainCur], mainCur)}</strong>
+          <p>{note}</p>
+        </div>
       </section>
 
       <section className="pt-sec">
-        <h2 className="pt-t">How to get sales</h2>
-        <ol className="pt-steps">
-          {PLAYBOOK.map(([t, b]) => <li key={t}><div><strong>{t}.</strong><p>{b}</p></div></li>)}
-        </ol>
+        <div className="pe-codebar">
+          <span>Your code</span>
+          <strong className="pt-t" translate="no">{p.code}</strong>
+          <CopyButton text={p.code} />
+        </div>
       </section>
 
       <section className="pt-sec">
-        <h2 className="pt-t">Copy-ready messages</h2>
-        <div className="pt-tpl"><p className="pt-tpl-k">Comment reply</p><p>{COMMENT_TEMPLATE}</p><CopyButton text={COMMENT_TEMPLATE} /></div>
-        <div className="pt-tpl"><p className="pt-tpl-k">DM message</p><p>{dmTemplate(p.code)}</p><CopyButton text={dmTemplate(p.code)} /></div>
-        <p className="pt-hint">Change the wording so it sounds like you. Replies that look copy-pasted get hidden.</p>
-        <p className="pt-body">{creatorTip(p.code)}</p>
+        <h3 className="pe-h3">Total earnings</h3>
+        <p className="pe-small">Commission is 20% of every order made with your code. New orders are held for {HOLD_DAYS} days in case of returns, then they&apos;re ready to withdraw.</p>
+        <div className="pe-table">
+          <div className="pe-row pe-row-head"><span>By month</span><span>Total earnings <strong translate="no">{mix(e.earned)}</strong></span></div>
+          {e.months.length === 0 && <div className="pe-row pe-empty">No orders yet. Your first commission will show up here.</div>}
+          {e.months.map((m) => (
+            <div className="pe-row" key={m.month}><span>{monthName(m.month)} <em>{m.count} {m.count === 1 ? "order" : "orders"}</em></span><span translate="no">{mix(m.money)}</span></div>
+          ))}
+        </div>
       </section>
 
       <section className="pt-sec">
-        <h2 className="pt-t">The rules</h2>
-        <ul className="pt-terms">{RULES.map((r) => <li key={r}>{r}</li>)}</ul>
-        <p className="pt-hint">Full <Link href="/partners#terms">partner terms</Link>.</p>
+        <div className="pe-sum">
+          <div className="pe-line"><span>On hold ({HOLD_DAYS}-day return window)</span><span translate="no">{mix(e.pending)}</span></div>
+          <div className="pe-line"><span>Withdrawals</span><span translate="no">{mix(e.withdrawn)}</span></div>
+          <div className="pe-owe"><div><strong className="pt-t">We owe you</strong><span>Ready earnings minus withdrawals</span></div><b translate="no">{mix(e.owed)}</b></div>
+        </div>
       </section>
+
+      {e.payouts.length > 0 && (
+        <section className="pt-sec">
+          <h3 className="pe-h3">Withdrawals</h3>
+          <ul className="pt-orders">
+            {e.payouts.map((x) => <li key={x.id}><span>{day(x.created_at)}</span><span translate="no">{mix(x.amounts)}</span><strong>{x.status === "paid" ? "Paid" : "On its way"}</strong></li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="pt-sec pt-last">
-        <h2 className="pt-t">Your orders</h2>
-        {orders.length === 0 ? <p className="pt-body">No orders yet. Your first one will show up here.</p> : (
+        <h3 className="pe-h3">Orders</h3>
+        {e.orders.length === 0 ? <p className="pt-body">No orders yet. Head to your <Link href="/partners/toolkit">Toolkit</Link> for the method and copy-ready messages.</p> : (
           <ul className="pt-orders">
-            {orders.slice(0, 50).map((o) => (
+            {e.orders.slice(0, 50).map((o) => (
               <li key={o.order_number}><span>{day(o.created_at)}</span><span translate="no">{fmtMinor(o.amount_total, o.currency)}</span><strong translate="no">+{fmtMinor(o.affiliate_commission || 0, o.currency)}</strong></li>
             ))}
           </ul>

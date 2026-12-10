@@ -112,3 +112,12 @@ export async function sendConfirmation(form: FormData) {
   await db.from("orders").update({ confirmation_sent_at: new Date().toISOString() }).eq("payment_intent", pi);
   revalidatePath("/admin");
 }
+
+// Partner payout sent by PayPal: mark the request paid.
+export async function markPayoutPaid(form: FormData) {
+  await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/.test(id)) return;
+  await admin().from("partner_payouts").update({ status: "paid", paid_at: new Date().toISOString() }).eq("id", id).eq("status", "requested");
+  revalidatePath("/admin");
+}

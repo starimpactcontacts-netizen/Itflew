@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import SiteChrome from "@/components/SiteChrome";
+import StoreOnly from "@/components/StoreOnly";
 import ScrollReveal from "@/components/ScrollReveal";
 import SupportChat from "@/components/SupportChat";
 import { AccessibilityFab } from "@/components/Accessibility";
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <CartProvider>
-          <PublicOnly><Header /></PublicOnly>
+          <PublicOnly><StoreOnly><Header /></StoreOnly></PublicOnly>
           {children}
           <PublicOnly>
             <SiteChrome>

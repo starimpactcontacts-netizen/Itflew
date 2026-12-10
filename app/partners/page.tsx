@@ -1,73 +1,139 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import JoinForm from "@/components/partner/JoinForm";
+import { partnerSession } from "@/lib/partnerAuth";
+import { PLATFORMS } from "@/lib/platformIcons";
 
 export const metadata: Metadata = {
   title: "Partner Program",
-  description: "Become an It Flew! brand partner: earn 20% of every sale made with your code. Free to join in seconds, and your code gives everyone who uses it free shipping.",
+  description: "Become an It Flew! partner: earn 20% of every sale made with your code. Free to join in seconds, and your code gives everyone who uses it free shipping.",
   alternates: { canonical: "/partners" },
 };
+
+const I = (d: string) => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
+const ICON = {
+  pct: I("M19 5L5 19M7.5 9a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM16.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"),
+  truck: I("M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"),
+  tag: I("M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01"),
+  chart: I("M4 20V10M10 20V4M16 20v-7M22 20H2"),
+  chat: I("M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"),
+  wallet: I("M3 7h18v12H3zM3 7l2-3h12l2 3M16 13h2"),
+  shield: I("M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3zM9 12l2 2 4-4"),
+  user: I("M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"),
+  book: I("M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5zM4 19a2 2 0 012-2h13"),
+  dice: I("M4 4h16v16H4zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01"),
+};
+
+const INCLUDES: [keyof typeof ICON, string][] = [
+  ["pct", "20% of every order"], ["truck", "Free shipping for your audience"], ["tag", "Your own code"], ["chart", "Live earnings dashboard"],
+  ["chat", "Copy-ready messages"], ["wallet", "PayPal payouts"], ["shield", "Two-step login"], ["user", "No follower minimum"],
+];
+
+const MORE: [keyof typeof ICON, string, string][] = [
+  ["chart", "Earnings", "Every order and commission, by month, the moment it happens."],
+  ["book", "Toolkit", "The comment-section method that turns “how?!” into sales."],
+  ["wallet", "Payouts", "Request a withdrawal and we send it to your PayPal."],
+  ["dice", "Your code, your way", "Pick any free code, or tap Random. Change it every 10 days."],
+  ["truck", "Free shipping", "Your code gives everyone free shipping, so it's easy to say yes."],
+  ["shield", "Account safety", "Password plus an authenticator app, so your earnings stay yours."],
+];
+
+const FAQ: [string, string][] = [
+  ["What is the It Flew! Partner Program?", "A way to earn from sharing Fly Thread. You get your own code. When someone enters it at checkout, they get free shipping and you earn 20% of their order."],
+  ["Who can join?", "Anyone. It works best for creators who post magic, pranks or reaction videos, and for people who like to comment and help in comment sections. There's no follower minimum."],
+  ["How much do I earn?", "20% of what the customer pays, after any discount. Shipping is free on orders with your code, so it isn't included."],
+  ["When do I get paid?", "Commissions are held for 14 days in case of returns, then they're ready to withdraw. Once you're over the minimum, tap Request payout and we send it to your PayPal, usually within 7 days."],
+  ["Can I pick my own code?", "Yes. Choose any code that isn't taken, or tap Random until you like one. You can change it once every 10 days, and your sales stay with you."],
+  ["How do I get sales?", "Your Toolkit has the full method: find levitation and telekinesis videos where people are asking how it's done, answer them, and share your code. It also has copy-ready messages."],
+  ["Is my account safe?", "Your account is protected by your password, and you can add two-step login with an authenticator app in Settings."],
+];
 
 const TERMS = [
   "Commission is 20% of what the customer pays, after any discount. Shipping is free on orders with your code, so it isn't included.",
   "An order counts when the customer enters your code at checkout. Orders you place with your own code don't earn commission.",
-  "Commissions become ready to pay 14 days after the order and are paid monthly by PayPal. Refunded or returned orders don't earn commission: if one is refunded after you've been paid, that amount comes off your next payout.",
+  "Commissions are held for 14 days, then can be withdrawn by PayPal once you reach the minimum payout. Refunded or returned orders don't earn commission: if one is refunded after you've been paid, that amount comes off your next payout.",
   "You can change your code once every 10 days. The old code stops working when you change it; your sales and earnings stay with you.",
   "You must say you're a paid partner whenever you share your code (for example “I'm an It Flew! partner” or #ad).",
   "Be honest that it's a trick. No spam, fake accounts, fake reviews, pretending to be It Flew!, or ads bidding on the It Flew! name.",
   "We can pause a partner who breaks these terms and hold commissions from orders gained that way. We may change or end the program with notice by email.",
 ];
 
-export default function Partners() {
+export default async function Partners() {
+  const s = await partnerSession().catch(() => null);
+  const signedIn = !!s?.user && !s.needsMfa;
   return (
-    <main className="pt">
-      <section className="pt-hero">
-        <p className="pt-kicker">It Flew! Partner Program</p>
-        <h1 className="pt-t">Become a partner</h1>
-        <p className="pt-sub">Earn 20% of every sale made with your code. Your code gives everyone who uses it free shipping.</p>
-        <div className="pt-ctas">
-          <Link href="/partners/join" className="pt-btn light">Join in seconds</Link>
-          <Link href="/partners/login" className="pt-btn ghost">Partner log in</Link>
+    <main className="pt pl">
+      <section className="pl-hero">
+        <div className="pl-hero-in">
+          <h1 className="pt-t">Share the trick.<br />Earn 20%.</h1>
+          <p>It Flew! Partners get their own code. Everyone who uses it gets free shipping, and you earn 20% of every order.</p>
+          <p>Free to join, paid by PayPal, no follower minimum.</p>
         </div>
       </section>
 
-      <section className="pt-figs" aria-label="At a glance">
-        <div className="pt-fig"><b className="pt-t">20%</b><span>of every order</span></div>
-        <div className="pt-fig"><b className="pt-t">Free</b><span>shipping with your code</span></div>
-        <div className="pt-fig"><b className="pt-t">Monthly</b><span>payouts by PayPal</span></div>
+      <div className="pl-card" id="join">
+        {signedIn ? (
+          <div className="pt-form">
+            <h2 className="pt-t pl-card-t">You&apos;re signed in.</h2>
+            <Link href="/partners/dashboard" className="pt-btn dark">Go to your dashboard</Link>
+          </div>
+        ) : (
+          <>
+            <h2 className="pt-t pl-card-t">Creators, join now.</h2>
+            <JoinForm />
+          </>
+        )}
+      </div>
+
+      <section className="pl-band">
+        <h2 className="pt-t">Every partner gets</h2>
+        <ul className="pl-inc">
+          {INCLUDES.map(([i, t]) => <li key={t}><span className="pl-ic">{ICON[i]}</span>{t}</li>)}
+        </ul>
       </section>
 
-      <section className="pt-sec">
-        <h2 className="pt-t">Who it&apos;s for</h2>
-        <div className="pt-who">
-          <div>
-            <h3 className="pt-t">Creators</h3>
-            <p>You post magic, pranks, reactions or “how is this possible” videos. Film the trick and put your code in your bio.</p>
-          </div>
-          <div>
-            <h3 className="pt-t">Commenters &amp; helpers</h3>
-            <p>You&apos;re the one in the comments explaining how things work. Levitation videos are full of people asking how it&apos;s done, and you&apos;ll have the answer.</p>
-          </div>
+      <section className="pl-split">
+        <div>
+          <h2 className="pt-t">One trick. Thousands of “how?!” comments.</h2>
+          <p>Levitation videos pull in thousands of people asking how it&apos;s done. With Fly Thread, you have the answer, and your code gives them free shipping when they want to try it themselves.</p>
         </div>
-        <p className="pt-note">No follower minimum. Free to join.</p>
+        <div className="pl-shot">
+          <Image src="/videos/tutorial-poster.webp" alt="A can floating up into a hand with Fly Thread" width={1080} height={1080} sizes="(min-width: 900px) 420px, 88vw" />
+        </div>
       </section>
 
-      <section className="pt-sec">
-        <h2 className="pt-t">How it works</h2>
-        <ol className="pt-steps">
-          <li><div><strong>Join and pick your code.</strong><p>Name, email, password, done. Choose your code or tap Random.</p></div></li>
-          <li><div><strong>Share it.</strong><p>Your dashboard has a step-by-step method and copy-ready messages.</p></div></li>
-          <li><div><strong>Get paid.</strong><p>They enter your code at checkout for free shipping. You earn 20% of the order, paid monthly by PayPal.</p></div></li>
-        </ol>
+      <section className="pl-plat">
+        <ul>
+          {PLATFORMS.map(([n, d]) => (
+            <li key={n} title={n}><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" role="img" aria-label={n}><path d={d} /></svg></li>
+          ))}
+        </ul>
+        <p className="pl-plus">+ anywhere people ask “how?!”</p>
+        <h2 className="pt-t">Share it anywhere.</h2>
+        <p>TikTok, Instagram, YouTube, Snapchat, X, Facebook, Reddit, Discord, or a group chat. Your code works wherever you post it.</p>
       </section>
 
-      <section className="pt-sec" id="terms">
-        <h2 className="pt-t">Partner terms</h2>
-        <ul className="pt-terms">{TERMS.map((t) => <li key={t}>{t}</li>)}</ul>
+      <section className="pl-more">
+        <h2 className="pt-t">More than a code.</h2>
+        <div className="pl-grid">
+          {MORE.map(([i, t, b]) => <div key={t}><span className="pl-ic">{ICON[i]}</span><div><strong>{t}</strong><p>{b}</p></div></div>)}
+        </div>
+        <Link href="#join" className="pt-btn dark pl-cta">Get started</Link>
+      </section>
+
+      <section className="pl-faq">
+        <h2 className="pt-t">Frequently asked questions</h2>
+        {FAQ.map(([q, a]) => (
+          <details key={q}><summary>{q}<i aria-hidden /></summary><p>{a}</p></details>
+        ))}
+        <h2 className="pt-t" id="terms">Partner terms</h2>
+        <ul className="pl-terms">{TERMS.map((t) => <li key={t}>{t}</li>)}</ul>
       </section>
 
       <section className="pt-final">
         <h2 className="pt-t">Start earning today</h2>
-        <Link href="/partners/join" className="pt-btn dark">Become a partner</Link>
+        <Link href="#join" className="pt-btn dark">Get started</Link>
       </section>
     </main>
   );
