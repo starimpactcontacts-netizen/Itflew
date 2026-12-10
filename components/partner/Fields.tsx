@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 
 export function Field({ label, ...p }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return <label className="tk-field"><input placeholder=" " {...p} /><span>{label}</span></label>;
@@ -21,3 +21,13 @@ export function OtpField({ autoFocus = false }: { autoFocus?: boolean }) {
 }
 
 export const Msg = ({ s }: { s: { ok?: boolean; message?: string } | null }) => (s?.message ? <p className={s.ok ? "pt-ok" : "pt-err"} role="status">{s.message}</p> : null);
+
+// Submits a server action without React's automatic form reset, so a typo never wipes what was typed.
+export function KeepForm({ action, className = "pt-form", children }: { action: (fd: FormData) => void; className?: string; children: React.ReactNode }) {
+  const [, start] = useTransition();
+  return (
+    <form className={className} onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); start(() => action(fd)); }}>
+      {children}
+    </form>
+  );
+}
