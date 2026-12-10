@@ -177,7 +177,7 @@ export default async function AdminPage() {
             return (
               <li key={a.code}>
                 <p className="ad-msg-top"><strong>{a.name} · {a.code}{a.status !== "active" ? " (paused)" : ""}</strong><span>Joined {day(a.created_at)}</span></p>
-                <p className="ad-msg">{s.count} orders · commission {moneyMix(s.owed)}{"\n"}Pay to PayPal: {a.payout}{"\n"}<a href={`mailto:${a.email}`}>{a.email}</a>{a.handle ? ` · ${a.handle}` : ""}</p>
+                <p className="ad-msg">{s.count} orders · commission {moneyMix(s.owed)}{"\n"}Pay to PayPal: {a.payout || "not set yet"}{"\n"}<a href={`mailto:${a.email}`}>{a.email}</a>{a.handle ? ` · ${a.handle}` : ""}</p>
               </li>
             );
           })}

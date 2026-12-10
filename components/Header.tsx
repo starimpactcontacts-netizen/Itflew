@@ -9,7 +9,7 @@ import TrackPanel from "./TrackPanel";
 import { useWishlist } from "@/lib/wishlist";
 
 const MAIN: [string, string][] = [["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"]];
-const SUB: [string, string][] = [["How it works", "/#how"], ["Our story", "/about"], ["Join the list", "/#list"]];
+const SUB: [string, string][] = [["How it works", "/#how"], ["Our story", "/about"], ["Join the list", "/#list"], ["Become a partner", "/partners"]];
 const UTIL: [string, string][] = [["Track order", "/track"], ["Customer service", "/contact"], ["Shipping & returns", "/shipping-returns"]];
 
 export default function Header() {

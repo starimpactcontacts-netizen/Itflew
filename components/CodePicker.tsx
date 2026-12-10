@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { checkCode } from "@/app/actions/affiliate";
+import { checkCode } from "@/app/actions/partner";
 import { cleanCode, codeFormatProblem, randomCode } from "@/lib/partnerCode";
 
 type Status = { ok: boolean; message: string } | null;
 
 // Code input with a live "available / taken" check and a dice button that finds a free random code.
-export default function CodePicker({ label = "Your partner code", initial = "", token, random = false, onChange }: { label?: string; initial?: string; token?: string; random?: boolean; onChange?: (ok: boolean) => void }) {
+export default function CodePicker({ label = "Your partner code", initial = "", random = false, onChange }: { label?: string; initial?: string; random?: boolean; onChange?: (ok: boolean) => void }) {
   const [code, setCode] = useState(initial);
   const [status, setStatus] = useState<Status>(null);
   const [rolling, setRolling] = useState(false);
@@ -17,7 +17,7 @@ export default function CodePicker({ label = "Your partner code", initial = "", 
     const n = ++seq.current;
     const f = codeFormatProblem(c);
     if (f) { setStatus(c ? { ok: false, message: f } : null); onChange?.(false); return false; }
-    const r = await checkCode(c, token);
+    const r = await checkCode(c);
     if (n !== seq.current) return false;
     setStatus(r);
     onChange?.(r.ok);
