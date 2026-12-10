@@ -4,6 +4,7 @@ import CopyButton from "@/components/CopyButton";
 import CodeChange from "@/components/partner/CodeChange";
 import { requirePartner } from "@/lib/partnerAuth";
 import { CODE_CHANGE_DAYS } from "@/lib/partnerCode";
+import { refLink, refLinkShort } from "@/lib/affiliate";
 import { COMMENT_TEMPLATE, PLAYBOOK, RULES, creatorTip, dmTemplate } from "@/lib/affiliatePlaybook";
 
 export const metadata: Metadata = { title: "Partner toolkit", robots: { index: false, follow: false } };
@@ -20,6 +21,14 @@ export default async function Toolkit() {
           <p className="pt-t pt-code-big" translate="no">{p.code}</p>
           <CopyButton text={p.code} label="Copy code" />
           <p className="pt-code-sub">Free shipping for them. 20% of the order for you.</p>
+        </div>
+        <div className="pt-link">
+          <div>
+            <p className="pt-kicker">Your link</p>
+            <p className="pt-link-url" translate="no">{refLinkShort(p.code)}</p>
+            <p className="pt-hint">Put it in your bio. Anyone who taps it gets your code applied automatically, with free shipping, for 30 days.</p>
+          </div>
+          <CopyButton text={refLink(p.code)} label="Copy link" />
         </div>
         <details className="pt-more">
           <summary>Change your code</summary>

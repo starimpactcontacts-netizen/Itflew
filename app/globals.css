@@ -2284,3 +2284,12 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { .pt-skel i { animation: none; } }
 .pt-payhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .pt-paypal { height: 26px; width: auto; flex: none; }
+
+/* Partner link: arrival note on the product page, and the link card in the toolkit */
+.dr-ref { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 6px 12px; border-radius: 980px; background: #f2f2f2; font-size: 13px; color: #111; }
+.dr-ref span { font-weight: 600; letter-spacing: .02em; }
+.pt-link { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 18px 18px 18px 22px; background: var(--soft); border-radius: 18px; }
+.pt-link > div { flex: 1; min-width: 0; }
+.pt-link .pt-kicker { margin: 0 0 2px; }
+.pt-link-url { margin: 0; font-size: clamp(18px, 5.4vw, 24px); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); word-break: break-all; }
+.pt-link .pt-hint { margin: 6px 0 0; font-size: 13px; }

@@ -11,7 +11,7 @@ export const COMMENT_TEMPLATE = "It's not real telekinesis 👀 I know exactly h
 export const dmTemplate = (code: string) =>
   `Hey! It's a trick called Fly Thread Pro, a small rig with a motorised reel that pulls the can up. Anyone can do it after a few minutes of practice. The tutorial is on itflew.com, and if you get one, use my code ${code} at checkout for free shipping (I'm an It Flew! partner, so I earn a commission if you order)`;
 
-export const creatorTip = (code: string) => `Creators: film yourself doing the trick and put “Code ${code} for free shipping at itflew.com” in your bio. Reaction and prank videos work well.`;
+export const creatorTip = (code: string) => `Creators: film yourself doing the trick and put “itflew.com/${code.toLowerCase()} for free shipping” in your bio. Reaction and prank videos work well.`;
 
 export const RULES: string[] = [
   "Always say you're a paid partner when you share your code, for example “I'm an It Flew! partner” or #ad. The law in the US, UK and EU requires it.",

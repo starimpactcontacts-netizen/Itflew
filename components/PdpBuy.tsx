@@ -8,7 +8,7 @@ import { useCart } from "./CartProvider";
 import { useDelivery } from "./useDelivery";
 import { CATALOG } from "@/lib/products";
 import { fmt, shipPrice, unitPrice } from "@/lib/currency";
-import { useReferral } from "@/lib/useReferral";
+import { useReferralCode } from "@/lib/useReferral";
 import { useCurrency } from "@/lib/useCurrency";
 
 const MORE =
@@ -57,7 +57,8 @@ export default function PdpBuy({
   const product = CATALOG[slug];
   const { add } = useCart();
   const cur = useCurrency();
-  const free = useReferral();
+  const refCode = useReferralCode();
+  const free = !!refCode;
   const [qty, setQty] = useState(1);
   const [pick, setPick] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -99,6 +100,7 @@ export default function PdpBuy({
         <a href="#reviews" className="dr-rating"><Stars value={rating.avg} size={15} /><span>({rating.count})</span></a>
       )}
       <p className="dr-price" translate="no">{fmt(unitPrice(product.slug, cur), cur)}</p>
+      {refCode && <p className="dr-ref"><span translate="no">{refCode}</span> sent you · Free shipping applied</p>}
 
       <div className="dr-opts">
         <button className="dr-link" onClick={() => setPick(!pick)} aria-expanded={pick}>

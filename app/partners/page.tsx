@@ -26,7 +26,7 @@ const ICON = {
 };
 
 const INCLUDES: [keyof typeof ICON, string][] = [
-  ["pct", "20% of every order"], ["truck", "Free shipping for your audience"], ["tag", "Your own code"], ["chart", "Live earnings dashboard"],
+  ["pct", "20% of every order"], ["truck", "Free shipping for your audience"], ["tag", "Your own link"], ["chart", "Live earnings dashboard"],
   ["chat", "Copy-ready messages"], ["wallet", "PayPal payouts"], ["shield", "Two-step login"], ["user", "No follower minimum"],
 ];
 
@@ -34,7 +34,7 @@ const MORE: [keyof typeof ICON, string, string][] = [
   ["chart", "Earnings", "Every order and commission, by month, the moment it happens."],
   ["book", "Toolkit", "The comment-section method that turns “how?!” into sales."],
   ["wallet", "Payouts", "Request a withdrawal and we send it to your PayPal."],
-  ["dice", "Your code, your way", "Pick any free code, or tap Random. Change it every 10 days."],
+  ["dice", "Your code, your link", "Pick any free code, or tap Random, and it becomes your own link: itflew.com/yourcode. Change it every 10 days."],
   ["truck", "Free shipping", "Your code gives free standard shipping and money off express, so it's easy to say yes."],
   ["shield", "Account safety", "Password plus an authenticator app, so your earnings stay yours."],
 ];
@@ -47,7 +47,7 @@ const SPECS: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["What is the It Flew! Partner Program?", "A way to earn from sharing It Flew! tricks. You get your own code. When someone enters it at checkout, they get free shipping and you earn 20% of their order."],
+  ["What is the It Flew! Partner Program?", "A way to earn from sharing It Flew! tricks. You get your own code and your own link, like itflew.com/yourname. When someone uses either, they get free shipping and you earn 20% of their order."],
   ["Who can join?", "Anyone. It works best for creators who post magic, pranks or reaction videos, and for people who like to comment and help in comment sections. There's no follower minimum."],
   ["How much do I earn?", "20% of what the customer pays for the products, after any discount. Shipping isn't included, even when they pick express."],
   ["When do I get paid?", "Commissions are held for 14 days in case of returns, then they're ready to withdraw. Once you're over the minimum, tap Request payout and we send it to your PayPal, usually within 7 days."],
@@ -58,9 +58,9 @@ const FAQ: [string, string][] = [
 
 const TERMS = [
   "Commission is 20% of what the customer pays for the products, after any discount. Shipping isn't included. Your code makes standard shipping free and takes the standard fee off express.",
-  "An order counts when the customer enters your code at checkout. Orders you place with your own code don't earn commission.",
+  "An order counts when the customer enters your code at checkout, or orders within 30 days of opening your link (the last partner link they opened counts). Orders you place yourself don't earn commission.",
   "Commissions are held for 14 days, then can be withdrawn by PayPal once you reach the minimum payout. Refunded or returned orders don't earn commission: if one is refunded after you've been paid, that amount comes off your next payout.",
-  "You can change your code once every 10 days. The old code stops working when you change it; your sales and earnings stay with you.",
+  "You can change your code once every 10 days. Your link changes with it, and the old code and link stop working; your sales and earnings stay with you.",
   "You must say you're a paid partner whenever you share your code (for example “I'm an It Flew! partner” or #ad).",
   "Be honest that it's a trick. No spam, fake accounts, fake reviews, pretending to be It Flew!, or ads bidding on the It Flew! name.",
   "We can pause a partner who breaks these terms and hold commissions from orders gained that way. We may change or end the program with notice by email.",
@@ -73,7 +73,7 @@ export default async function Partners() {
     <main className="pt pl">
       <section className="pl-hero">
         <h1 className="pt-t">Share the trick.<br />Earn 20%.</h1>
-        <p>Get your own code. Everyone who uses it gets free shipping, and you earn 20% of every order.</p>
+        <p>Get your own code and link. Everyone who uses it gets free shipping, and you earn 20% of every order.</p>
       </section>
 
       <div className="pl-card" id="join">
