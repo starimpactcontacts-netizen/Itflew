@@ -2276,3 +2276,11 @@ font[style] { background: none !important; box-shadow: none !important; }
   .pl-hero { padding-top: 96px; }
   .ph { padding: 0 max(20px, calc((100vw - 980px) / 2)); }
 }
+
+/* Partner tab loading placeholder */
+.pt-skel { display: grid; gap: 14px; }
+.pt-skel i { display: block; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #f0f0f2 0%, #f7f7f8 50%, #f0f0f2 100%); background-size: 200% 100%; animation: pt-shimmer 1.2s ease-in-out infinite; }
+@keyframes pt-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .pt-skel i { animation: none; } }
+.pt-payhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pt-paypal { height: 26px; width: auto; flex: none; }

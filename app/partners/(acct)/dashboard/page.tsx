@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PartnerTop from "../PartnerTop";
 import CopyButton from "@/components/CopyButton";
 import PayoutButton from "@/components/partner/PayoutButton";
 import { requirePartner } from "@/lib/partnerAuth";
@@ -27,8 +26,7 @@ export default async function Earnings() {
   else note = <>Your balance is ready. We pay by PayPal to {p.payout}.</>;
 
   return (
-    <main className="pt">
-      <PartnerTop name={p.name} tab="earnings" />
+    <>
 
       <section className="pt-sec">
         <div className="pe-head">
@@ -88,6 +86,6 @@ export default async function Earnings() {
           </ul>
         )}
       </section>
-    </main>
+    </>
   );
 }

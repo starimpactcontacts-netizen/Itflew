@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PartnerTop from "../PartnerTop";
 import CopyButton from "@/components/CopyButton";
 import CodeChange from "@/components/partner/CodeChange";
 import { requirePartner } from "@/lib/partnerAuth";
@@ -14,8 +13,7 @@ export default async function Toolkit() {
   const nextAt = p.code_changed_at ? new Date(p.code_changed_at).getTime() + CODE_CHANGE_DAYS * 86400000 : 0;
   const nextChange = nextAt > Date.now() ? new Date(nextAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : null;
   return (
-    <main className="pt">
-      <PartnerTop name={p.name} tab="toolkit" />
+    <>
       <section className="pt-sec">
         <div className="pt-code">
           <p className="pt-kicker">Your code</p>
@@ -49,6 +47,6 @@ export default async function Toolkit() {
         <ul className="pt-terms">{RULES.map((r) => <li key={r}>{r}</li>)}</ul>
         <p className="pt-hint">Full <Link href="/partners#terms">partner terms</Link>.</p>
       </section>
-    </main>
+    </>
   );
 }
