@@ -3,6 +3,7 @@
 import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { createClient as createPlain } from "@supabase/supabase-js";
 import { admin } from "@/lib/supabase/admin";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
@@ -15,7 +16,7 @@ import { partnerEarnings } from "@/lib/partnerEarnings";
 import { fmtMinor } from "@/lib/currency";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 
-export type FormState = { ok?: boolean; message?: string; step?: "2fa" } | null;
+export type FormState = { ok?: boolean; message?: string; step?: "2fa"; go?: string } | null;
 export type TotpSetup = { factorId: string; qr: string; secret: string } | { error: string };
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -74,8 +75,9 @@ export async function signUp(_: FormState, fd: FormData): Promise<FormState> {
   }
   const { sb } = await partnerSession();
   await sb.auth.signInWithPassword({ email, password });
-  try { await sendEmail(email, partnerWelcomeEmail({ first: name.split(" ")[0], code })); } catch (e) { console.error("partner welcome email", e); }
-  redirect("/partners/dashboard");
+  // welcome email goes out after the response, so joining isn't held up by it
+  after(async () => { try { await sendEmail(email, partnerWelcomeEmail({ first: name.split(" ")[0], code })); } catch (e) { console.error("partner welcome email", e); } });
+  return { ok: true, go: "/partners/dashboard" }; // the browser does a full page load (see useGo)
 }
 
 export async function logIn(_: FormState, fd: FormData): Promise<FormState> {
@@ -87,7 +89,7 @@ export async function logIn(_: FormState, fd: FormData): Promise<FormState> {
   if (error) return { message: /rate|too many/i.test(error.message) ? "Too many attempts. Wait a few minutes and try again." : "Wrong email or password." };
   const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") return { step: "2fa" };
-  redirect("/partners/dashboard");
+  return { ok: true, go: "/partners/dashboard" }; // the browser does a full page load (see useGo)
 }
 
 async function verifyTotp(code: string) {
@@ -103,7 +105,7 @@ export async function logIn2fa(_: FormState, fd: FormData): Promise<FormState> {
   const code = otp(fd.get("otp"));
   if (code.length !== 6) return { step: "2fa", message: "Enter the 6-digit code from your authenticator app." };
   if (!(await verifyTotp(code))) return { step: "2fa", message: "That code didn't work. Codes change every 30 seconds, so try the newest one." };
-  redirect("/partners/dashboard");
+  return { ok: true, go: "/partners/dashboard" }; // the browser does a full page load (see useGo)
 }
 
 export async function logOut() {
@@ -148,7 +150,7 @@ export async function resetPassword(_: FormState, fd: FormData): Promise<FormSta
   }
   const { error } = await sb.auth.updateUser({ password });
   if (error) return { message: /different|same/i.test(error.message) ? "Pick a password you haven't used here before." : "Couldn't save your password. Try again." };
-  redirect("/partners/dashboard");
+  return { ok: true, go: "/partners/dashboard" }; // the browser does a full page load (see useGo)
 }
 
 // ---------- Settings ----------

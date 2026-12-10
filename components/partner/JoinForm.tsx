@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { signUp, type FormState } from "@/app/actions/partner";
 import CodePicker from "../CodePicker";
-import { Field, KeepForm, Msg, PasswordField } from "./Fields";
+import { Field, KeepForm, Msg, PasswordField, useGo } from "./Fields";
 
 export default function JoinForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(signUp, null);
+  const going = useGo(state);
   return (
     <KeepForm action={action}>
       <Field label="Your name" name="name" required maxLength={80} autoComplete="name" />
@@ -20,7 +21,7 @@ export default function JoinForm() {
       <input name="website" tabIndex={-1} autoComplete="off" className="pt-hp" aria-hidden />
       <label className="pt-check"><input type="checkbox" name="agree" required /><span>I agree to the <Link href="/partners#terms">partner terms</Link> and will say I&apos;m a paid partner when I share my code.</span></label>
       <Msg s={state} />
-      <button className="pt-btn dark" disabled={pending}>{pending ? "Creating your account…" : "Join now"}</button>
+      <button className="pt-btn dark" disabled={pending || going}>{going ? "Opening your dashboard…" : pending ? "Creating your account…" : "Join now"}</button>
       <p className="pt-alt">Already a partner? <Link href="/partners/login">Log in</Link></p>
     </KeepForm>
   );

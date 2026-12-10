@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 
 export function Field({ label, ...p }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return <label className="tk-field"><input placeholder=" " {...p} /><span>{label}</span></label>;
@@ -18,6 +18,14 @@ export function PasswordField({ label = "Password", name = "password", autoCompl
 
 export function OtpField({ autoFocus = false }: { autoFocus?: boolean }) {
   return <label className="tk-field pt-otp"><input name="otp" inputMode="numeric" pattern="[0-9 ]*" maxLength={7} autoComplete="one-time-code" placeholder=" " required autoFocus={autoFocus} /><span>6-digit code</span></label>;
+}
+
+// After sign-up / log-in the server says where to go; a full page load can't get stuck the way an in-app jump can.
+export function useGo(s: { go?: string } | null) {
+  useEffect(() => {
+    if (s?.go) window.location.assign(s.go);
+  }, [s]);
+  return !!s?.go;
 }
 
 export const Msg = ({ s }: { s: { ok?: boolean; message?: string } | null }) => (s?.message ? <p className={s.ok ? "pt-ok" : "pt-err"} role="status">{s.message}</p> : null);
