@@ -2106,6 +2106,7 @@ font[style] { background: none !important; box-shadow: none !important; }
 .pt-sec { max-width: 760px; margin: 0 auto; padding: 44px 24px 0; }
 .pt-sec h2 { margin: 0 0 14px; font-size: 28px; }
 .pt-last { padding-bottom: 88px; }
+.pt-hint + .pt-body { margin-top: 20px; }
 .pt-body { margin: 0; font-size: 17px; line-height: 1.47; color: var(--ink); }
 .pt-note { margin: 14px 0 0; font-size: 14px; color: var(--ink2); }
 .pt-final { text-align: center; padding: 96px 24px 104px; }
@@ -2126,10 +2127,10 @@ font[style] { background: none !important; box-shadow: none !important; }
 /* toolkit */
 .pt-code { background: #000; color: #f5f5f7; border-radius: 22px; padding: 34px 20px; text-align: center; }
 .pt-code .pt-kicker { color: #a1a1a6; }
-.pt-code-big { margin: 0 0 20px; font-size: clamp(38px, 11.5vw, 60px); letter-spacing: .03em; overflow-wrap: anywhere; }
+.pt-code-big { margin: 0 0 20px; font-size: clamp(26px, 8.5vw, 56px); letter-spacing: .02em; word-break: break-all; }
 .pt .pt-code .af-copy { background: #fff; color: var(--ink); height: 44px; padding: 0 24px; font-size: 17px; }
 .pt-code-sub { margin: 18px 0 0; font-size: 15px; color: #a1a1a6; }
-.pt-more { margin-top: 16px; }
+.pt-more { margin-top: 20px; }
 .pt-more summary { cursor: pointer; font-size: 17px; color: var(--ink); list-style: none; }
 .pt-more summary::after { content: " ›"; color: var(--ink2); }
 .pt-more summary::-webkit-details-marker { display: none; }
@@ -2221,7 +2222,7 @@ font[style] { background: none !important; box-shadow: none !important; }
 .pe-note p { margin: 4px 0 0; font-size: 15px; line-height: 1.47; color: var(--ink2); }
 .pe-codebar { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 20px; background: var(--soft); border-radius: 18px; }
 .pe-codebar span { font-size: 13px; color: var(--ink2); }
-.pe-codebar strong { flex: 1; font-size: 22px; letter-spacing: .04em; overflow-wrap: anywhere; }
+.pe-codebar strong { flex: 1; min-width: 0; font-size: clamp(16px, 4.8vw, 22px); letter-spacing: .02em; word-break: break-all; }
 .pe-h3 { margin: 0 0 6px; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
 .pe-small { margin: 0 0 16px; font-size: 15px; line-height: 1.47; color: var(--ink2); }
 .pe-table { background: var(--soft); border-radius: 18px; overflow: hidden; }
