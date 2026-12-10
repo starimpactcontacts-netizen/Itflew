@@ -2,20 +2,18 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
-import { StepImage } from "./StepCard";
+import { StepImage, STEP_COUNT } from "./StepCard";
 
-// Cards shown: the comic panel, step 1 and step 2. The setup, step 3 and step 5 drawings show a can, which Fly Thread Mini isn't made for.
-const SHOW = [0, 2, 3];
-const STEP_COUNT = SHOW.length;
+const SHOW = Array.from({ length: STEP_COUNT }, (_, i) => i);
 
 const CAPTIONS = [
   "The look on their face when it flies.",
   "A tiny reel hides at your collar and feeds out a thread no one can see.",
   "Clip the reel inside your shirt, where no one will see it.",
   "Pinch the bead and draw the invisible thread out to arm's length.",
-  "Clip the thread's attacher onto a ring, a card or a bill as you set it down.",
+  "Clip the thread's attacher onto a card as you set it down. Bills and rings work too.",
   "Step back with open hands, keeping the thread gently taut.",
-  "Raise your hands slowly and it flies to you. Let go and the reel winds the thread away.",
+  "Raise your hands slowly and the card flies to you. Let go and the reel winds the thread away.",
 ];
 
 // Looping 3-up carousel: one card in front, one peeking left, one right — always.
@@ -94,7 +92,7 @@ export default function Tutorial() {
           })}
         </div>
         <p className="sr-only" aria-live="polite">
-          {SHOW[active] === 0 ? "It Flew!" : `Step ${SHOW[active] - 1}: ${CAPTIONS[SHOW[active]]}`}
+          {SHOW[active] === 0 ? "It Flew!" : `${SHOW[active] === 1 ? "The Setup" : `Step ${SHOW[active] - 1}`}: ${CAPTIONS[SHOW[active]]}`}
         </p>
         <div className="tut-arrows">
           <button aria-label="Previous step" onClick={() => go(-1)}>

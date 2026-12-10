@@ -1,15 +1,16 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ShipPrice } from "./Price";
+import { StepImage } from "./StepCard";
 import { ITR } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
 const STEPS = [
   ["Clip", "Clip the reel inside your shirt, where no one will see it."],
   ["Draw", "Pinch the bead and draw the invisible thread out to arm's length."],
-  ["Hook", "Clip the thread's attacher onto a ring, a card or a bill as you set it down."],
+  ["Hook", "Clip the thread's attacher onto a card as you set it down. Bills and rings work too."],
   ["Set", "Step back with open hands, keeping the thread gently taut."],
-  ["Lift", "Raise your hands slowly and it flies to you. Let go and the reel winds the thread away."],
+  ["Lift", "Raise your hands slowly and the card flies to you. Let go and the reel winds the thread away."],
 ];
 
 const SPECS = [
@@ -113,9 +114,10 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
 
       <section id="tutorial" className="ps-tut">
         <h2 className="ps-h2">Learn it in a minute</h2>
-        <ol className="ps-steps ps-steps-text">
+        <ol className="ps-steps">
           {STEPS.map(([t, d], i) => (
             <li key={t}>
+              <div className="ps-step-img"><StepImage i={i + 2} white /></div>
               <div className="ps-step-copy">
                 <h3>{i + 1}. {t}</h3>
                 <p>{d}</p>
