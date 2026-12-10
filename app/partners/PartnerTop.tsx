@@ -6,7 +6,7 @@ export default function PartnerTop({ name, tab }: { name: string; tab: (typeof T
   return (
     <div className="pt-bar">
       <p className="pt-kicker">Partner account</p>
-      <h1 className="pt-t">Hi, {name.split(" ")[0]}</h1>
+      <h1 className="pt-t">Hi, {name.split(" ")[0]}.</h1>
       <nav className="pt-tabs">
         {TABS.map(([k, l, h]) => <Link key={k} href={h} className={tab === k ? "on" : ""}>{l}</Link>)}
       </nav>

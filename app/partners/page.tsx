@@ -39,6 +39,13 @@ const MORE: [keyof typeof ICON, string, string][] = [
   ["shield", "Account safety", "Password plus an authenticator app, so your earnings stay yours."],
 ];
 
+const SPECS: [string, string][] = [
+  ["20%", "Of every order made with your code"],
+  ["Free", "Shipping for everyone who uses it"],
+  ["14 days", "Until earnings are ready to withdraw"],
+  ["0", "Followers needed to join"],
+];
+
 const FAQ: [string, string][] = [
   ["What is the It Flew! Partner Program?", "A way to earn from sharing Fly Thread. You get your own code. When someone enters it at checkout, they get free shipping and you earn 20% of their order."],
   ["Who can join?", "Anyone. It works best for creators who post magic, pranks or reaction videos, and for people who like to comment and help in comment sections. There's no follower minimum."],
@@ -65,11 +72,8 @@ export default async function Partners() {
   return (
     <main className="pt pl">
       <section className="pl-hero">
-        <div className="pl-hero-in">
-          <h1 className="pt-t">Share the trick.<br />Earn 20%.</h1>
-          <p>It Flew! Partners get their own code. Everyone who uses it gets free shipping, and you earn 20% of every order.</p>
-          <p>Free to join, paid by PayPal, no follower minimum.</p>
-        </div>
+        <h1 className="pt-t">Share the trick.<br />Earn 20%.</h1>
+        <p>Get your own code. Everyone who uses it gets free shipping, and you earn 20% of every order.</p>
       </section>
 
       <div className="pl-card" id="join">
@@ -81,59 +85,70 @@ export default async function Partners() {
         ) : (
           <>
             <h2 className="pt-t pl-card-t">Creators, join now.</h2>
+            <p className="pl-card-s">Free. Takes a minute. No follower minimum.</p>
             <JoinForm />
           </>
         )}
       </div>
 
+      <section className="pl-specs">
+        <h2 className="pt-t">The numbers.</h2>
+        <dl>
+          {SPECS.map(([n, l]) => <div key={l}><dt>{n}</dt><dd>{l}</dd></div>)}
+        </dl>
+      </section>
+
       <section className="pl-band">
-        <h2 className="pt-t">Every partner gets</h2>
+        <h2 className="pt-t">Every partner gets.</h2>
         <ul className="pl-inc">
           {INCLUDES.map(([i, t]) => <li key={t}><span className="pl-ic">{ICON[i]}</span>{t}</li>)}
         </ul>
       </section>
 
       <section className="pl-split">
-        <div>
-          <h2 className="pt-t">One trick. Thousands of “how?!” comments.</h2>
-          <p>Levitation videos pull in thousands of people asking how it&apos;s done. With Fly Thread, you have the answer, and your code gives them free shipping when they want to try it themselves.</p>
+        <h2 className="pt-t">One trick.<br />Thousands of “how?!”</h2>
+        <p>Levitation videos fill up with people asking how it&apos;s done. With Fly Thread, you have the answer, and your code gets them free shipping.</p>
+        <div className="pl-btns">
+          <Link href="#join" className="pt-pill">Join now</Link>
+          <Link href="/products/fly-thread" className="pt-pill line">See Fly Thread</Link>
         </div>
         <div className="pl-shot">
-          <Image src="/videos/tutorial-poster.webp" alt="A can floating up into a hand with Fly Thread" width={1080} height={1080} sizes="(min-width: 900px) 420px, 88vw" />
+          <Image src="/videos/tutorial-poster.webp" alt="A can floating up into a hand with Fly Thread" width={1080} height={1080} sizes="(min-width: 900px) 520px, 88vw" />
         </div>
       </section>
 
       <section className="pl-plat">
+        <h2 className="pt-t">Share it anywhere.</h2>
+        <p>Your code works wherever people ask “how?!”</p>
         <ul>
           {PLATFORMS.map(([n, d]) => (
-            <li key={n} title={n}><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" role="img" aria-label={n}><path d={d} /></svg></li>
+            <li key={n} title={n}><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" role="img" aria-label={n}><path d={d} /></svg></li>
           ))}
         </ul>
-        <p className="pl-plus">+ anywhere people ask “how?!”</p>
-        <h2 className="pt-t">Share it anywhere.</h2>
-        <p>TikTok, Instagram, YouTube, Snapchat, X, Facebook, Reddit, Discord, or a group chat. Your code works wherever you post it.</p>
+        <p className="pl-plus">+ group chats, forums and more</p>
       </section>
 
       <section className="pl-more">
         <h2 className="pt-t">More than a code.</h2>
         <div className="pl-grid">
-          {MORE.map(([i, t, b]) => <div key={t}><span className="pl-ic">{ICON[i]}</span><div><strong>{t}</strong><p>{b}</p></div></div>)}
+          {MORE.map(([i, t, b]) => <div key={t}><span className="pl-ic">{ICON[i]}</span><strong>{t}</strong><p>{b}</p></div>)}
         </div>
-        <Link href="#join" className="pt-btn dark pl-cta">Get started</Link>
+        <Link href="#join" className="pt-pill pl-cta">Get started</Link>
       </section>
 
       <section className="pl-faq">
-        <h2 className="pt-t">Frequently asked questions</h2>
+        <h2 className="pt-t">Questions? Answers.</h2>
         {FAQ.map(([q, a]) => (
           <details key={q}><summary>{q}<i aria-hidden /></summary><p>{a}</p></details>
         ))}
-        <h2 className="pt-t" id="terms">Partner terms</h2>
+        <h2 className="pt-t" id="terms">Partner terms.</h2>
         <ul className="pl-terms">{TERMS.map((t) => <li key={t}>{t}</li>)}</ul>
       </section>
 
       <section className="pt-final">
-        <h2 className="pt-t">Start earning today</h2>
-        <Link href="#join" className="pt-btn dark">Get started</Link>
+        <h2 className="pt-t">Start earning today.</h2>
+        <p>Your code is one minute away.</p>
+        <Link href="#join" className="pt-pill">Get started</Link>
       </section>
     </main>
   );
