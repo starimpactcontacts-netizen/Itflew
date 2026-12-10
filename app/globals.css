@@ -1513,16 +1513,34 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 /* Step captions: a slim sticker note stuck under each poster (replaces the old boxed caption) */
 .tut-deck { transition: margin-bottom .3s ease; }
 .tut-note {
-  position: absolute; top: calc(100% - 10px); left: 50%; width: 84%; z-index: 1;
-  transform: translateX(-50%) rotate(-1.2deg); background: #fff; color: #111;
-  padding: 7px 10px 8px; border: 1px solid #000; box-shadow: 0 6px 14px rgba(0,0,0,.18);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 12.5px; line-height: 1.35; letter-spacing: -.01em; text-align: left; text-wrap: pretty;
-  opacity: 0; transition: opacity .35s ease .1s; pointer-events: none;
+  position: absolute; top: calc(100% - 14px); left: 50%; width: 84%; z-index: 1;
+  transform: translateX(-50%) rotate(-2deg);
+  filter: drop-shadow(0 1px .5px rgba(0,0,0,.35)) drop-shadow(0 7px 9px rgba(0,0,0,.28));
+  opacity: 0; transition: opacity .35s ease .1s; pointer-events: none; text-align: left;
 }
-.tut-note b { display: block; font-family: var(--display); font-weight: 400; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #a3212a; margin-bottom: 2px; -webkit-text-stroke: .025em currentColor; }
+/* the sticker itself: cream stock, red printed frame, corner cut where it peels */
+.tut-st {
+  --peel: 20px;
+  display: block; padding: 11px 16px 13px; border-radius: 9px;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #f8f1e1;
+  box-shadow: inset 0 0 0 4px #f8f1e1, inset 0 0 0 5.5px #a3212a, inset 0 0 0 8px #f8f1e1, inset 0 0 0 9px rgba(163,33,42,.55);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), calc(100% - var(--peel)) 100%, 0 100%);
+  color: #1b1712;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty;
+}
+.tut-st b { display: block; margin-bottom: 3px; font-family: var(--display); font-weight: 400; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #a3212a; -webkit-text-stroke: .03em currentColor; }
+/* the lifted corner: back of the sticker folded over, lighter paper with shading at the crease */
+.tut-peel {
+  position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; border-top-left-radius: 3px;
+  background: linear-gradient(135deg, #d8ccb2 0%, #efe6d2 30%, #fffaf0 47%, transparent 50%);
+  filter: drop-shadow(-1px -1px 1px rgba(0,0,0,.18));
+}
 .tut-card.front .tut-note { opacity: 1; }
-@media (min-width: 900px) { .tut-note { font-size: 14px; padding: 9px 14px 10px; } .tut-note b { font-size: 15px; } }
+@media (min-width: 900px) { .tut-st { font-size: 14px; padding: 13px 18px 15px; --peel: 22px; } .tut-st b { font-size: 16px; } .tut-peel { width: 22px; height: 22px; } }
 .tut-arrows { margin-top: 12px; }
 
 /* Discover: product tiles under the emblem link */

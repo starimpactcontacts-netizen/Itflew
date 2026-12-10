@@ -83,8 +83,11 @@ export default function Tutorial() {
                 <StepImage i={SHOW[i]} />
                 {SHOW[i] > 0 && (
                   <span className="tut-note" aria-hidden={o !== 0}>
-                    <b>{SHOW[i] === 1 ? "The Setup" : `Step ${SHOW[i] - 1}`}</b>
-                    {CAPTIONS[SHOW[i]]}
+                    <span className="tut-st">
+                      <b>{SHOW[i] === 1 ? "The Setup" : `Step ${SHOW[i] - 1}`}</b>
+                      {CAPTIONS[SHOW[i]]}
+                    </span>
+                    <i className="tut-peel" aria-hidden />
                   </span>
                 )}
               </button>
