@@ -41,7 +41,7 @@ function setCookie(lang: string) {
   }
 }
 // Keep dollar amounts in plain text untranslated (the translator otherwise swaps "$49" for "49 kr").
-const MONEY = /\s?(?:(?:US|CA|A|NZ)?\$\s?\d[\d,.]*|[€£]\s?\d[\d,.]*|\d[\d,.]*\s?(?:kr|zł|CHF|€)|CHF\s?\d[\d,.]*|It Flew!?|Fly Thread Pro|Fly Thread|Fly Ring|Viral Cartel Inc\.?)\s?/g; // surrounding spaces stay inside the span so the translator keeps them
+const MONEY = /\s?(?:(?:US|CA|A|NZ)?\$\s?\d[\d,.]*|[€£]\s?\d[\d,.]*|\d[\d,.]*\s?(?:kr|zł|CHF|€)|CHF\s?\d[\d,.]*|It Flew!?|Fly Thread Pro|Fly Thread Mini|Fly Thread|Fly Ring|Viral Cartel Inc\.?)\s?/g; // surrounding spaces stay inside the span so the translator keeps them
 function protectMoney(root: Node) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => {

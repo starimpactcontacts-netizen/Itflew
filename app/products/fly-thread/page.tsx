@@ -8,14 +8,14 @@ import PdpStory from "@/components/PdpStory";
 import { ITR } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: { absolute: "Fly Thread – Telekinesis Trick | It Flew!" },
-  description: "Fly Thread by It Flew! of Stockholm, Sweden: the trick behind the viral telekinesis prank. Clip it to your jacket, attach the can, let it fly. No magic skills needed. $19, tutorial included.",
+  title: { absolute: "Fly Thread Mini – Invisible Thread Reel | It Flew!" },
+  description: "Fly Thread Mini by It Flew! of Stockholm, Sweden: a pocket reel of invisible thread that makes rings, cards and bills float. Buy 1, get 3 reels. No magic skills needed. $19, tutorial included.",
   alternates: { canonical: "/products/fly-thread" },
   openGraph: {
-    title: "Fly Thread – Telekinesis Trick | It Flew!",
-    description: "The trick behind the viral telekinesis prank. Clip it on, attach the can, let it fly. No magic skills needed.",
+    title: "Fly Thread Mini – Invisible Thread Reel | It Flew!",
+    description: "A pocket reel of invisible thread that makes rings, cards and bills float. No magic skills needed.",
     url: "/products/fly-thread",
-    images: [{ url: "/product/fly-thread-share.jpg", width: 1200, height: 1200, alt: "It Flew! Fly Thread telekinesis trick" }],
+    images: [{ url: "/product/fly-thread-share.jpg", width: 1200, height: 1200, alt: "It Flew! Fly Thread Mini invisible thread reel" }],
   },
 };
 
@@ -37,7 +37,7 @@ export default async function ProductPage() {
       <div className="pd-top">
         <PdpGallery />
         <div className="pd-info">
-          <PdpBuy rating={summary} />
+          <PdpBuy rating={summary} tutorial={false} />
         </div>
       </div>
       <PdpStory rating={ratingJsonLd(reviews, summary)} />

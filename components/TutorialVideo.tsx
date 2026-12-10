@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export default function TutorialVideo({
   src = "/videos/tutorial-web.mp4",
   poster = "/videos/tutorial-poster.webp",
-  label = "Fly Thread tutorial: the can rises into the hands",
+  label = "It Flew! tutorial video",
   captions,
 }: { src?: string; poster?: string; label?: string; captions?: { from: number; text: string }[] }) {
   const ref = useRef<HTMLVideoElement>(null);

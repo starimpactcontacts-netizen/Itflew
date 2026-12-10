@@ -28,8 +28,8 @@ const SLIDES: Slide[] = [
   },
   {
     key: "thread",
-    name: "Fly Thread",
-    desc: "Make anything fly.",
+    name: "Fly Thread Mini",
+    desc: "Rings, cards and bills that float.",
     price: ITR.price,
     href: "/products/fly-thread",
     media: <Poster />,
@@ -43,7 +43,7 @@ const SLIDES: Slide[] = [
       <Image
         className="cover jacket"
         src="/itr-jacket.webp"
-        alt="Fly Thread clipped inside a jacket, its invisible thread running down the lining"
+        alt="Fly Thread Mini clipped inside a jacket, its invisible thread running down the lining"
         width={1072}
         height={1008}
         unoptimized

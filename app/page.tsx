@@ -19,7 +19,7 @@ const jsonLd = [
     url: SITE,
     logo: `${SITE}/wordmark-black.png`,
     description:
-      "The original viral telekinesis trick store. It Flew! is a magic brand based in Stockholm, Sweden. We make Fly Thread, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic.",
+      "The original viral telekinesis trick store. It Flew! is a magic brand based in Stockholm, Sweden. We make Fly Thread Pro, the trick behind the viral telekinesis can prank, plus Fly Thread Mini and Fly Ring, so anyone can make things fly without learning magic.",
     slogan: "The original viral telekinesis trick store.",
     foundingDate: "2026",
     email: CONTACT_EMAIL,
@@ -114,8 +114,8 @@ export default async function Home() {
           </Link>
           <Link href="/products/fly-thread" className="emblem-tile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/product/reel-jacket-v2.webp" alt="Fly Thread clipped inside a jacket, thread running down the lining" width={1792} height={2390} loading="lazy" />
-            <span>Fly Thread</span>
+            <img src="/product/reel-jacket-v2.webp" alt="Fly Thread Mini clipped inside a jacket, thread running down the lining" width={1792} height={2390} loading="lazy" />
+            <span>Fly Thread Mini</span>
           </Link>
         </div>
       </section>

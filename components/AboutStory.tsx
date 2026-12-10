@@ -15,7 +15,7 @@ export function AboutHero() {
   };
   return (
     <section className="as-hero">
-      <video ref={v} src="/videos/tutorial-web.mp4" poster="/videos/tutorial-poster.webp" autoPlay muted loop playsInline preload="metadata" aria-label="Fly Thread making a can float" />
+      <video ref={v} src="/videos/tutorial-web.mp4" poster="/videos/tutorial-poster.webp" autoPlay muted loop playsInline preload="metadata" aria-label="A can floating up into a hand" />
       <button type="button" className="as-pause" onClick={toggle} aria-label={paused ? "Play video" : "Pause video"}>
         {paused ? (
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg>

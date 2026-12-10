@@ -2,16 +2,20 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
-import { StepImage, STEP_COUNT } from "./StepCard";
+import { StepImage } from "./StepCard";
+
+// Cards shown: the comic panel, step 1 and step 2. The setup, step 3 and step 5 drawings show a can, which Fly Thread Mini isn't made for.
+const SHOW = [0, 2, 3];
+const STEP_COUNT = SHOW.length;
 
 const CAPTIONS = [
   "The look on their face when it flies.",
   "A tiny reel hides at your collar and feeds out a thread no one can see.",
   "Clip the reel inside your shirt, where no one will see it.",
   "Pinch the bead and draw the invisible thread out to arm's length.",
-  "Clip the thread's attacher onto the can's tab as you set it down.",
+  "Clip the thread's attacher onto a ring, a card or a bill as you set it down.",
   "Step back with open hands, keeping the thread gently taut.",
-  "Raise your hands slowly and the can flies to you. Let go and the reel winds the thread away.",
+  "Raise your hands slowly and it flies to you. Let go and the reel winds the thread away.",
 ];
 
 // Looping 3-up carousel: one card in front, one peeking left, one right — always.
@@ -48,10 +52,10 @@ export default function Tutorial() {
   return (
     <section id="how" className="tutorial">
       <div className="tut-intro">
-        <h2>The Fly Thread</h2>
-        <p>Clip the reel inside your sleeve, draw out the thread and hook it to a card, a bill or a ring. Lift your hand and it rises, then it winds back into the reel with nothing left to find.</p>
+        <h2>Fly Thread Mini</h2>
+        <p>Clip the reel inside your sleeve, draw out the thread and hook it to a card, a bill or a ring. Lift your hand and it rises, then it winds back into the reel with nothing left to find. Want to make a can fly? That&apos;s Fly Thread Pro.</p>
         <div className="tut-intro-links">
-          <Link href="/products/fly-thread">Shop Fly Thread</Link>
+          <Link href="/products/fly-thread">Shop Fly Thread Mini</Link>
           <Link href="/products/fly-thread-pro">Shop Fly Thread Pro</Link>
         </div>
       </div>
@@ -78,11 +82,11 @@ export default function Tutorial() {
                 aria-hidden={cls === "hidden"}
                 tabIndex={cls === "hidden" ? -1 : 0}
               >
-                <StepImage i={i} />
-                {i > 0 && (
+                <StepImage i={SHOW[i]} />
+                {SHOW[i] > 0 && (
                   <span className="tut-note" aria-hidden={o !== 0}>
-                    <b>{i === 1 ? "The Setup" : `Step ${i - 1}`}</b>
-                    {CAPTIONS[i]}
+                    <b>{SHOW[i] === 1 ? "The Setup" : `Step ${SHOW[i] - 1}`}</b>
+                    {CAPTIONS[SHOW[i]]}
                   </span>
                 )}
               </button>
@@ -90,7 +94,7 @@ export default function Tutorial() {
           })}
         </div>
         <p className="sr-only" aria-live="polite">
-          {active === 0 ? "It Flew!" : `${active === 1 ? "The Setup" : `Step ${active - 1}`}: ${CAPTIONS[active]}`}
+          {SHOW[active] === 0 ? "It Flew!" : `Step ${SHOW[active] - 1}: ${CAPTIONS[SHOW[active]]}`}
         </p>
         <div className="tut-arrows">
           <button aria-label="Previous step" onClick={() => go(-1)}>

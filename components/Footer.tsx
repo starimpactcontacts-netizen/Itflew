@@ -10,7 +10,7 @@ import { LanguageLink } from "./LanguagePrompt";
 const PAY: [string, string][] = [["apple-pay", "Apple Pay"], ["google-pay", "Google Pay"], ["visa", "Visa"], ["mastercard", "Mastercard"], ["amex", "American Express"], ["discover", "Discover"]];
 
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Shop", links: [["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"], ["How it flies", "/#how"], ["Gift ideas", "/#now-showing"]] },
+  { title: "Shop", links: [["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread Mini", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"], ["How it flies", "/#how"], ["Gift ideas", "/#now-showing"]] },
   { title: "Services", links: [["Track your order", "/track"], ["Shipping & returns", "/shipping-returns"], ["FAQ's", "/products/fly-thread#faq"], ["Contact us", "/contact"], ["Become a partner", "/partners"]] },
   { title: "About It Flew!", links: [["Our story", "/about"], ["Stockholm, Sweden", "/about"], ["Terms of sale", "/terms"], ["Privacy policy", "/privacy"]] },
 ];

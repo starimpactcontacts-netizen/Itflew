@@ -43,7 +43,7 @@ type BuyProps = {
   rating?: { count: number; avg: number };
 };
 
-const THREAD_OFFER: Offer = { title: "Buy 1, Get 3", lead: "Every Fly Thread ships with 2 extra reels, free.", unit: "reels", per: 3 };
+const THREAD_OFFER: Offer = { title: "Buy 1, Get 3", lead: "Every Fly Thread Mini ships with 2 extra reels, free.", unit: "reels", per: 3 };
 
 export default function PdpBuy({
   slug = "fly-thread",

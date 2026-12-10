@@ -3,12 +3,12 @@ import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { CONTACT_EMAIL, ORDERS_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact It Flew!, the Stockholm, Sweden brand behind Fly Thread. Email support@itflew.com, orders@itflew.com or contact@itflew.com, or chat with us on any page.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "Contact", description: "Contact It Flew!, the Stockholm, Sweden brand behind Fly Thread Pro, Fly Thread Mini and Fly Ring. Email support@itflew.com, orders@itflew.com or contact@itflew.com, or chat with us on any page.", alternates: { canonical: "/contact" } };
 
 export default function Contact() {
   return (
     <LegalPage title="Contact us">
-      <p>It Flew! is based in Stockholm, Sweden, and the people who make Fly Thread read every message. The fastest way to reach us is the chat button on the side of any page, or by email.</p>
+      <p>It Flew! is based in Stockholm, Sweden, and the people who make our tricks read every message. The fastest way to reach us is the chat button on the side of any page, or by email.</p>
       <dl className="lg-list">
         <div><dt>Orders &amp; delivery</dt><dd><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
         <div><dt>Order changes &amp; returns</dt><dd><a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a></dd></div>

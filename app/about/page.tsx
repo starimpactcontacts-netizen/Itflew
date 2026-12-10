@@ -6,13 +6,13 @@ import { ITR } from "@/lib/products";
 import { CONTACT_EMAIL, ORDERS_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: { absolute: "About It Flew! | Makers of Fly Thread" },
+  title: { absolute: "About It Flew! | Makers of Fly Thread Pro & Mini" },
   description:
-    "It Flew! is a magic brand based in Stockholm, Sweden. We made Fly Thread, the trick behind the viral telekinesis prank, so anyone can make things fly without learning magic. Contact, returns and support inside.",
+    "It Flew! is a magic brand based in Stockholm, Sweden. We make Fly Thread Pro, the trick behind the viral telekinesis can prank, plus Fly Thread Mini and Fly Ring, so anyone can make things fly without learning magic. Contact, returns and support inside.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About It Flew!",
-    description: "A Stockholm, Sweden magic brand. We made Fly Thread so anyone, even a total beginner, can make things fly.",
+    description: "A Stockholm, Sweden magic brand. We make tricks so anyone, even a total beginner, can make things fly.",
     url: "/about",
   },
 };
@@ -30,10 +30,10 @@ const CHAPTERS: Chapter[] = [
   {
     id: "reel",
     label: "The Reel",
-    img: { src: "/product/reel-jacket-v2.webp", alt: "The Fly Thread reel clipped inside a jacket", w: 1792, h: 2390, pos: "50% 30%" },
+    img: { src: "/product/reel-jacket-v2.webp", alt: "The Fly Thread Mini reel clipped inside a jacket", w: 1792, h: 2390, pos: "50% 30%" },
     body: [
-      "The answer is Fly Thread. A small reel clips inside your jacket and feeds out a thread too fine to see. Attach it to a can, a card or a bill, move your hand, and it rises.",
-      "It is the same trick behind the telekinesis prank videos everyone is sharing, made simple enough to work the first time.",
+      "The answer was Fly Thread Mini. A small reel clips inside your jacket and feeds out a thread too fine to see. Attach it to a ring, a card or a bill, move your hand, and it rises.",
+      "For the can from the telekinesis prank videos, we built Fly Thread Pro: a small rig with a motorised reel that pulls a can up into your hand.",
     ],
   },
   {
@@ -41,7 +41,7 @@ const CHAPTERS: Chapter[] = [
     label: "The Tutorial",
     img: { src: "/steps/fly-step-1-v2-white.webp", alt: "Illustrated step: clipping the reel inside a shirt", w: 896, h: 1200, pos: "50% 45%" },
     body: [
-      "You do not have to be a magician. Every reel comes with a video tutorial and illustrated steps that take you from opening the box to your first levitation.",
+      "You do not have to be a magician. Every trick comes with step-by-step instructions that take you from opening the box to your first levitation.",
       "Clip the reel, attach the thread, and let it fly. That is the whole trick.",
     ],
   },
@@ -59,7 +59,7 @@ const CHAPTERS: Chapter[] = [
     label: "The Collection",
     img: { src: "/product/fly-ring-coin.webp", alt: "Fly Ring worn on a hand beside a coin", w: 1024, h: 1024 },
     body: [
-      "Fly Thread was the first. Fly Ring followed, putting the same impossible moment on your finger. Fly Thread Pro is coming soon.",
+      "Fly Thread Mini was the first. Fly Ring followed, putting the same impossible moment on your finger. Fly Thread Pro brought the can trick.",
       "Every piece is built around one promise: magic anyone can do, from the first try.",
     ],
   },
@@ -80,11 +80,11 @@ const WHY: [string, string][] = [
   ["14 days to change your mind", "Return unused reels within 14 days of delivery for a full refund of the item price. If one arrives damaged, we replace it free."],
   ["Checkout you can trust", "Payments run through Stripe with bank-level encryption. Apple Pay and all major cards are accepted, and we never see or store your card."],
   ["Real people answer", "Questions before or after you buy go to the It Flew! team, by chat on any page or by email. No bots, no ticket maze."],
-  ["One product, done properly", "We make Fly Thread and nothing else. Every photo, video and instruction on this site is about the exact reel you receive."],
+  ["A few tricks, done properly", "We make three tricks and nothing else: Fly Thread Pro, Fly Thread Mini and Fly Ring. Every product page shows the exact item you receive and what it can and can't do."],
 ];
 
 const DIRECT: [string, string, string][] = [
-  ["What arrives", "The It Flew! Fly Thread shown on this site", "Depends on the seller"],
+  ["What arrives", "The exact It Flew! product shown on this site", "Depends on the seller"],
   ["Learning the trick", "Video tutorial and step-by-step cards", "Often the reel alone"],
   ["Help when you're stuck", "The It Flew! team, by chat or email", "A marketplace help form"],
   ["Returns", "14 days, handled by us", "Varies by seller"],
@@ -198,7 +198,7 @@ export default function About() {
           <div><dt>Founded</dt><dd>Summer 2026</dd></div>
           <div><dt>Launched</dt><dd>November 2026</dd></div>
           <div><dt>Based in</dt><dd>Stockholm, Sweden</dd></div>
-          <div><dt>What we sell</dt><dd>One product: Fly Thread</dd></div>
+          <div><dt>What we sell</dt><dd>Fly Thread Pro, Fly Thread Mini, Fly Ring</dd></div>
           <div><dt>Ships to</dt><dd>Worldwide, ships within 1–3 business days</dd></div>
           <div><dt>Support</dt><dd><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd></div>
           <div><dt>Orders &amp; returns</dt><dd><a href={`mailto:${ORDERS_EMAIL}`}>{ORDERS_EMAIL}</a></dd></div>

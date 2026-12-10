@@ -13,18 +13,18 @@ export type Product = {
 
 export const ITR: Product = {
   slug: "fly-thread",
-  name: "Fly Thread",
-  short: "Small Fly Thread",
+  name: "Fly Thread Mini",
+  short: "Pocket reel for light objects",
   image: "/product/reel-angle-v2.webp",
   bagNote: (q) => `Buy 1, Get 3 · ${q * 3} reels included`,
   price: 19,
   blurb:
-    "A pocket-sized reel loaded with invisible thread. Clip it on, pull it out, and make rings, bills and cards rise from your fingertips — then let it all vanish back into the reel.",
+    "A pocket-sized reel loaded with invisible thread for light objects. Clip it on, pull it out, and make rings, bills, cards and straws rise from your fingertips, then let it all vanish back into the reel. For the can trick, see Fly Thread Pro.",
   details: [
     "Compact reel — fits a pocket or clips under a jacket",
     "Loaded with ultra-fine invisible thread",
     "Smooth, quiet retraction",
-    "Levitations, animations and vanishes",
+    "For light objects: rings, bills, cards, straws",
     "Beginner friendly, pro approved",
   ],
 };
@@ -55,7 +55,7 @@ export const PRO: Product = {
   bagNote: () => "Complete rig · ready to perform",
   price: 49,
   blurb:
-    "The big brother of Fly Thread. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm.",
+    "The big brother of Fly Thread Mini. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm.",
   details: [
     "Lifts a standard soda can up into your hand",
     "Compact black rig that hides in your palm",

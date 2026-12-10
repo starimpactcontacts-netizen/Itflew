@@ -30,7 +30,7 @@ export default async function Heard({ searchParams }: { searchParams: Promise<{ 
           "This link didn't work, but we appreciate you."
         )}
       </p>
-      <p>Your Fly Thread is on its way soon. In the meantime, learn the trick so you're ready the moment it arrives.</p>
+      <p>Your order is on its way soon. In the meantime, learn the trick so you're ready the moment it arrives.</p>
       <p><Link href="/products/fly-thread#tutorial">Watch the tutorial</Link></p>
     </LegalPage>
   );

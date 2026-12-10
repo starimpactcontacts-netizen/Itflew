@@ -13,7 +13,7 @@ const STEPS: { key: TrackedOrder["status"]; label: string }[] = [
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-const NAMES: Record<string, string> = { "fly-thread-pro": "Fly Thread Pro", "fly-thread": "Fly Thread", "fly-ring": "Fly Ring" };
+const NAMES: Record<string, string> = { "fly-thread-pro": "Fly Thread Pro", "fly-thread": "Fly Thread Mini", "fly-ring": "Fly Ring" };
 const itemsLabel = (items: TrackedOrder["items"]) =>
   items ? Object.entries(items).map(([k, n]) => `${NAMES[k] ?? k} × ${n}`).join(", ") : "";
 
@@ -79,7 +79,7 @@ export default function TrackForm() {
       </label>
       {state?.kind === "error" && <p className="tk-err" role="alert">{state.message}</p>}
       <button className="tk-btn" disabled={!ready || pending}>{pending ? "Checking…" : "Continue"}</button>
-      <p className="tk-muted tk-help">Your order number starts with IF and is in your confirmation email. <Link href="/products/fly-thread">Shop Fly Thread</Link></p>
+      <p className="tk-muted tk-help">Your order number starts with IF and is in your confirmation email. <Link href="/products/fly-thread">Shop It Flew!</Link></p>
     </form>
   );
 }

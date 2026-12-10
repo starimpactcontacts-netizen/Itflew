@@ -47,7 +47,7 @@ const SPECS: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["What is the It Flew! Partner Program?", "A way to earn from sharing Fly Thread. You get your own code. When someone enters it at checkout, they get free shipping and you earn 20% of their order."],
+  ["What is the It Flew! Partner Program?", "A way to earn from sharing It Flew! tricks. You get your own code. When someone enters it at checkout, they get free shipping and you earn 20% of their order."],
   ["Who can join?", "Anyone. It works best for creators who post magic, pranks or reaction videos, and for people who like to comment and help in comment sections. There's no follower minimum."],
   ["How much do I earn?", "20% of what the customer pays for the products, after any discount. Shipping isn't included, even when they pick express."],
   ["When do I get paid?", "Commissions are held for 14 days in case of returns, then they're ready to withdraw. Once you're over the minimum, tap Request payout and we send it to your PayPal, usually within 7 days."],
@@ -107,13 +107,13 @@ export default async function Partners() {
 
       <section className="pl-split">
         <h2 className="pt-t">One trick.<br />Thousands of “how?!”</h2>
-        <p>Levitation videos fill up with people asking how it&apos;s done. With Fly Thread, you have the answer, and your code gets them free shipping.</p>
+        <p>Levitation videos fill up with people asking how it&apos;s done. With Fly Thread Pro, you have the answer, and your code gets them free shipping.</p>
         <div className="pl-btns">
           <Link href="#join" className="pt-pill">Join now</Link>
-          <Link href="/products/fly-thread" className="pt-pill line">See Fly Thread</Link>
+          <Link href="/products/fly-thread-pro" className="pt-pill line">See Fly Thread Pro</Link>
         </div>
         <div className="pl-shot">
-          <Image src="/videos/tutorial-poster.webp" alt="A can floating up into a hand with Fly Thread" width={1080} height={1080} sizes="(min-width: 900px) 520px, 88vw" />
+          <Image src="/videos/tutorial-poster.webp" alt="A can floating up into a hand" width={1080} height={1080} sizes="(min-width: 900px) 520px, 88vw" />
         </div>
       </section>
 

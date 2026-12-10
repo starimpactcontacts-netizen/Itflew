@@ -41,7 +41,7 @@ export default function Poster({ priority = false, className = "" }: { priority?
       <Image
         className="poster-hand"
         src="/itr-hand.webp"
-        alt="A red-gloved hand holding Fly Thread"
+        alt="A red-gloved hand holding Fly Thread Mini"
         width={412}
         height={947}
         priority={priority}

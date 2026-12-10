@@ -24,13 +24,13 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: { default: "It Flew! | The Original Viral Telekinesis Trick Store", template: "%s | It Flew!" },
-  description: "The original viral telekinesis trick store. It Flew! makes Fly Thread, the trick behind the viral telekinesis prank. Clip it to your jacket, attach the can and let it fly. No magic skills needed.",
+  description: "The original viral telekinesis trick store. It Flew! makes Fly Thread Pro, the trick behind the viral telekinesis can prank, plus Fly Thread Mini and Fly Ring. No magic skills needed.",
   applicationName: "It Flew!",
-  keywords: ["It Flew", "itflew", "It Flew magic", "Fly Thread", "Fly Thread telekinesis trick", "telekinesis trick", "levitation magic trick", "make things float", "floating magic trick", "telekinesis prank", "telekinesis trick", "It Flew Stockholm", "magic for beginners"],
+  keywords: ["It Flew", "itflew", "It Flew magic", "Fly Thread", "Fly Thread Pro", "Fly Thread Mini", "telekinesis trick", "levitation magic trick", "make things float", "floating magic trick", "telekinesis prank", "telekinesis trick", "It Flew Stockholm", "magic for beginners"],
   metadataBase: new URL("https://itflew.com"),
   openGraph: {
     title: "It Flew! | The Original Viral Telekinesis Trick Store",
-    description: "The original viral telekinesis trick store. Clip it to your jacket, attach the can, let it fly. No magic skills needed.",
+    description: "The original viral telekinesis trick store. Make a can fly with Fly Thread Pro. No magic skills needed.",
     url: "https://itflew.com",
     siteName: "It Flew!",
     type: "website",
