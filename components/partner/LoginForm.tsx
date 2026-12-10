@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { logIn, logIn2fa, type FormState } from "@/app/actions/partner";
-import { Field, KeepForm, Msg, OtpField, PasswordField, useGo } from "./Fields";
+import { Field, KeepForm, Msg, OtpField, PasswordField, useGo, withGo } from "./Fields";
 
 export default function LoginForm({ twoStep = false }: { twoStep?: boolean }) {
-  const [state, action, pending] = useActionState<FormState, FormData>(logIn, null);
-  const [state2, action2, pending2] = useActionState<FormState, FormData>(logIn2fa, null);
+  const [state, action, pending] = useActionState<FormState, FormData>(withGo(logIn), null);
+  const [state2, action2, pending2] = useActionState<FormState, FormData>(withGo(logIn2fa), null);
   const going = useGo(state);
   const going2 = useGo(state2);
   if (twoStep || state?.step === "2fa") {

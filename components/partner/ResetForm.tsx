@@ -2,10 +2,10 @@
 
 import { useActionState } from "react";
 import { resetPassword, type FormState } from "@/app/actions/partner";
-import { KeepForm, Msg, OtpField, PasswordField, useGo } from "./Fields";
+import { KeepForm, Msg, OtpField, PasswordField, useGo, withGo } from "./Fields";
 
 export default function ResetForm({ th }: { th: string }) {
-  const [state, action, pending] = useActionState<FormState, FormData>(resetPassword, null);
+  const [state, action, pending] = useActionState<FormState, FormData>(withGo(resetPassword), null);
   const going = useGo(state);
   return (
     <KeepForm action={action}>

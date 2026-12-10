@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { signUp, type FormState } from "@/app/actions/partner";
 import CodePicker from "../CodePicker";
-import { Field, KeepForm, Msg, PasswordField, useGo } from "./Fields";
+import { Field, KeepForm, Msg, PasswordField, useGo, withGo } from "./Fields";
 
 export default function JoinForm() {
-  const [state, action, pending] = useActionState<FormState, FormData>(signUp, null);
+  const [state, action, pending] = useActionState<FormState, FormData>(withGo(signUp), null);
   const going = useGo(state);
   return (
     <KeepForm action={action}>
