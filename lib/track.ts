@@ -22,7 +22,7 @@ export function track(k: "view" | "cart", path = location.pathname) {
     if (!s) return;
     const first = !sessionStorage.getItem("itflew-seen");
     sessionStorage.setItem("itflew-seen", "1");
-    const body = JSON.stringify({ sid: s, k, p: path, r: first ? document.referrer : "" });
+    const body = JSON.stringify({ sid: s, k, p: path, r: first ? document.referrer : null });
     if (!navigator.sendBeacon?.("/api/e", new Blob([body], { type: "text/plain" }))) fetch("/api/e", { method: "POST", body, keepalive: true }).catch(() => {});
   } catch {}
 }

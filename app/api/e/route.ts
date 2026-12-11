@@ -24,6 +24,11 @@ export async function POST(req: Request) {
   if (typeof b.r === "string" && b.r) {
     try { const h = new URL(b.r).hostname.replace(/^www\./, "").slice(0, 100); if (h && !h.endsWith("itflew.com")) ref = h; } catch {}
   }
+  // In-app browsers often hide the referrer; their user agent still names the app.
+  if (!ref && typeof b.r === "string") {
+    const app = /musical_ly|bytedance|tiktok|trill/i.test(ua) ? "tiktok.com" : /instagram/i.test(ua) ? "instagram.com" : /FBAN|FBAV|FB_IAB/.test(ua) ? "facebook.com" : /snapchat/i.test(ua) ? "snapchat.com" : null;
+    if (app) ref = app;
+  }
   const country = (req.headers.get("x-vercel-ip-country") ?? "").slice(0, 2).toUpperCase() || null;
   const device = /mobile|iphone|android|ipad/i.test(ua) ? "mobile" : "desktop";
   await admin().from("site_events").insert({ sid, kind: kindFor(path, b.k), path, ref, country, device }).then(() => {}, () => {});
