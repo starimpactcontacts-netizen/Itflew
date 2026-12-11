@@ -34,7 +34,9 @@ function todayStart() {
 }
 
 type Funnel = { visitors: number; product: number; cart: number; checkout: number; mobile: number; orders: number };
-async function funnel(since: Date, orders: Order[]): Promise<Funnel> {
+const TRACK_START = new Date("2026-12-11T03:50:00Z"); // when visit counting went live
+async function funnel(from: Date, orders: Order[]): Promise<Funnel> {
+  const since = from < TRACK_START ? TRACK_START : from; // never compare orders against days with no visit data
   const { data } = await admin().rpc("site_funnel", { p_since: since.toISOString() });
   const f = (Array.isArray(data) ? data[0] : data) ?? {};
   const n = (v: unknown) => Number(v ?? 0);
