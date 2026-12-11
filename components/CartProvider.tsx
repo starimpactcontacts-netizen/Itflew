@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/track";
+
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { cleanItems, itemCount, MAX_LINE_QTY, type CartItems } from "@/lib/cart";
 
@@ -56,6 +58,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       return next;
     });
     setOpen(true);
+    track("cart");
   }, []);
 
   const clear = useCallback(() => {

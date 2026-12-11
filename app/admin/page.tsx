@@ -26,6 +26,23 @@ function stats(orders: Order[], sinceMs: number) {
   return { revenue, orders: list.length, pods: list.reduce((s, o) => s + (o.quantity || 1), 0) };
 }
 
+// Midnight today in Stockholm, as a Date.
+function todayStart() {
+  const now = new Date();
+  const local = new Date(now.toLocaleString("en-US", { timeZone: TZ }));
+  return new Date(now.getTime() - (local.getTime() - new Date(local.toDateString()).getTime()));
+}
+
+type Funnel = { visitors: number; product: number; cart: number; checkout: number; mobile: number; orders: number };
+async function funnel(since: Date, orders: Order[]): Promise<Funnel> {
+  const { data } = await admin().rpc("site_funnel", { p_since: since.toISOString() });
+  const f = (Array.isArray(data) ? data[0] : data) ?? {};
+  const n = (v: unknown) => Number(v ?? 0);
+  const paid = orders.filter((o) => o.status !== "cancelled" && !o.order_number?.startsWith("TEST") && new Date(o.created_at) >= since).length;
+  return { visitors: n(f.visitors), product: n(f.product), cart: n(f.cart), checkout: n(f.checkout), mobile: n(f.mobile), orders: paid };
+}
+const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(a / b < 0.1 ? 1 : 0)}%` : "–");
+
 function address(o: Order) {
   const a = o.shipping?.address;
   if (!a) return null;
@@ -35,6 +52,12 @@ function address(o: Order) {
 export default async function AdminPage() {
   const me = await requireAdmin();
   const [{ orders, stripeOk, backfilled }, support, waitlist, affiliates] = await Promise.all([loadOrders(), loadSupport(), waitlistCount(), admin().from("affiliates").select("code,name,email,payout,handle,status,created_at").order("created_at", { ascending: false }).then((r) => r.data ?? [], () => [])]);
+  const week = new Date(Date.now() - 7 * 864e5);
+  const [fToday, fWeek, srcs, ctry] = await Promise.all([
+    funnel(todayStart(), orders), funnel(week, orders),
+    admin().rpc("site_top", { p_since: week.toISOString(), p_col: "ref" }).then((r) => (r.data ?? []) as { label: string; visitors: number }[], () => []),
+    admin().rpc("site_top", { p_since: week.toISOString(), p_col: "country" }).then((r) => (r.data ?? []) as { label: string; visitors: number }[], () => []),
+  ]);
   const { data: payoutReqs } = await admin().from("partner_payouts").select("id,code,amounts,paypal,status,created_at").eq("status", "requested").order("created_at");
   const affStats = (code: string) => {
     const list = orders.filter((o) => o.affiliate_code === code && o.status !== "cancelled");
@@ -82,6 +105,29 @@ export default async function AdminPage() {
         <div><strong>{toShip.length}</strong><span>to ship</span></div>
         <div className={overdue.length ? "late" : ""}><strong>{overdue.length}</strong><span>past 48 hours</span></div>
         <div><strong>{waitlist}</strong><span>on the email list</span></div>
+      </section>
+
+      <section className="ad-sec">
+        <h2>Visitors &amp; conversion</h2>
+        <p className="ad-small">Counting started December 11, 2026. Your own devices aren&apos;t counted once they&apos;ve opened this admin page. Bots are left out.</p>
+        <table className="ad-funnel">
+          <thead><tr><th></th><th>Today</th><th>Last 7 days</th></tr></thead>
+          <tbody>
+            <tr><td>Visitors</td><td>{fToday.visitors}</td><td>{fWeek.visitors}</td></tr>
+            <tr><td>Viewed a product</td><td>{fToday.product} <em>{pct(fToday.product, fToday.visitors)}</em></td><td>{fWeek.product} <em>{pct(fWeek.product, fWeek.visitors)}</em></td></tr>
+            <tr><td>Added to cart</td><td>{fToday.cart} <em>{pct(fToday.cart, fToday.visitors)}</em></td><td>{fWeek.cart} <em>{pct(fWeek.cart, fWeek.visitors)}</em></td></tr>
+            <tr><td>Reached checkout</td><td>{fToday.checkout} <em>{pct(fToday.checkout, fToday.visitors)}</em></td><td>{fWeek.checkout} <em>{pct(fWeek.checkout, fWeek.visitors)}</em></td></tr>
+            <tr><td>Ordered</td><td>{fToday.orders}</td><td>{fWeek.orders}</td></tr>
+            <tr className="ad-conv"><td>Conversion rate</td><td>{pct(fToday.orders, fToday.visitors)}</td><td>{pct(fWeek.orders, fWeek.visitors)}</td></tr>
+          </tbody>
+        </table>
+        <p className="ad-small">On phones: {pct(fWeek.mobile, fWeek.visitors)} of visitors this week. Online shops usually convert 1–3% of visitors.</p>
+        {(srcs.length > 0 || ctry.length > 0) && (
+          <div className="ad-tops">
+            <div><h3>Came from (7 days)</h3><ul>{srcs.map((r) => <li key={r.label}><span>{r.label}</span><strong>{r.visitors}</strong></li>)}</ul></div>
+            <div><h3>Countries (7 days)</h3><ul>{ctry.map((r) => <li key={r.label}><span>{r.label}</span><strong>{r.visitors}</strong></li>)}</ul></div>
+          </div>
+        )}
       </section>
 
       <section className="ad-sec">

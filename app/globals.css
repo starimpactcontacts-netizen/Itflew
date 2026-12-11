@@ -2293,3 +2293,16 @@ font[style] { background: none !important; box-shadow: none !important; }
 .pt-link .pt-kicker { margin: 0 0 2px; }
 .pt-link-url { margin: 0; font-size: clamp(18px, 5.4vw, 24px); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); word-break: break-all; }
 .pt-link .pt-hint { margin: 6px 0 0; font-size: 13px; }
+
+/* Admin: visitors & conversion */
+.ad-small { margin: 0 0 12px; font-size: 13px; color: #666; line-height: 1.5; }
+.ad-funnel { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 10px; }
+.ad-funnel th { text-align: right; font-weight: 500; font-size: 12px; color: #666; padding: 0 0 8px; }
+.ad-funnel td { padding: 10px 0; border-top: 1px solid #eee; text-align: right; }
+.ad-funnel td:first-child { text-align: left; }
+.ad-funnel em { font-style: normal; color: #888; font-size: 12px; margin-left: 4px; }
+.ad-funnel .ad-conv td { font-weight: 600; border-top: 2px solid #111; }
+.ad-tops { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.ad-tops h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.ad-tops ul { list-style: none; margin: 0; padding: 0; }
+.ad-tops li { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid #eee; font-size: 14px; }
