@@ -60,6 +60,9 @@ export default async function AdminPage() {
     admin().rpc("site_top", { p_since: week.toISOString(), p_col: "ref" }).then((r) => (r.data ?? []) as { label: string; visitors: number }[], () => []),
     admin().rpc("site_top", { p_since: week.toISOString(), p_col: "country" }).then((r) => (r.data ?? []) as { label: string; visitors: number }[], () => []),
   ]);
+  const linkOpens: Record<string, number> = {};
+  await admin().from("partner_link_opens").select("code").gte("created_at", new Date(Date.now() - 30 * 864e5).toISOString()).limit(10000)
+    .then((r) => { for (const x of (r.data ?? []) as { code: string }[]) linkOpens[x.code] = (linkOpens[x.code] || 0) + 1; }, () => {});
   const { data: payoutReqs } = await admin().from("partner_payouts").select("id,code,amounts,paypal,status,created_at").eq("status", "requested").order("created_at");
   const affStats = (code: string) => {
     const list = orders.filter((o) => o.affiliate_code === code && o.status !== "cancelled");
@@ -238,7 +241,7 @@ export default async function AdminPage() {
             return (
               <li key={a.code}>
                 <p className="ad-msg-top"><strong>{a.name} · {a.code}{a.status !== "active" ? " (paused)" : ""}</strong><span>Joined {day(a.created_at)}</span></p>
-                <p className="ad-msg">{s.count} orders · commission {moneyMix(s.owed)}{"\n"}Pay to PayPal: {a.payout || "not set yet"}{"\n"}<a href={`mailto:${a.email}`}>{a.email}</a>{a.handle ? ` · ${a.handle}` : ""}</p>
+                <p className="ad-msg">{linkOpens[a.code] ?? 0} link opens (30 days) · {s.count} orders · commission {moneyMix(s.owed)}{"\n"}Pay to PayPal: {a.payout || "not set yet"}{"\n"}<a href={`mailto:${a.email}`}>{a.email}</a>{a.handle ? ` · ${a.handle}` : ""}</p>
               </li>
             );
           })}

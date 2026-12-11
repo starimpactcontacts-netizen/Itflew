@@ -3,6 +3,8 @@ import Link from "next/link";
 import CopyButton from "@/components/CopyButton";
 import PayoutButton from "@/components/partner/PayoutButton";
 import { requirePartner } from "@/lib/partnerAuth";
+import { admin } from "@/lib/supabase/admin";
+import { refLinkShort } from "@/lib/affiliate";
 import { HOLD_DAYS, MIN_PAYOUT, partnerEarnings } from "@/lib/partnerEarnings";
 import { asCur, fmt, fmtMinor } from "@/lib/currency";
 
@@ -14,7 +16,10 @@ const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "n
 
 export default async function Earnings() {
   const { partner: p, user } = await requirePartner();
-  const e = await partnerEarnings(p.code, user.id);
+  const [e, opens] = await Promise.all([
+    partnerEarnings(p.code, user.id),
+    admin().from("partner_link_opens").select("id", { count: "exact", head: true }).eq("code", p.code).gte("created_at", new Date(Date.now() - 30 * 864e5).toISOString()).then((r) => r.count ?? 0, () => 0),
+  ]);
   const canPay = !!p.payout && !e.openRequest && Object.keys(e.payable).length > 0 && p.status === "active";
   const mainCur = asCur(Object.keys(e.earned)[0] ?? "USD");
 
@@ -45,6 +50,7 @@ export default async function Earnings() {
           <strong className="pt-t" translate="no">{p.code}</strong>
           <CopyButton text={p.code} />
         </div>
+        <p className="pe-opens"><strong>{opens}</strong> {opens === 1 ? "person" : "people"} opened <span translate="no">{refLinkShort(p.code)}</span> in the last 30 days.</p>
       </section>
 
       <section className="pt-sec">

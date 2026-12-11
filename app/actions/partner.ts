@@ -240,6 +240,7 @@ export async function changePartnerCode(_: FormState, fd: FormData): Promise<For
   if (error) return { message: error.code === "23505" ? "That code was just taken. Try another." : "Something went wrong. Try again." };
   const { error: moveErr } = await db.from("orders").update({ affiliate_code: code }).eq("affiliate_code", old);
   if (moveErr) console.error("partner code change: orders not moved", old, code, moveErr);
+  await db.from("partner_link_opens").update({ code }).eq("code", old).then(() => {}, () => {});
   revalidatePath("/partners/dashboard");
   return { ok: true, message: `Your code is now ${code}.` };
 }

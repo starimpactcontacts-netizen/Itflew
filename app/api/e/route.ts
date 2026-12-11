@@ -1,8 +1,8 @@
 import { admin } from "@/lib/supabase/admin";
+import { BOT } from "@/lib/bots";
 
 // Cookieless visit counting. Stores a random per-tab id, the page, the referring site, country and phone/desktop.
 // No IP address, no user agent, nothing that identifies a person.
-const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|curl|wget|python|node-fetch|axios|playwright|puppeteer/i;
 
 function kindFor(path: string, k: unknown) {
   if (k === "cart") return "cart";
