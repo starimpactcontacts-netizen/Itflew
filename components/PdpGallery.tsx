@@ -88,12 +88,19 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
       const w = el.clientWidth;
       if (!w || el.scrollWidth <= w + 1) return; // stacked layout (desktop): nothing to animate
       const p = el.scrollLeft / w;
+      // Only the photo (and its overlay) inside each slide moves; the slides themselves stay put,
+      // so scroll snapping (which Safari measures from the slides) is never disturbed.
       Array.from(el.children).forEach((c, k) => {
         const d = k - p;
         const a = Math.min(1, Math.abs(d));
-        (c as HTMLElement).style.transform = a ? `translateX(${-d * 88}%)` : "";
-        (c as HTMLElement).style.opacity = a ? String(Math.max(0, 1 - a * a * 1.1)) : "";
-        (c as HTMLElement).style.zIndex = String(a < 0.5 ? 2 : 1);
+        const t = a ? `translate3d(${-d * 88}%,0,0)` : "";
+        const e = Math.min(1, Math.max(0, (a - 0.15) / 0.7)); // eased: holds, then fades quickly
+        const o = a ? String(1 - e * e * (3 - 2 * e)) : "";
+        Array.from(c.children).forEach((x) => {
+          if (x.tagName === "BUTTON") return;
+          (x as HTMLElement).style.transform = t;
+          (x as HTMLElement).style.opacity = o;
+        });
       });
       dots.current?.querySelectorAll("button").forEach((b, k) => {
         const t = Math.max(0, 1 - Math.abs(p - k)); // 1 on the current photo, 0 away from it

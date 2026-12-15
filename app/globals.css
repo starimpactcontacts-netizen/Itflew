@@ -2331,3 +2331,10 @@ font[style] { background: none !important; box-shadow: none !important; }
 @keyframes pgCallSpin { to { transform: rotate(360deg); } }
 @keyframes pgCallText { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pg-call-spin { animation: none; } .pg-call-ring, .pg-call-line, .pg-call-dash, .pg-call-text { animation-duration: .01s; animation-delay: 0s; } }
+
+/* Phone/tablet swipe: photos cross-fade over their neighbours, so slides don't clip them; one photo per swipe */
+@media (max-width: 899px) {
+  .pg-slide { overflow: visible; scroll-snap-stop: always; background: transparent !important; }
+  .pg-rail { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .pg-slide > .pg-img, .pg-slide > .pg-dims { will-change: transform, opacity; }
+}
