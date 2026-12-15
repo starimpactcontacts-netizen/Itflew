@@ -31,6 +31,7 @@ const SHOTS = [
       { x1: 370, y1: 797, x2: 472, y2: 800, label: "2.5 cm", lx: 421, ly: 832 },
     ],
   },
+  { src: "/product/fly-thread-max-arm.webp", alt: "Fly Thread Max strapped to a forearm with a black band, open hand above it", w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const },
 ];
 
 export const revalidate = 300;
