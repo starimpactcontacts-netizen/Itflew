@@ -52,13 +52,10 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
           >
             <source src={src} type="video/mp4" />
           </video>
-          {stage !== "on" && (
-            <button type="button" className="bw-play" onClick={play} aria-label={`Play ${label}`}>
-              <span className="bw-play-dot"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-            </button>
-          )}
+          {stage === "idle" && <button type="button" className="bw-hit" onClick={play} aria-label={`Play ${label}`} />}
         </div>
 
+        <button type="button" className="bw-slate-btn" onClick={play} disabled={stage !== "idle"} aria-label={`Roll the film: ${label}`}>
         <svg className="bw-slate" viewBox="0 0 200 170" aria-hidden>
           <defs>
             <pattern id="bwStripe" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -90,6 +87,8 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
             <text x="16" y="155" fontSize="12">THE FULL TUTORIAL</text>
           </g>
         </svg>
+        <span className="bw-slate-cue">Tap to roll</span>
+        </button>
       </div>
 
       <p className="bw-sub">{credit}</p>
