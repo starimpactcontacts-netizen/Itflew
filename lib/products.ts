@@ -6,6 +6,7 @@ export type Product = {
   bagNote: (qty: number) => string; // what's included, shown in bag/checkout/email
   price: number; // USD — placeholder, set the real price here
   soldOut?: boolean; // true = shown as Out of stock and can't be added to the bag or bought
+  model?: string; // model year shown above the name, e.g. "2024 model"
   comingSoon?: boolean; // with soldOut: shown as Coming soon instead of Out of stock
   blurb: string;
   details: string[];
@@ -50,6 +51,7 @@ export const RING: Product = {
 export const PRO: Product = {
   slug: "fly-thread-pro",
   name: "Fly Thread Pro",
+  model: "2024 model",
   short: "Telekinesis can rig",
   image: "/product/fly-thread-pro-thumb.webp",
   bagNote: () => "Complete rig · ready to perform",

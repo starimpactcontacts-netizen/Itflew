@@ -90,7 +90,7 @@ export default function PdpBuy({
   return (
     <div className="dr">
       <div className="dr-top">
-        <span className="dr-kicker">{product.comingSoon ? "Coming soon" : "New"}</span>
+        <span className="dr-kicker">{product.comingSoon ? "Coming soon" : product.model ?? "New"}</span>
         <button className={`dr-heart-top${saved ? " on" : ""}`} onClick={toggleSave} aria-pressed={saved} aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
         </button>
