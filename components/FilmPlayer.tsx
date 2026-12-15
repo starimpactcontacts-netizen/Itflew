@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 
-// Full-tutorial player in an 80s VHS style: tape-sleeve card with retro stripes, and a CRT screen
-// with scanlines, a rolling tracking band, slight colour bleed and a "PLAY" on-screen display.
+// Full-tutorial player as a screen-printed poster: cream paper, stippled red sunburst,
+// misprinted title, and the video set in a strip of film.
 export default function FilmPlayer({ src, poster, title, kicker, credit, label }: { src: string; poster: string; title: string; kicker: string; credit: string; label: string }) {
   const v = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
@@ -16,20 +16,20 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
   };
 
   return (
-    <div className={`vhs${on ? " is-on" : ""}`}>
-      <div className="vhs-sleeve">
-        <div className="vhs-head">
-          <span className="vhs-kicker">{kicker}</span>
-          <h2 className="vhs-title">{title}</h2>
-          <p className="vhs-sub">{credit}</p>
-        </div>
+    <div className={`sp${on ? " is-on" : ""}`}>
+      <span className="sp-burst" aria-hidden />
+      <span className="sp-paper" aria-hidden />
 
-        <div className="vhs-stripes" aria-hidden><i /><i /><i /><i /><i /></div>
+      <div className="sp-head">
+        <span className="sp-kicker">{kicker}</span>
+        <h2 className="sp-title">{title}</h2>
+      </div>
 
-        <div className="vhs-crt">
+      <div className="sp-strip">
+        <div className="sp-screen">
           <video
             ref={v}
-            className="vhs-video"
+            className="sp-video"
             poster={poster}
             playsInline
             controls={on}
@@ -39,17 +39,15 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
           >
             <source src={src} type="video/mp4" />
           </video>
-          <span className="vhs-scan" aria-hidden />
-          <span className="vhs-roll" aria-hidden />
-          <span className="vhs-glass" aria-hidden />
-          <span className="vhs-osd" aria-hidden>{on ? "PLAY ▶" : "STOP ■"}</span>
           {!on && (
-            <button type="button" className="vhs-play" onClick={play} aria-label={`Play ${label}`}>
-              <span>Play tape</span>
+            <button type="button" className="sp-play" onClick={play} aria-label={`Play ${label}`}>
+              <span className="sp-play-dot"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
             </button>
           )}
         </div>
       </div>
+
+      <p className="sp-sub">{credit}</p>
     </div>
   );
 }
