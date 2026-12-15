@@ -14,7 +14,7 @@ import {
 } from "@stripe/react-stripe-js";
 import { useCart } from "./CartProvider";
 import { CATALOG } from "@/lib/products";
-import { fmtMinor } from "@/lib/currency";
+import { fmtMinor, unitPrice, asCur } from "@/lib/currency";
 import { readCurrency } from "@/lib/useCurrency";
 import { encodeItems, type CartItems } from "@/lib/cart";
 
@@ -251,7 +251,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                 )}
                 <div className="co-item-foot">
                   <button className="co-u co-muted" onClick={() => setItem(slug, 0)}>Remove</button>
-                  <span>{money(Math.round(p.price * 100) * n)}</span>
+                  <span>{money(Math.round(unitPrice(slug, asCur(INTENT_CUR)) * 100) * n)}</span>
                 </div>
               </div>
             </div>
