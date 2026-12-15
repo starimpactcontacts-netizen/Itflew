@@ -80,32 +80,18 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
   useEffect(() => {
     const el = rail.current;
     if (!el) return;
-    // While swiping: photos cross-fade almost in place (so cut-off edges never slide into view),
-    // and the dot pill stretches smoothly from one dot to the next, following the finger.
+    // While swiping, the dot pill stretches smoothly from one dot to the next, following the finger.
+    // (The photos themselves move with the phone's own native scrolling, so the swipe never lags.)
     let raf = 0;
     const paint = () => {
       raf = 0;
       const w = el.clientWidth;
       if (!w || el.scrollWidth <= w + 1) return; // stacked layout (desktop): nothing to animate
       const p = el.scrollLeft / w;
-      // Only the photo (and its overlay) inside each slide moves; the slides themselves stay put,
-      // so scroll snapping (which Safari measures from the slides) is never disturbed.
-      Array.from(el.children).forEach((c, k) => {
-        const d = k - p;
-        const a = Math.min(1, Math.abs(d));
-        const t = a ? `translate3d(${-d * 88}%,0,0)` : "";
-        const e = Math.min(1, Math.max(0, (a - 0.15) / 0.7)); // eased: holds, then fades quickly
-        const o = a ? String(1 - e * e * (3 - 2 * e)) : "";
-        Array.from(c.children).forEach((x) => {
-          if (x.tagName === "BUTTON") return;
-          (x as HTMLElement).style.transform = t;
-          (x as HTMLElement).style.opacity = o;
-        });
-      });
       dots.current?.querySelectorAll("button").forEach((b, k) => {
         const t = Math.max(0, 1 - Math.abs(p - k)); // 1 on the current photo, 0 away from it
         b.style.width = `${5 + 13 * t}px`;
-        b.style.background = `rgb(${Math.round(142 - 125 * t)},${Math.round(142 - 125 * t)},${Math.round(147 - 130 * t)})`;
+        b.style.background = `rgba(17,17,17,${(0.32 + 0.68 * t).toFixed(3)})`;
       });
     };
     const on = () => {
@@ -216,7 +202,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
           ) : (
             <div
               key={s.src}
-              className={`pg-slide pg-zoomable${zoom?.k === k ? " is-zoomed" : ""}`}
+              className={`pg-slide pg-zoomable${/^#fff(fff)?$/i.test(s.bg) ? " pg-soft" : ""}${zoom?.k === k ? " is-zoomed" : ""}`}
               style={{ background: s.bg, backgroundColor: s.bg.match(/#[0-9a-f]{6}/i)?.[0] }}
               role="button"
               tabIndex={0}
