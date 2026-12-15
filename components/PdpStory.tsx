@@ -127,6 +127,14 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
         </ol>
       </section>
 
+      <section className="ps-sec ps-full" id="full-tutorial">
+        <h2 className="ps-h2">The full tutorial</h2>
+        <p className="ps-full-sub">Every step, start to finish, plus a showcase of what you can do with it. 3 min 39 s.</p>
+        <video className="ps-full-video" controls playsInline preload="none" poster="/videos/mini-full-tutorial-poster.webp" aria-label="Fly Thread Mini full tutorial and showcase">
+          <source src="/videos/mini-full-tutorial.mp4" type="video/mp4" />
+        </video>
+      </section>
+
       <section className="ps-sec">
         <h2 className="ps-h2">Small reel. Big moments.</h2>
         <dl className="ps-specs">

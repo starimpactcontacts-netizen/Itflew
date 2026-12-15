@@ -2352,3 +2352,7 @@ font[style] { background: none !important; box-shadow: none !important; }
     box-shadow: 0 6px 18px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.04);
   }
 }
+
+/* Full-length tutorial video on the product page */
+.ps-full-sub { margin: 10px 0 18px; color: #6e6e73; font-size: 15px; line-height: 1.45; }
+.ps-full-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; object-fit: contain; }
