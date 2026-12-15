@@ -113,6 +113,7 @@ function PayMarks() {
       <span className="pm pm-mc co-mc" aria-label="Mastercard"><i /><i /></span>
       <span className="pm co-amex">AM<br />EX</span>
       <span className="pm co-disc">DISC<b>●</b>VER</span>
+      <span className="pm co-klarna">Klarna.</span>
     </div>
   );
 }
@@ -320,7 +321,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                 buttonHeight: 54,
                 buttonType: { applePay: "plain", googlePay: "plain" },
                 buttonTheme: { applePay: "white-outline", googlePay: "white" },
-                paymentMethods: { applePay: "always", googlePay: "auto", link: "auto", paypal: "never", amazonPay: "never", klarna: "never" },
+                paymentMethods: { applePay: "always", googlePay: "auto", link: "auto", paypal: "never", amazonPay: "never", klarna: "auto" },
                 layout: { maxColumns: 1, overflow: "never" },
               }}
               onReady={(e) => setExpressReady(!!e.availablePaymentMethods)}
