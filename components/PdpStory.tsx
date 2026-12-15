@@ -132,7 +132,7 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
         <FilmPlayer
           src="/videos/mini-full-tutorial.mp4"
           poster="/videos/mini-full-tutorial-poster.webp"
-          kicker="Now showing · 3 min 39 s"
+          kicker="Now showing"
           title="The Full Tutorial"
           credit="Every step of the Fly Thread Mini, then the showcase."
           label="Fly Thread Mini full tutorial and showcase"

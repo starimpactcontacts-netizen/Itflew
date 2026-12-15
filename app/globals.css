@@ -2354,15 +2354,15 @@ font[style] { background: none !important; box-shadow: none !important; }
 }
 
 /* Full-tutorial player (FilmPlayer): quiet cream spiral, site type, minimal controls */
-.film { position: relative; isolation: isolate; overflow: hidden; margin: -64px -5vw -56px; padding: 56px 5vw 52px; background: #f4efe5; color: #111; }
+.film { position: relative; isolation: isolate; overflow: hidden; margin: -64px -5vw -56px; padding: 56px 5vw 52px; background: #f2e9d2; color: #000; }
 .film-swirl { position: absolute; z-index: -1; left: 50%; top: 22%; width: max(240%, 1200px); aspect-ratio: 1; translate: -50% -50%; background: url("/videos/swirl.svg") center / cover; animation: filmSwirl 140s linear infinite; }
-.film::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 90% 70% at 50% 40%, transparent 40%, rgba(244,239,229,.9) 100%); }
+.film::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 70% 150px at 50% 120px, rgba(242,233,210,.94) 40%, rgba(242,233,210,0) 100%); }
 @keyframes filmSwirl { to { rotate: 360deg; } }
 .film-head { text-align: center; margin: 0 auto 26px; max-width: 560px; }
-.film-kicker { display: block; margin-bottom: 12px; font: 500 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #6b6458; }
+.film-kicker { display: block; margin-bottom: 12px; font: 400 13px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: #000; }
 .film-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 9vw, 56px); line-height: 1; -webkit-text-stroke: .025em currentColor; }
-.film-credit { display: block; margin-top: 12px; font: 400 15px/1.5 var(--sans); color: #5c564c; }
-.film-screen { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -18px rgba(40,30,15,.45); }
+.film-credit { display: block; margin-top: 12px; font: 400 17px/1.45 var(--display); color: #000; }
+.film-screen { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -18px rgba(0,0,0,.5); }
 .film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
 .film-grain, .film-vignette { position: absolute; inset: 0; pointer-events: none; }
 .film-vignette { background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.35) 100%); }
@@ -2375,9 +2375,9 @@ font[style] { background: none !important; box-shadow: none !important; }
 .film-roll { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.12); border: 0; padding: 0; cursor: pointer; }
 .film-roll-dot { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; padding-left: 3px; color: #111; background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .2s; }
 .film-roll:active .film-roll-dot { transform: scale(.94); }
-.film-bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 0 2px; color: #111; }
+.film-bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 10px; border-radius: 999px; background: rgba(242,233,210,.92); color: #000; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
 .film-btn { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; border: 0; background: none; color: #111; cursor: pointer; }
-.film-time { flex: none; font: 500 12px/1 var(--sans); font-variant-numeric: tabular-nums; color: #5c564c; }
+.film-time { flex: none; font: 400 14px/1 var(--display); font-variant-numeric: tabular-nums; color: #000; }
 .film-seek { flex: 1; min-width: 40px; height: 22px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .film-seek::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, #111 var(--p), rgba(17,17,17,.18) var(--p)); }
 .film-seek::-moz-range-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, #111 var(--p), rgba(17,17,17,.18) var(--p)); }
