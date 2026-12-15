@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 // Keys match the ones the product pages already used, so earlier saves carry over.
 export const WISH_KEYS: Record<string, string> = {
   "fly-thread-max": "itflew-wish-max",
-  "fly-thread-pro-2026": "itflew-wish-pro26",
+  "fly-thread-pro-2": "itflew-wish-pro2",
   "fly-thread-pro": "itflew-wish-pro",
   "fly-thread": "itflew-wish-itr",
   "fly-ring": "itflew-wish-ring",

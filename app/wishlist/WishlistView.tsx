@@ -10,7 +10,7 @@ import { useCart } from "@/components/CartProvider";
 // Product shots for the cards (3:4, same as the product page galleries)
 const CARD: Record<string, { src: string; w: number; h: number; bg: string }> = {
   "fly-thread-max": { src: "/product/fly-thread-max.webp", w: 1024, h: 1024, bg: "#ffffff" },
-  "fly-thread-pro-2026": { src: "/product/fly-thread-pro-2026.webp", w: 1024, h: 1024, bg: "#ffffff" },
+  "fly-thread-pro-2": { src: "/product/fly-thread-pro-2.webp", w: 1024, h: 1024, bg: "#ffffff" },
   "fly-thread-pro": { src: "/product/fly-thread-pro-1.webp", w: 843, h: 1264, bg: "#000000" },
   "fly-thread": { src: "/product/reel-three-v1-w.webp", w: 896, h: 1200, bg: "#ffffff" },
   "fly-ring": { src: "/product/fly-ring-1.webp", w: 896, h: 1200, bg: "#0a0908" },
