@@ -127,6 +127,12 @@ export default function PdpBuy({
         {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart{qty > 1 ? <> · <span translate="no">{fmt(unitPrice(product.slug, cur) * qty, cur)}</span></> : ""}</>}
       </button>
       <button className="dr-advisor" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>Questions? Chat with us</button>
+      <ul className="dr-pay" aria-label="Accepted payment methods">
+        {["apple-pay", "google-pay", "visa", "mastercard", "amex", "discover", "klarna"].map((m) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <li key={m}><img src={`/pay/${m}.svg`} alt={m.replace("-", " ")} width={38} height={24} loading="lazy" /></li>
+        ))}
+      </ul>
       <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? product.comingSoon ? <><strong className="dr-instock">Coming soon</strong> · Tap the heart to save it.</> : <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Arrives in 7–15 business days, or 3–5 with express · 14-day returns.</>}</span></p>
 
       {!product.soldOut && <div className={`dr-sticky${sticky ? " show" : ""}`} aria-hidden={!sticky}>

@@ -1220,6 +1220,8 @@ button.dr-row { width: 100%; background: none; border: 0; text-align: left; font
 .dr .dr-opts { margin-top: 26px; }
 .dr-pill { justify-content: center; height: 58px; border-radius: 999px; background: #000; font-size: clamp(16px, 4.4vw, 18px); margin-top: 26px; }
 .dr-pill:hover { background: #222; }
+.dr-pay { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; list-style: none; margin: 18px 0 0; padding: 0; }
+.dr-pay img { display: block; width: 38px; height: 24px; border-radius: 4px; }
 .dr-advisor { display: block; margin: 20px auto 0; background: none; border: 0; padding: 0 0 3px; font: inherit; font-size: 16px; color: #000; border-bottom: 1px solid currentColor; cursor: pointer; }
 .dr-ship { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 26px 0 0; font-size: 15px; color: #555; text-align: center; }
 .dr-ship i { width: 7px; height: 7px; border-radius: 50%; background: #000; flex: none; }
