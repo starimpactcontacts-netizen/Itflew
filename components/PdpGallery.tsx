@@ -62,6 +62,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
   const [paused, setPaused] = useState(false);
   const userPaused = useRef(false);
   const rail = useRef<HTMLDivElement>(null);
+  const dots = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [open, setOpen] = useState(false);
   // laptop zoom: click a photo to zoom into that spot, move to pan, click again to zoom out
@@ -79,13 +80,38 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
   useEffect(() => {
     const el = rail.current;
     if (!el) return;
-    const on = () => setI(Math.round(el.scrollLeft / el.clientWidth));
+    // While swiping: photos cross-fade almost in place (so cut-off edges never slide into view),
+    // and the dot pill stretches smoothly from one dot to the next, following the finger.
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const w = el.clientWidth;
+      if (!w || el.scrollWidth <= w + 1) return; // stacked layout (desktop): nothing to animate
+      const p = el.scrollLeft / w;
+      Array.from(el.children).forEach((c, k) => {
+        const d = k - p;
+        const a = Math.min(1, Math.abs(d));
+        (c as HTMLElement).style.transform = a ? `translateX(${-d * 88}%)` : "";
+        (c as HTMLElement).style.opacity = a ? String(Math.max(0, 1 - a * a * 1.1)) : "";
+        (c as HTMLElement).style.zIndex = String(a < 0.5 ? 2 : 1);
+      });
+      dots.current?.querySelectorAll("button").forEach((b, k) => {
+        const t = Math.max(0, 1 - Math.abs(p - k)); // 1 on the current photo, 0 away from it
+        b.style.width = `${5 + 13 * t}px`;
+        b.style.background = `rgb(${Math.round(142 - 125 * t)},${Math.round(142 - 125 * t)},${Math.round(147 - 130 * t)})`;
+      });
+    };
+    const on = () => {
+      setI(Math.round(el.scrollLeft / el.clientWidth));
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    paint();
     // deep link from the home page cards, e.g. ?view=jacket
     const view = new URLSearchParams(window.location.search).get("view");
     const target = view === "jacket" && SHOTS[2] ? SLIDES.indexOf(SHOTS[2]) : view === "video" ? SLIDES.indexOf("video") : -1;
     if (target > 0) requestAnimationFrame(() => { el.scrollTo({ left: target * el.clientWidth }); setI(target); });
     el.addEventListener("scroll", on, { passive: true });
-    return () => el.removeEventListener("scroll", on);
+    return () => { el.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -220,7 +246,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3"><path d="M9 4l8 8-8 8" /></svg>
       </button>
       {SLIDES.length > 1 && (
-        <div className="pg-dots" role="tablist" aria-label="Photos">
+        <div className="pg-dots" ref={dots} role="tablist" aria-label="Photos">
           {SLIDES.map((_, k) => (
             <button
               key={k}

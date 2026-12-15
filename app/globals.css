@@ -1833,10 +1833,10 @@ body:has(main.pd) { background: #fff; }
 
 /* Gallery: dot pill under the photos (replaces the top progress line) */
 .pg { background: #fff; }
-.pg-dots { align-self: center; display: flex; align-items: center; gap: 9px; margin: 16px auto 4px; padding: 9px 14px; border-radius: 999px; background: #ececee; width: max-content; }
-.pg-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #8e8e93; cursor: pointer; transition: width .3s cubic-bezier(.2,.8,.2,1), background .3s; }
-.pg-dots button.is-on { width: 30px; background: #111; }
-.pg-dots button::after { content: ""; position: absolute; inset: -10px -4px; }
+.pg-dots { align-self: center; display: flex; align-items: center; gap: 6px; margin: 14px auto 4px; padding: 6px 7px; border-radius: 999px; background: #e9e9eb; width: max-content; }
+.pg-dots button { width: 5px; height: 5px; padding: 0; border: 0; border-radius: 999px; background: #8e8e93; cursor: pointer; }
+.pg-dots button.is-on { width: 18px; background: #111; }
+.pg-dots button::after { content: ""; position: absolute; inset: -12px -3px; }
 .pg-dots button { position: relative; }
 @media (min-width: 900px) { .pd-top .pg-dots { display: none; } }
 .pg .pg-zoom, .pg .pg-next { display: none !important; } /* tap the photo to zoom, swipe or use the dots to move */
