@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Rye, Pinyon_Script } from "next/font/google";
+
+const rye = Rye({ weight: "400", subsets: ["latin"], display: "swap", variable: "--f-rye" });
+const script = Pinyon_Script({ weight: "400", subsets: ["latin"], display: "swap", variable: "--f-script" });
 
 // Classic-cinema player for the vintage-style tutorial: film-strip frame, grain and flicker,
 // a 3-2-1 film leader before it rolls, and lilac title-card controls.
@@ -58,12 +62,15 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
   };
 
   return (
-    <div className="film">
+    <div className={`film ${rye.variable} ${script.variable}`}>
+      <span className="film-swirl" aria-hidden />
       <div className="film-head">
-        <span className="film-kicker">{kicker}</span>
+        <span className="film-kicker"><span>{kicker}</span></span>
         <h2 className="film-title">{title}</h2>
-        <span className="film-credit">{credit}</span>
+        <span className="film-credit"><span>{credit}</span></span>
       </div>
+
+      <div className="film-marquee">
 
       <div className={`film-screen is-${stage}${playing ? " is-playing" : ""}`}>
         <video
@@ -87,8 +94,13 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
 
         {stage === "idle" && (
           <button type="button" className="film-roll" onClick={roll} aria-label={`Play ${label}`}>
-            <span className="film-roll-ring"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
-            <span className="film-roll-text">Roll the film</span>
+            <span className="film-roll-badge">
+              <svg className="film-roll-words" viewBox="0 0 120 120" aria-hidden>
+                <defs><path id="filmRollArc" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" /></defs>
+                <text><textPath href="#filmRollArc">ROLL THE FILM ✦ ROLL THE FILM ✦ </textPath></text>
+              </svg>
+              <span className="film-roll-dot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+            </span>
           </button>
         )}
 
@@ -100,6 +112,7 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
             <span className="film-leader-n">{count}</span>
           </div>
         )}
+      </div>
       </div>
 
       <div className="film-bar">
