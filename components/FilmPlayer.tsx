@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Rye, Pinyon_Script } from "next/font/google";
+import { useRef, useState } from "react";
 
-const rye = Rye({ weight: "400", subsets: ["latin"], display: "swap", variable: "--f-rye" });
-const script = Pinyon_Script({ weight: "400", subsets: ["latin"], display: "swap", variable: "--f-script" });
 
-// Classic-cinema player for the vintage-style tutorial: film-strip frame, grain and flicker,
-// a 3-2-1 film leader before it rolls, and lilac title-card controls.
+// Quiet player for the vintage-style tutorial: soft cream spiral behind, light film grain, minimal controls.
 const fmt = (t: number) => {
   if (!isFinite(t) || t < 0) t = 0;
   const m = Math.floor(t / 60), s = Math.floor(t % 60);
@@ -16,30 +12,18 @@ const fmt = (t: number) => {
 
 export default function FilmPlayer({ src, poster, title, kicker, credit, label }: { src: string; poster: string; title: string; kicker: string; credit: string; label: string }) {
   const v = useRef<HTMLVideoElement>(null);
-  const [stage, setStage] = useState<"idle" | "leader" | "rolling">("idle");
-  const [count, setCount] = useState(3);
+  const [stage, setStage] = useState<"idle" | "rolling">("idle");
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
   const [dur, setDur] = useState(0);
   const [muted, setMuted] = useState(false);
-  const timers = useRef<number[]>([]);
-
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   const roll = () => {
     const el = v.current;
     if (!el) return;
-    // Unlock playback inside the tap (iPhone only lets a tap start sound), then run the leader.
     el.muted = muted;
-    el.play().then(() => el.pause()).catch(() => {});
-    setStage("leader");
-    setCount(3);
-    [1, 2].forEach((k) => timers.current.push(window.setTimeout(() => setCount(3 - k), k * 800)));
-    timers.current.push(window.setTimeout(() => {
-      el.currentTime = 0;
-      el.play().catch(() => setStage("idle"));
-      setStage("rolling");
-    }, 2400));
+    setStage("rolling");
+    el.play().catch(() => setStage("idle"));
   };
 
   const toggle = () => {
@@ -62,15 +46,14 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
   };
 
   return (
-    <div className={`film ${rye.variable} ${script.variable}`}>
+    <div className="film">
       <span className="film-swirl" aria-hidden />
       <div className="film-head">
-        <span className="film-kicker"><span>{kicker}</span></span>
+        <span className="film-kicker">{kicker}</span>
         <h2 className="film-title">{title}</h2>
-        <span className="film-credit"><span>{credit}</span></span>
+        <span className="film-credit">{credit}</span>
       </div>
 
-      <div className="film-marquee">
 
       <div className={`film-screen is-${stage}${playing ? " is-playing" : ""}`}>
         <video
@@ -94,25 +77,10 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
 
         {stage === "idle" && (
           <button type="button" className="film-roll" onClick={roll} aria-label={`Play ${label}`}>
-            <span className="film-roll-badge">
-              <svg className="film-roll-words" viewBox="0 0 120 120" aria-hidden>
-                <defs><path id="filmRollArc" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" /></defs>
-                <text><textPath href="#filmRollArc">ROLL THE FILM ✦ ROLL THE FILM ✦ </textPath></text>
-              </svg>
-              <span className="film-roll-dot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
-            </span>
+            <span className="film-roll-dot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
           </button>
         )}
 
-        {stage === "leader" && (
-          <div className="film-leader" aria-hidden>
-            <span className="film-leader-sweep" key={count} />
-            <span className="film-leader-cross" />
-            <span className="film-leader-ring" />
-            <span className="film-leader-n">{count}</span>
-          </div>
-        )}
-      </div>
       </div>
 
       <div className="film-bar">
