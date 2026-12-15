@@ -2287,6 +2287,8 @@ font[style] { background: none !important; box-shadow: none !important; }
 
 /* Partner link: arrival note on the product page, and the link card in the toolkit */
 .dr-ref { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 6px 12px; border-radius: 980px; background: #f2f2f2; font-size: 13px; color: #111; }
+.dr-klarna { margin: 4px 0 0; font-size: 13px; color: #6e6e73; }
+.dr-klarna-logo { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 5px; background: #ffb3c7; color: #0b051d; font-weight: 700; font-size: 12px; letter-spacing: -.01em; }
 .dr-ref span { font-weight: 600; letter-spacing: .02em; }
 .pt-link { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 18px 18px 18px 22px; background: var(--soft); border-radius: 18px; }
 .pt-link > div { flex: 1; min-width: 0; }

@@ -100,6 +100,7 @@ export default function PdpBuy({
         <a href="#reviews" className="dr-rating"><Stars value={rating.avg} size={15} /><span>({rating.count})</span></a>
       )}
       <p className="dr-price" translate="no">{fmt(unitPrice(product.slug, cur), cur)}</p>
+      {!product.soldOut && <p className="dr-klarna">Or pay later with <span className="dr-klarna-logo" translate="no">Klarna.</span></p>}
       {refCode && <p className="dr-ref"><span translate="no">{refCode}</span> sent you · Free shipping applied</p>}
 
       <div className="dr-opts">
