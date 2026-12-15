@@ -2353,48 +2353,43 @@ font[style] { background: none !important; box-shadow: none !important; }
   }
 }
 
-/* Full-tutorial player (FilmPlayer): old-Hollywood black & white stage */
-.ps-full { padding: 0; background: #070707; border-bottom: 0; }
-.bw { position: relative; isolation: isolate; overflow: hidden; padding: 56px 18px 64px; background: #070707; color: #f2f2f2; text-align: center; }
-/* velvet curtain folds */
-.bw-curtain { position: absolute; inset: 0; z-index: -3;
-  background:
-    linear-gradient(to bottom, rgba(0,0,0,.65), transparent 22%, transparent 70%, rgba(0,0,0,.85)),
-    repeating-linear-gradient(90deg, #0b0b0b 0, #1d1d1d 14px, #2b2b2b 22px, #171717 34px, #0a0a0a 46px); }
-/* spotlight that drifts slowly across the curtain */
-.bw-spot { position: absolute; z-index: -2; left: 50%; top: 4%; width: 125%; max-width: 900px; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,.26) 0 38%, rgba(255,255,255,.12) 52%, transparent 68%); mix-blend-mode: screen;
-  animation: bwSpot 11s ease-in-out infinite alternate; }
-@keyframes bwSpot { from { translate: -56% 0; } to { translate: -44% 4%; } }
-/* dust, hairs and scratches, jumping frame to frame like old stock */
-.bw-dust { position: absolute; inset: -20%; z-index: 4; pointer-events: none; opacity: .5; background: url("/videos/tut-dust.webp") 0 0 / 520px 520px; animation: bwDust .9s steps(1) infinite; }
+/* Full-tutorial player (FilmPlayer): black & white picture house; the player is the clapperboard */
+.ps-full { padding: 0; background: #050505; border-bottom: 0; }
+.bw { position: relative; isolation: isolate; overflow: hidden; padding: 64px 20px 64px; color: #f2f2f2; text-align: center;
+  background: #050505 url("/videos/tut-curtain.jpg") center 0 / cover no-repeat; }
+.bw::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(5,5,5,.25), transparent 30%, transparent 62%, rgba(5,5,5,.92)); }
+.bw-dust { position: absolute; inset: -20%; z-index: 5; pointer-events: none; opacity: .32; background: url("/videos/tut-dust.webp") 0 0 / 520px 520px; animation: bwDust .9s steps(1) infinite; }
 @keyframes bwDust { 0% { background-position: 0 0; } 20% { background-position: -180px 90px; } 40% { background-position: 140px -220px; } 60% { background-position: -60px 260px; } 80% { background-position: 230px 40px; } }
-.bw::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.7) 100%); animation: bwFlick 3.4s steps(1) infinite; }
-@keyframes bwFlick { 0%,100% { opacity: 1; } 23% { opacity: .82; } 25% { opacity: 1; } 61% { opacity: .9; } 63% { opacity: 1; } }
-.bw-head { position: relative; z-index: 2; }
-.bw-kicker { display: block; font: 400 12px/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: rgba(242,242,242,.75); }
-.bw-title { margin: 12px 0 0; font-size: clamp(58px, 17vw, 110px); font-weight: 400; line-height: .95; color: #f4f4f4; rotate: -6deg;
-  text-shadow: 1px 1px 0 #bdbdbd, 2px 2px 0 #9a9a9a, 3px 3px 0 #7a7a7a, 4px 4px 0 #5c5c5c, 5px 5px 0 #3f3f3f, 8px 10px 14px rgba(0,0,0,.7); }
-/* the screen hangs on puppet strings and sways */
-.bw-rig { position: relative; z-index: 3; margin: 20px auto 0; max-width: 900px; padding-top: 70px; }
-.bw.is-on .bw-dust { opacity: .22; }
-.bw-strings { position: absolute; left: 0; top: 0; width: 100%; height: 72px; overflow: visible; }
-.bw-strings path { fill: none; stroke: rgba(255,255,255,.55); stroke-width: .6; vector-effect: non-scaling-stroke; }
-.bw-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 0 0 7px #0d0d0d, 0 0 0 8px rgba(255,255,255,.12), 0 30px 50px rgba(0,0,0,.7); }
+.bw.is-on .bw-dust { opacity: .14; }
+.bw-head { position: relative; }
+.bw-kicker { display: block; font: 400 12px/1 var(--display); letter-spacing: .36em; text-transform: uppercase; color: rgba(242,242,242,.78); }
+.bw-title { margin: 14px 0 0; font: 400 clamp(38px, 11.5vw, 76px)/.98 var(--display); text-transform: uppercase; letter-spacing: .01em; -webkit-text-stroke: .025em currentColor; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.6); text-wrap: balance; }
+/* clapperboard */
+.bw-board { position: relative; max-width: 860px; margin: calc(min(26vw, 250px) + 34px) auto 0; filter: drop-shadow(0 26px 34px rgba(0,0,0,.75)); }
+.bw-sticks { position: relative; aspect-ratio: 900 / 113; }
+.bw-sticks img { position: absolute; left: 0; width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none; }
+.bw-stick-bot { top: 0; }
+.bw-stick-top { top: 1px; transform-origin: 1.5% 96%; rotate: -16deg; translate: 0 -100%; }
+/* idle: the stick lifts a touch every few seconds, asking to be tapped */
+.bw.is-idle .bw-stick-top { animation: bwTease 3.2s ease-in-out infinite; }
+@keyframes bwTease { 0%, 72%, 100% { rotate: -16deg; } 82% { rotate: -22deg; } 90% { rotate: -16deg; } }
+.bw.is-clap .bw-stick-top, .bw.is-on .bw-stick-top { animation: bwClap .34s cubic-bezier(.7,0,.95,.5) forwards; }
+@keyframes bwClap { 0% { rotate: -16deg; } 70% { rotate: 0deg; } 82% { rotate: -2deg; } 100% { rotate: 0deg; } }
+.bw-slate { position: relative; padding: 10px; background: #101010; border-radius: 0 0 10px 10px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -30px 50px rgba(0,0,0,.5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.bw-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border-radius: 2px; }
 .bw-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
 .bw.is-on .bw-video { object-fit: contain; }
-.bw-hit { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.12); cursor: pointer; }
-/* the clapperboard is the play button: tap it, it claps, the film rolls */
-.bw-slate-btn { position: relative; z-index: 4; display: block; width: 210px; margin: -58px auto 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; rotate: -4deg; transition: transform .2s, opacity .5s .45s; }
-.bw-slate-btn:active { transform: scale(.96); }
-.bw-slate { display: block; width: 100%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.7)); }
-.bw-slate-stick { transform-box: fill-box; transform-origin: 3% 100%; rotate: -24deg; animation: bwTease 2.8s ease-in-out infinite; }
-@keyframes bwTease { 0%, 70%, 100% { rotate: -24deg; } 80% { rotate: -10deg; } 88% { rotate: -24deg; } }
-.bw.is-clap .bw-slate-stick, .bw.is-on .bw-slate-stick { animation: bwClap .3s cubic-bezier(.6,0,.9,.4) forwards; }
-@keyframes bwClap { from { rotate: -24deg; } to { rotate: 0deg; } }
-.bw-slate-cue { display: block; margin-top: 12px; font: 400 12px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: rgba(242,242,242,.8); rotate: 4deg; }
-.bw.is-on .bw-slate-btn { opacity: 0; pointer-events: none; }
-.bw-sub { position: relative; z-index: 3; margin: 30px auto 0; max-width: 28ch; font: 400 18px/1.45 var(--display); color: rgba(242,242,242,.82); }
-@media (min-width: 900px) { .bw { padding: 90px 5vw 100px; } .bw-slate-btn { width: 260px; margin-top: -70px; } }
-@media (prefers-reduced-motion: reduce) { .bw-spot, .bw-dust, .bw::after, .bw-slate-stick { animation: none; } }
+.bw-cells { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 10px 0 0; border-top: 1.5px solid rgba(240,240,240,.75); }
+.bw-cells > div { padding: 8px 10px 4px; text-align: left; }
+.bw-cells > div + div { border-left: 1.5px solid rgba(240,240,240,.75); }
+.bw-cells dt { font: 400 10px/1 var(--display); letter-spacing: .24em; text-transform: uppercase; color: rgba(240,240,240,.6); }
+.bw-cells dd { margin: 6px 0 0; font: 400 22px/1 var(--display); color: #f4f4f4; }
+.bw-hit { position: absolute; inset: -60px 0 0; z-index: 3; display: flex; align-items: flex-end; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bw-cue { translate: 0 44px; font: 400 12px/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: rgba(242,242,242,.85); }
+.bw.is-clap .bw-cue { opacity: 0; transition: opacity .2s; }
+.bw-sub { position: relative; margin: 64px auto 0; max-width: 30ch; font: 400 17px/1.45 var(--display); color: rgba(242,242,242,.78); }
+@media (min-width: 900px) { .bw { padding: 96px 5vw 100px; }  .bw-slate { padding: 14px; } .bw-cells dd { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .bw-dust, .bw-stick-top { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .film-grain, .film-vignette { animation: none; } }
