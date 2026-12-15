@@ -2353,6 +2353,57 @@ font[style] { background: none !important; box-shadow: none !important; }
   }
 }
 
-/* Full-length tutorial video on the product page */
-.ps-full-sub { margin: 10px 0 18px; color: #6e6e73; font-size: 15px; line-height: 1.45; }
-.ps-full-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; object-fit: contain; }
+/* Classic-cinema player (FilmPlayer) */
+.film {
+  --lilac: #ecdcf0; --lilac-deep: #b9a3c2; --stock: #0c0d0b;
+  position: relative; margin: 0 -5vw; padding: 34px 18px 30px; background: var(--stock); color: var(--lilac);
+  background-image: radial-gradient(120% 80% at 50% 0%, #22251f 0%, #0c0d0b 70%);
+}
+/* sprocket holes along the top and bottom edge, like a strip of film */
+.film::before, .film::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 14px;
+  background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(236,220,240,.13) 10px 22px, transparent 22px 32px);
+  -webkit-mask: linear-gradient(#000 0 0) center / 100% 8px no-repeat; mask: linear-gradient(#000 0 0) center / 100% 8px no-repeat;
+}
+.film::before { top: 6px; } .film::after { bottom: 6px; }
+.film-head { text-align: center; margin: 6px 0 20px; }
+.film-kicker { display: block; font: italic 400 26px/1 "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive; color: var(--lilac); text-shadow: 0 1px 0 #000, 0 0 14px rgba(236,220,240,.25); }
+.film-title {
+  margin: 6px 0 8px; font: 700 clamp(30px, 9vw, 54px)/1 "Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, serif;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--lilac);
+  text-shadow: 1px 1px 0 #5a4a60, 2px 2px 0 #2a222d, 0 0 22px rgba(236,220,240,.25);
+}
+.film-credit { display: block; font: 500 11px/1.4 "Courier New", Courier, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--lilac-deep); }
+.film-screen { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px / 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(236,220,240,.12), 0 18px 40px rgba(0,0,0,.6), 0 0 60px rgba(236,220,240,.06); }
+.film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.film-grain, .film-vignette { position: absolute; inset: 0; pointer-events: none; }
+.film-vignette { background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); animation: filmFlicker 3.2s infinite steps(1); }
+.film-grain {
+  inset: -50%; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: filmGrain .6s steps(4) infinite;
+}
+@keyframes filmGrain { 0% { transform: translate(0,0); } 25% { transform: translate(-6%,4%); } 50% { transform: translate(5%,-5%); } 75% { transform: translate(-4%,-3%); } 100% { transform: translate(3%,6%); } }
+@keyframes filmFlicker { 0%,100% { opacity: 1; } 31% { opacity: .86; } 33% { opacity: 1; } 64% { opacity: .92; } 66% { opacity: 1; } }
+.film-roll { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: rgba(0,0,0,.3); border: 0; cursor: pointer; color: var(--lilac); }
+.film-roll-ring { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid var(--lilac); background: rgba(12,13,11,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 0 0 6px rgba(236,220,240,.08), 0 0 24px rgba(236,220,240,.25); padding-left: 4px; transition: transform .2s; }
+.film-roll:active .film-roll-ring { transform: scale(.94); }
+.film-roll-text { font: 700 13px/1 "Didot", "Bodoni 72", Georgia, serif; letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 2px #000; }
+/* 3-2-1 film leader */
+.film-leader { position: absolute; inset: 0; display: grid; place-items: center; background: #8d8a83; color: #111; }
+.film-leader-sweep { position: absolute; width: 160%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(rgba(0,0,0,.35) 0deg, rgba(0,0,0,.35) var(--a, 0deg), transparent var(--a, 0deg)); animation: filmSweep .8s linear forwards; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes filmSweep { to { --a: 360deg; } }
+.film-leader-cross { position: absolute; inset: 0; background: linear-gradient(#111 0 0) center / 1.5px 100% no-repeat, linear-gradient(#111 0 0) center / 100% 1.5px no-repeat; opacity: .7; }
+.film-leader-ring { position: absolute; height: 74%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #f4f1ea; box-shadow: 0 0 0 7px rgba(0,0,0,.25), inset 0 0 0 7px rgba(0,0,0,.18); }
+.film-leader-n { position: relative; font: 700 clamp(60px, 22vw, 120px)/1 "Didot", "Bodoni 72", Georgia, serif; color: #111; }
+.film-bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(236,220,240,.18); background: rgba(236,220,240,.05); }
+.film-btn { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; border: 0; background: none; color: var(--lilac); cursor: pointer; }
+.film-time { flex: none; font: 600 12px/1 "Courier New", Courier, monospace; letter-spacing: .06em; color: var(--lilac-deep); }
+.film-seek { flex: 1; min-width: 40px; height: 22px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.film-seek::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--lilac) var(--p), rgba(236,220,240,.2) var(--p)); }
+.film-seek::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--lilac) var(--p), rgba(236,220,240,.2) var(--p)); }
+.film-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; margin-top: -5px; border-radius: 50%; background: var(--lilac); box-shadow: 0 0 10px rgba(236,220,240,.6); }
+.film-seek::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: var(--lilac); }
+@media (min-width: 900px) { .film { margin: 0; border-radius: 18px; padding: 44px 40px 36px; } }
+@media (prefers-reduced-motion: reduce) { .film-grain, .film-vignette { animation: none; } }

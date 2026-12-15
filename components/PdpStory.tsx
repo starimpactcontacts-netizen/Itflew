@@ -1,3 +1,4 @@
+import FilmPlayer from "./FilmPlayer";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ShipPrice } from "./Price";
@@ -128,11 +129,14 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
       </section>
 
       <section className="ps-sec ps-full" id="full-tutorial">
-        <h2 className="ps-h2">The full tutorial</h2>
-        <p className="ps-full-sub">Every step, start to finish, plus a showcase of what you can do with it. 3 min 39 s.</p>
-        <video className="ps-full-video" controls playsInline preload="none" poster="/videos/mini-full-tutorial-poster.webp" aria-label="Fly Thread Mini full tutorial and showcase">
-          <source src="/videos/mini-full-tutorial.mp4" type="video/mp4" />
-        </video>
+        <FilmPlayer
+          src="/videos/mini-full-tutorial.mp4"
+          poster="/videos/mini-full-tutorial-poster.webp"
+          kicker="now showing"
+          title="The Full Tutorial"
+          credit="Fly Thread Mini · every step & a showcase · 3 min 39 s"
+          label="Fly Thread Mini full tutorial and showcase"
+        />
       </section>
 
       <section className="ps-sec">
