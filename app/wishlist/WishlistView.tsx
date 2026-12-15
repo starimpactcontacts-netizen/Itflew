@@ -9,6 +9,7 @@ import { useCart } from "@/components/CartProvider";
 
 // Product shots for the cards (3:4, same as the product page galleries)
 const CARD: Record<string, { src: string; w: number; h: number; bg: string }> = {
+  "fly-thread-max": { src: "/product/fly-thread-max.webp", w: 1024, h: 1024, bg: "#ffffff" },
   "fly-thread-pro": { src: "/product/fly-thread-pro-1.webp", w: 843, h: 1264, bg: "#000000" },
   "fly-thread": { src: "/product/reel-three-v1-w.webp", w: 896, h: 1200, bg: "#ffffff" },
   "fly-ring": { src: "/product/fly-ring-1.webp", w: 896, h: 1200, bg: "#0a0908" },
@@ -39,7 +40,7 @@ function Card({ slug, saved, toggle }: { slug: string; saved: boolean; toggle: (
       </div>
       <Link href={href} className="wl-name">{p.name}</Link>
       <p className="wl-price"><Price slug={p.slug} /></p>
-      <button type="button" className="wl-add" onClick={() => add(1, slug)} disabled={p.soldOut}>{p.soldOut ? "Out of stock" : "Add to cart"}</button>
+      <button type="button" className="wl-add" onClick={() => add(1, slug)} disabled={p.soldOut}>{p.soldOut ? (p.comingSoon ? "Coming soon" : "Out of stock") : "Add to cart"}</button>
     </article>
   );
 }

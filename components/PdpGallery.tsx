@@ -5,7 +5,30 @@ import { useEffect, useRef, useState } from "react";
 import Inspector from "./Inspector";
 
 // Product photos: 3:4, subject centred, 2x super-resolved (see public/product).
-type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain" };
+// dims: measuring lines drawn over the photo, in the photo's own pixel coordinates
+export type Dim = { x1: number; y1: number; x2: number; y2: number; label: string; lx: number; ly: number; rot?: number };
+type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain"; dims?: Dim[] };
+
+function Dims({ dims, w, h }: { dims: Dim[]; w: number; h: number }) {
+  return (
+    <svg className="pg-dims" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden>
+      {dims.map((d, n) => {
+        const len = Math.hypot(d.x2 - d.x1, d.y2 - d.y1);
+        const ux = (d.x2 - d.x1) / len, uy = (d.y2 - d.y1) / len;
+        const t = 9; // end tick half-length, perpendicular to the line
+        const tick = (x: number, y: number) => `M${x - uy * t} ${y + ux * t}L${x + uy * t} ${y - ux * t}`;
+        const delay = 0.35 + n * 0.45;
+        return (
+          <g key={n} style={{ ["--d" as string]: `${delay}s` }}>
+            <path className="pg-dim-tick" d={tick(d.x1, d.y1) + tick(d.x2, d.y2)} />
+            <path className="pg-dim-line" d={`M${d.x1} ${d.y1}L${d.x2} ${d.y2}`} style={{ strokeDasharray: len, strokeDashoffset: len }} />
+            <text className="pg-dim-label" x={d.lx} y={d.ly} transform={d.rot ? `rotate(${d.rot} ${d.lx} ${d.ly})` : undefined} textAnchor="middle" dominantBaseline="middle">{d.label}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-three-v1-w.webp", alt: "Three Fly Thread Mini reels with clips and invisible thread, the Buy 1, Get 3 pack", w: 896, h: 1200, bg: "#ffffff" },
@@ -163,6 +186,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
                 className="pg-img"
                 style={{ objectFit: s.fit ?? "cover", ...(zoom?.k === k ? { transform: "scale(2.4)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : {}) }}
               />
+              {s.dims && i === k && zoom?.k !== k && <Dims dims={s.dims} w={s.w} h={s.h} />}
             </div>
           )
         )}

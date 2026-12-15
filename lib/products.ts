@@ -67,7 +67,26 @@ export const PRO: Product = {
   ],
 };
 
-export const CATALOG: Record<string, Product> = { [PRO.slug]: PRO, [ITR.slug]: ITR, [RING.slug]: RING };
+export const MAX: Product = {
+  slug: "fly-thread-max",
+  name: "Fly Thread Max",
+  short: "Premium motorised reel",
+  image: "/product/fly-thread-max-thumb.webp",
+  bagNote: () => "Rechargeable reel · ready to perform",
+  price: 120,
+  soldOut: true,
+  comingSoon: true,
+  blurb:
+    "The top of the Fly Thread line. A pocket-size motorised reel, 6.5 × 5.3 × 2.5 cm, with an on/off switch, a press button on top and USB-C charging.",
+  details: [
+    "Pocket size: 6.5 × 5.3 × 2.5 cm",
+    "Rechargeable over USB-C",
+    "On/off switch on the side",
+    "Press button on top",
+  ],
+};
+
+export const CATALOG: Record<string, Product> = { [MAX.slug]: MAX, [PRO.slug]: PRO, [ITR.slug]: ITR, [RING.slug]: RING };
 export const productBySlug = (slug: string) => CATALOG[slug];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;
