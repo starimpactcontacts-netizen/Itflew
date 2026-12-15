@@ -2320,3 +2320,14 @@ font[style] { background: none !important; box-shadow: none !important; }
 @keyframes pgDimDraw { to { stroke-dashoffset: 0; } }
 @keyframes pgDimFade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pg-dim-line { animation-duration: .01s; } .pg-dim-tick, .pg-dim-label { animation-duration: .01s; } }
+
+/* Circled callout over a product photo */
+.pg-call-ring { fill: none; stroke: #111; stroke-width: 2.5; animation: pgDimDraw .9s cubic-bezier(.4,0,.2,1) .3s forwards; }
+.pg-call-dash { fill: none; stroke: #111; stroke-width: 2; stroke-dasharray: 8 10; opacity: 0; animation: pgDimFade .5s ease 1s forwards; }
+.pg-call-spin { animation: pgCallIn .7s cubic-bezier(.2,.8,.2,1) 1s both, pgCallSpin 24s linear 1s infinite; }
+.pg-call-line { fill: none; stroke: #111; stroke-width: 2; animation: pgDimDraw .6s ease 1.1s forwards; }
+.pg-call-text { font: 600 40px -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; fill: #111; opacity: 0; animation: pgCallText .5s ease 1.6s forwards; }
+@keyframes pgCallIn { from { transform: scale(.85); } to { transform: scale(1); } }
+@keyframes pgCallSpin { to { transform: rotate(360deg); } }
+@keyframes pgCallText { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pg-call-spin { animation: none; } .pg-call-ring, .pg-call-line, .pg-call-dash, .pg-call-text { animation-duration: .01s; animation-delay: 0s; } }

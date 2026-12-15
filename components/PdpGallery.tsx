@@ -7,7 +7,24 @@ import Inspector from "./Inspector";
 // Product photos: 3:4, subject centred, 2x super-resolved (see public/product).
 // dims: measuring lines drawn over the photo, in the photo's own pixel coordinates
 export type Dim = { x1: number; y1: number; x2: number; y2: number; label: string; lx: number; ly: number; rot?: number };
-type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain"; dims?: Dim[] };
+// callout: a circle around part of the photo with a leader line to a label
+export type Callout = { cx: number; cy: number; r: number; text: string; tx: number; ty: number; line: [number, number][] };
+export type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain"; dims?: Dim[]; callout?: Callout };
+
+function CalloutSvg({ c, w, h }: { c: Callout; w: number; h: number }) {
+  const circ = 2 * Math.PI * c.r;
+  const lineLen = c.line.slice(1).reduce((t, [x, y], n) => t + Math.hypot(x - c.line[n][0], y - c.line[n][1]), 0);
+  return (
+    <svg className="pg-dims pg-call" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <g className="pg-call-spin" style={{ transformOrigin: `${c.cx}px ${c.cy}px` }}>
+        <circle className="pg-call-dash" cx={c.cx} cy={c.cy} r={c.r + 26} />
+      </g>
+      <circle className="pg-call-ring" cx={c.cx} cy={c.cy} r={c.r} style={{ strokeDasharray: circ, strokeDashoffset: circ }} transform={`rotate(-110 ${c.cx} ${c.cy})`} />
+      <polyline className="pg-call-line" points={c.line.map((p) => p.join(",")).join(" ")} style={{ strokeDasharray: lineLen, strokeDashoffset: lineLen }} />
+      <text className="pg-call-text" x={c.tx} y={c.ty} textAnchor="middle">{c.text}</text>
+    </svg>
+  );
+}
 
 function Dims({ dims, w, h }: { dims: Dim[]; w: number; h: number }) {
   return (
@@ -187,6 +204,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
                 style={{ objectFit: s.fit ?? "cover", ...(zoom?.k === k ? { transform: "scale(2.4)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : {}) }}
               />
               {s.dims && i === k && zoom?.k !== k && <Dims dims={s.dims} w={s.w} h={s.h} />}
+              {s.callout && i === k && zoom?.k !== k && <CalloutSvg c={s.callout} w={s.w} h={s.h} />}
             </div>
           )
         )}

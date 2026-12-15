@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PdpGallery from "@/components/PdpGallery";
+import PdpGallery, { type Shot } from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
 import Reviews from "@/components/Reviews";
 import AlsoLike from "@/components/AlsoLike";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 // Measuring lines drawn over the photo (pixel coordinates of the 1024 × 1024 shot)
-const SHOTS = [
+const SHOTS: Shot[] = [
   {
     src: "/product/fly-thread-max.webp",
     alt: "Fly Thread Max: matte black case with an on/off switch, USB-C port and a press button on top",
@@ -32,6 +32,12 @@ const SHOTS = [
     ],
   },
   { src: "/product/fly-thread-max-arm.webp", alt: "Fly Thread Max strapped to a forearm with a black band, open hand above it", w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const },
+  {
+    src: "/product/fly-thread-max-sleeve.webp",
+    alt: "Fly Thread Max strapped to the forearm under a shirt sleeve, hidden from view",
+    w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const,
+    callout: { cx: 765, cy: 578, r: 168, text: "Hide in your sleeve", tx: 540, ty: 312, line: [[390, 336], [668, 336], [700, 424]] },
+  },
 ];
 
 export const revalidate = 300;
