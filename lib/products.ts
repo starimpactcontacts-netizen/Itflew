@@ -86,7 +86,25 @@ export const MAX: Product = {
   ],
 };
 
-export const CATALOG: Record<string, Product> = { [MAX.slug]: MAX, [PRO.slug]: PRO, [ITR.slug]: ITR, [RING.slug]: RING };
+export const PRO26: Product = {
+  slug: "fly-thread-pro-2026",
+  name: "Fly Thread Pro 2026",
+  short: "Retractable thread reel",
+  image: "/product/fly-thread-pro-2026-thumb.webp",
+  bagNote: () => "Reel with thread and stopper",
+  price: 32,
+  soldOut: true,
+  comingSoon: true,
+  blurb:
+    "The 2026 Fly Thread Pro. A compact matte black reel with black thread that runs out through a metal guide and ends in a metal stopper.",
+  details: [
+    "Compact matte black case",
+    "Black thread through a metal guide",
+    "Metal stopper on the end of the thread",
+  ],
+};
+
+export const CATALOG: Record<string, Product> = { [MAX.slug]: MAX, [PRO26.slug]: PRO26, [PRO.slug]: PRO, [ITR.slug]: ITR, [RING.slug]: RING };
 export const productBySlug = (slug: string) => CATALOG[slug];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;

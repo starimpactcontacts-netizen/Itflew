@@ -8,7 +8,7 @@ import { useCart } from "./CartProvider";
 import TrackPanel from "./TrackPanel";
 import { useWishlist } from "@/lib/wishlist";
 
-const MAIN: [string, string][] = [["Fly Thread Max", "/products/fly-thread-max"], ["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread Mini", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"]];
+const MAIN: [string, string][] = [["Fly Thread Max", "/products/fly-thread-max"], ["Fly Thread Pro 2026", "/products/fly-thread-pro-2026"], ["Fly Thread Pro", "/products/fly-thread-pro"], ["Fly Thread Mini", "/products/fly-thread"], ["Fly Ring", "/products/fly-ring"]];
 const SUB: [string, string][] = [["How it works", "/#how"], ["Our story", "/about"], ["Join the list", "/#list"], ["Become a partner", "/partners"]];
 const UTIL: [string, string][] = [["Track order", "/track"], ["Customer service", "/contact"], ["Shipping & returns", "/shipping-returns"]];
 
