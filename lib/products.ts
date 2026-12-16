@@ -17,7 +17,7 @@ export const ITR: Product = {
   name: "Fly Thread Mini",
   short: "Pocket reel for light objects",
   image: "/product/reel-angle-v2.webp",
-  bagNote: (q) => `Buy 1, Get 3 · ${q * 3} reels included`,
+  bagNote: (q) => `Buy 1, Get 2 · ${q * 2} reels included`,
   price: 19,
   blurb:
     "A pocket-sized reel loaded with invisible thread for light objects. Clip it on, pull it out, and make rings, bills, cards and straws rise from your fingertips, then let it all vanish back into the reel. For the can trick, see Fly Thread Pro.",

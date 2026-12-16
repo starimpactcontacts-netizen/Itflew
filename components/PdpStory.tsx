@@ -34,7 +34,7 @@ const FAQ = [
   ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Need it sooner? Express arrives in 3–5 business days. You get a tracking link as soon as it ships. Your exact dates show in the bag before you enter any details. Shipping is one flat rate per order, shown in your currency before you pay."],
   ["What if it's not for me?", "Return unused reels within 14 days for a full refund. No forms, just email support@itflew.com."],
   ["Can it do the can trick from the viral videos?", "No. Fly Thread Mini is for light objects like rings, cards and bills. The can that flies up into your hand is done with Fly Thread Pro, which has a motorised reel built for it."],
-  ["Mini or Pro?", "Mini is a pocket reel for close-up levitation of light objects, and you get 3 reels for the price of one. Pro is the rig for the can trick. If you want to make a can fly, get Pro."],
+  ["Mini or Pro?", "Mini is a pocket reel for close-up levitation of light objects, and you get 2 reels for the price of one. Pro is the rig for the can trick. If you want to make a can fly, get Pro."],
   ["Who is behind It Flew!?", "It Flew! is a small magic brand based in Stockholm, Sweden. We make Fly Thread Mini, Fly Thread Pro and Fly Ring, and we answer every message ourselves. Reach us at support@itflew.com, orders@itflew.com or contact@itflew.com, or use the chat on any page."],
   ["Is checkout secure?", "Payments are processed by Stripe with bank-level encryption. We never see or store your card details. Apple Pay and all major cards are accepted."],
 ];

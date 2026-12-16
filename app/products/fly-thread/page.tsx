@@ -9,7 +9,7 @@ import { ITR } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: { absolute: "Fly Thread Mini – Invisible Thread Reel | It Flew!" },
-  description: "Fly Thread Mini by It Flew! of Stockholm, Sweden: a pocket reel of invisible thread that makes rings, cards and bills float. Buy 1, get 3 reels. No magic skills needed. $19, tutorial included.",
+  description: "Fly Thread Mini by It Flew! of Stockholm, Sweden: a pocket reel of invisible thread that makes rings, cards and bills float. Buy 1, get 2 reels. No magic skills needed. $19, tutorial included.",
   alternates: { canonical: "/products/fly-thread" },
   openGraph: {
     title: "Fly Thread Mini – Invisible Thread Reel | It Flew!",
