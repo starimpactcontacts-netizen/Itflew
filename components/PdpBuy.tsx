@@ -153,7 +153,7 @@ export default function PdpBuy({
       </div>}
 
       {!minimal && <div className="dr-acc">
-        <Acc title="Description" open>
+        <Acc title="Description">
           <p>{product.blurb}{more}</p>
         </Acc>
         <Acc title="Key Features">

@@ -124,7 +124,7 @@ export default function RingStory({ rating = {} }: { rating?: Record<string, unk
         <h2 className="ps-h2">Before you buy</h2>
         <div className="ps-faq">
           {FAQ.map(([q, a], i) => (
-            <details key={q} open={i === 0}>
+            <details key={q}>
               <summary>{q}<i aria-hidden /></summary>
               <p>{a}</p>
             </details>
