@@ -7,7 +7,7 @@ import { SHIP_COUNTRIES } from "@/lib/countries";
 
 const STEPS = [
   ["Pick your can", "Use a light, empty soda can with a ring pull. A full or heavy can is too much for the reel to pull up."],
-  ["Tie the thread", "Pull a little thread out of the reel and tie it to the ring pull with at least three tight knots. Trim the loose end."],
+  ["Tie the thread", "Pull a little thread out of the reel and tie it to the ring pull with one tight knot. Trim the loose end."],
   ["Hide the reel", "Clamp the reel between your fingers, palm down, so it stays hidden. Hold the can in the same hand."],
   ["Drop the can", "Toss or let the can fall to the floor. The thread runs out of the reel as it falls, so it looks like you just dropped it."],
   ["Make it fly", "Press and hold the button. The motor winds the thread in and the can flies up into your hand. Let go of the button as soon as it lands, then drop it again."],
