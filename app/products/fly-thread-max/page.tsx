@@ -38,6 +38,8 @@ const SHOTS: Shot[] = [
     w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const,
     callout: { cx: 765, cy: 578, r: 168, text: "Hide in your sleeve", tx: 540, ty: 312, line: [[390, 336], [668, 336], [700, 424]] },
   },
+  { src: "/product/fly-thread-max-kit.webp", alt: "Fly Thread Max kit laid out: the reel, the wireless remote, two black straps and a white cloth", w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const },
+  { src: "/product/fly-thread-max-spool.webp", alt: "Fly Thread Max with the side cover off, showing the metal spool of black thread taken out beside it", w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const },
 ];
 
 export const revalidate = 300;
