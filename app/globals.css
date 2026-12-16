@@ -2381,6 +2381,12 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { .bw-dust, .bw-stick-top { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .film-grain, .film-vignette { animation: none; } }
 
-/* Fly Thread Max: review video */
-.mx-review-video { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; margin: 0 auto; background: #000; border-radius: 12px; object-fit: contain; }
-.mx-review-note { max-width: 960px; margin: 14px auto 0; font-size: 15px; color: #666; }
+/* Fly Thread Max: review video, Gentle Monster "Explore the Tech" style */
+.mx-review { background: #f3f4f6; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
+.mx-review-head { padding: 0 20px; max-width: 1100px; margin: 0 auto 28px; }
+.mx-review-eyebrow { margin: 0 0 10px; font: 500 18px/1.2 var(--sans); color: #111; }
+.mx-review-title { margin: 0; font: 600 clamp(32px, 8.6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; color: #111; }
+.mx-review-card { margin: 0 auto; width: calc(100% - 40px); max-width: 1000px; border-radius: 22px; overflow: hidden; background: #000; }
+.mx-review-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.mx-review-note { max-width: 34ch; margin: 22px auto 0; padding: 0 20px; text-align: center; font: 400 17px/1.5 var(--sans); color: #444; }
+@media (min-width: 900px) { .mx-review { padding: 110px 0 96px; } .mx-review-head { padding: 0 5vw; margin-bottom: 40px; } .mx-review-note { max-width: 46ch; } }

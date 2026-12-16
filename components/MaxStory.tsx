@@ -66,10 +66,15 @@ export default function MaxStory({ rating = {} }: { rating?: Record<string, unkn
 
   return (
     <>
-      <section className="ps-sec mx-review" id="review">
-        <h2 className="ps-h2">Put to the test</h2>
-        <video className="mx-review-video" src="/videos/max-review.mp4" poster="/videos/max-review-poster.webp" controls playsInline preload="metadata" aria-label="Fly Thread Max tested on camera: a book and a mug moved across a table" />
-        <p className="mx-review-note">An independent review, filmed in Spanish.</p>
+      <section className="mx-review" id="review">
+        <div className="mx-review-head">
+          <p className="mx-review-eyebrow">Put to the test</p>
+          <h2 className="mx-review-title">Tested on camera</h2>
+        </div>
+        <div className="mx-review-card">
+          <video className="mx-review-video" src="/videos/max-review.mp4" poster="/videos/max-review-poster.webp" controls playsInline preload="metadata" aria-label="Fly Thread Max tested on camera: a book and a mug moved across a table" />
+        </div>
+        <p className="mx-review-note">A book, a mug and a sheet of paper, moved with nothing touching them. An independent review, filmed in Spanish.</p>
       </section>
 
       <ul className="ps-promise">
