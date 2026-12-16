@@ -83,6 +83,8 @@ export const MAX: Product = {
     "Rechargeable over USB-C",
     "On/off switch on the side",
     "Press button on top",
+    "Wireless remote with a safety lock (CR2032 battery)",
+    "Almost silent",
   ],
 };
 

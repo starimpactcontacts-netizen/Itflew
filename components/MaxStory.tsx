@@ -8,6 +8,8 @@ const SPECS = [
   ["Size", "6.5 × 5.3 × 2.5 cm"],
   ["Charging", "Rechargeable over USB-C"],
   ["Controls", "On/off switch on the side, press button on top"],
+  ["Remote", "Wireless remote with a safety lock, small enough for the coin pocket of your jeans. Runs on a CR2032 coin battery"],
+  ["Sound", "Almost silent when it reels in"],
   ["Look", "Matte black case"],
   ["In the box", "1 Fly Thread Max"],
 ];
