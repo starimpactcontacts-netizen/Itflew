@@ -62,6 +62,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
   const [paused, setPaused] = useState(false);
   const userPaused = useRef(false);
   const rail = useRef<HTMLDivElement>(null);
+  const seam = useRef<HTMLSpanElement>(null);
   const dots = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [open, setOpen] = useState(false);
@@ -88,6 +89,14 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
       const w = el.clientWidth;
       if (!w || el.scrollWidth <= w + 1) return; // stacked layout (desktop): nothing to animate
       const p = el.scrollLeft / w;
+      // Glass seam: rides the line between two photos while swiping, gone once a photo settles.
+      const g = seam.current;
+      if (g) {
+        const f = p - Math.floor(p);
+        const live = f > 0.004 && f < 0.996;
+        g.style.transform = `translate3d(${((1 - f) * w).toFixed(1)}px,0,0)`;
+        g.style.opacity = live ? "1" : "0";
+      }
       dots.current?.querySelectorAll("button").forEach((b, k) => {
         const t = Math.max(0, 1 - Math.abs(p - k)); // 1 on the current photo, 0 away from it
         b.style.width = `${5 + 13 * t}px`;
@@ -164,6 +173,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
 
   return (
     <div className="pg">
+      <span className="pg-seam" ref={seam} aria-hidden />
       <div className="pg-rail" ref={rail}>
         {SLIDES.map((s, k) =>
           s === "video" ? (

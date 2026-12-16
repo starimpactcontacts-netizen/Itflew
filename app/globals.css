@@ -2332,15 +2332,29 @@ font[style] { background: none !important; box-shadow: none !important; }
 @keyframes pgCallText { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pg-call-spin { animation: none; } .pg-call-ring, .pg-call-line, .pg-call-dash, .pg-call-text { animation-duration: .01s; animation-delay: 0s; } }
 
-/* Phone/tablet swipe: native scrolling (no JS transforms, so nothing lags); photo edges fade softly
-   into white so a cropped arm dissolves out instead of looking chopped off. One photo per swipe. */
+/* Phone/tablet swipe: native scrolling, one photo per swipe. A clear liquid-glass seam rides the line
+   between two photos while swiping only (positioned by the scroll handler, hidden at rest). */
+.pg-seam { display: none; }
 @media (max-width: 899px) {
   .pg-slide { scroll-snap-stop: always; }
-  .pg-soft > .pg-img, .pg-soft > .pg-dims {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-            mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-  }
   .pg-rail { overscroll-behavior-x: contain; }
+  .pg-seam {
+    display: block; position: absolute; top: 0; left: -11px; z-index: 2; width: 22px; height: 100%;
+    pointer-events: none; opacity: 0; transition: opacity .18s ease; will-change: transform, opacity;
+    border-radius: 11px;
+    -webkit-backdrop-filter: blur(3px) saturate(200%) contrast(1.08); backdrop-filter: blur(3px) saturate(200%) contrast(1.08);
+    background: linear-gradient(90deg, rgba(0,0,0,.13), rgba(0,0,0,.02) 14%, rgba(255,255,255,.18) 30%, rgba(255,255,255,0) 50%, rgba(255,255,255,.18) 70%, rgba(0,0,0,.02) 86%, rgba(0,0,0,.13));
+    box-shadow:
+      inset 1.25px 0 0 rgba(255,255,255,.95), inset -1.25px 0 0 rgba(255,255,255,.95),
+      inset 3px 0 2px rgba(110,170,255,.32), inset -3px 0 2px rgba(255,140,190,.3),
+      0 0 0 .5px rgba(0,0,0,.22), 0 4px 18px rgba(0,0,0,.16);
+  }
+  .pg-seam::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,0) 18%, rgba(255,255,255,0) 82%, rgba(255,255,255,.45));
+    -webkit-mask: linear-gradient(90deg, #000 0 3px, transparent 3px calc(100% - 3px), #000 calc(100% - 3px));
+            mask: linear-gradient(90deg, #000 0 3px, transparent 3px calc(100% - 3px), #000 calc(100% - 3px));
+  }
   /* Liquid-glass dot capsule floating over the photo */
   .pd-top .pg { position: relative; }
   .pd-top .pg-dots {
