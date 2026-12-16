@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 
 // Full-tutorial player, black & white picture-house style. The player itself is the clapperboard:
 // clapper sticks sit on top of the screen, the cells under it are the slate. Tap it, it claps, the film rolls.
-export default function FilmPlayer({ src, poster, title, kicker, credit, label }: { src: string; poster: string; title: string; kicker: string; credit: string; label: string }) {
+export default function FilmPlayer({ src, poster, title, credit, label }: { src: string; poster: string; title: string; kicker?: string; credit: string; label: string }) {
   const v = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<"idle" | "clap" | "on">("idle");
 
@@ -26,7 +26,6 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
       <span className="bw-dust" aria-hidden />
 
       <div className="bw-head">
-        <span className="bw-kicker">{kicker}</span>
         <h2 className="bw-title">{title}</h2>
       </div>
 
@@ -59,9 +58,7 @@ export default function FilmPlayer({ src, poster, title, kicker, credit, label }
         </div>
 
         {stage !== "on" && (
-          <button type="button" className="bw-hit" onClick={play} aria-label={`Roll the film: ${label}`}>
-            <span className="bw-cue">Tap to roll</span>
-          </button>
+          <button type="button" className="bw-hit" onClick={play} aria-label={`Roll the film: ${label}`} />
         )}
       </div>
 
