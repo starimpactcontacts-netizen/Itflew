@@ -2382,7 +2382,7 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { .film-grain, .film-vignette { animation: none; } }
 
 /* Fly Thread Max: review video, Gentle Monster "Explore the Tech" style */
-.mx-review { background: #f3f4f6; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
+.mx-review { background: #fff; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
 .mx-review-head { padding: 0 24px; max-width: 1100px; margin: 0 auto 26px; }
 .mx-review-eyebrow { margin: 0 0 8px; font: 500 16px/1.2 var(--sans); color: #111; }
 .mx-review-title { margin: 0; font: 500 30px/1.15 var(--sans); letter-spacing: 0; color: #111; text-wrap: balance; -webkit-text-stroke: 0; text-transform: none; }
@@ -2392,7 +2392,7 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (min-width: 900px) { .mx-review { padding: 110px 0 96px; } .mx-review-head { padding: 0 5vw; margin-bottom: 40px; } .mx-review-note { font-size: 16px; } .mx-review-eyebrow { font-size: 18px; } .mx-review-title { font-size: 40px; } }
 
 /* Fly Thread Pro tutorial: same Gentle Monster layout as the Max review */
-.ps-tut.gm-tut { display: block; background: #f3f4f6; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
+.ps-tut.gm-tut { display: block; background: #fff; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
 .gm-tut .tv { margin: 0 20px; border-radius: 22px; overflow: hidden; outline: 0; max-width: 1000px; }
 .gm-tut .ring-steps { margin: 34px 20px 0; padding: 0 12px; gap: 0; max-width: 1000px; }
 .gm-tut .ring-steps li { border-top: 1px solid #dcdde0; padding: 18px 0; }
@@ -2422,8 +2422,8 @@ font[style] { background: none !important; box-shadow: none !important; }
 }
 
 /* Mini vs Pro comparison (Mini and Pro pages) */
-.mvp { background: #f3f4f6; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
-.mvp-box { width: calc(100% - 40px); max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 22px; padding: 22px 18px 8px; box-sizing: border-box; }
+.mvp { background: #fff; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
+.mvp-box { width: calc(100% - 40px); max-width: 1000px; margin: 0 auto; background: #fff; border: 1px solid #e6e7ea; border-radius: 22px; padding: 22px 18px 8px; box-sizing: border-box; }
 .mvp-top { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 20px; }
 .mvp-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .mvp-img { width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #fff; }
@@ -2461,3 +2461,5 @@ font[style] { background: none !important; box-shadow: none !important; }
   .mvp-3 .mvp-top, .mvp-3 .mvp-row { grid-template-columns: 200px repeat(3, 1fr); column-gap: 32px; }
   .mvp-3 .mvp-row p { font-size: 15px; }
 }
+/* white sections: give the white photo cards an edge */
+.gmc-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #e6e7ea; pointer-events: none; }
