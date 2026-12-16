@@ -53,25 +53,6 @@ const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread Mini clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
-// Swipe seam: each photo's edge acts as a glass bevel BEVEL px wide. Inside the bevel the photo is
-// squeezed toward its own edge (each column reaches PULL px further into its own photo at the rim,
-// easing to nothing at the inner side), the way the edge of a glass pane bends what is behind it.
-const BEVEL = 16;
-const PULL = 22;
-const SEAM_W = BEVEL * 2;
-const SLICE = 2;
-const lens = (x: number) => {
-  const t = Math.min(1, Math.abs(x - BEVEL) / BEVEL); // 0 at the line between photos, 1 at the inner side
-  const k = PULL * Math.pow(1 - t, 2.4);
-  return x < BEVEL ? -k : k;
-};
-// per column: where its picture starts, and how much it is squeezed (scaled, so it stays smooth)
-const LENS = Array.from({ length: SEAM_W / SLICE }, (_, n) => {
-  const x = n * SLICE;
-  const squeeze = 1 + (lens(x + SLICE) - lens(x)) / SLICE;
-  return { at: x + lens(x), scale: 1 / squeeze };
-});
-
 export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge = "" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
   const SHOTS = shots;
   // the tutorial clip sits second in the gallery so it's seen right away
@@ -81,7 +62,6 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
   const [paused, setPaused] = useState(false);
   const userPaused = useRef(false);
   const rail = useRef<HTMLDivElement>(null);
-  const seam = useRef<HTMLSpanElement>(null);
   const dots = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [open, setOpen] = useState(false);
@@ -108,22 +88,6 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
       const w = el.clientWidth;
       if (!w || el.scrollWidth <= w + 1) return; // stacked layout (desktop): nothing to animate
       const p = el.scrollLeft / w;
-      // Glass seam: a clear lens riding the line between two photos while swiping. Each thin slice
-      // shows the photos underneath, pulled outward toward the rim the way thick glass bends light.
-      const g = seam.current;
-      if (g) {
-        const f = p - Math.floor(p);
-        const live = f > 0.004 && f < 0.996;
-        g.style.opacity = live ? "1" : "0";
-        g.style.setProperty("--rw", `${w}px`);
-        if (live) {
-          const x0 = (1 - f) * w - SEAM_W / 2;
-          g.style.transform = `translate3d(${x0.toFixed(1)}px,0,0)`;
-          g.querySelectorAll<HTMLElement>(".pg-seam-film").forEach((film, n) => {
-            film.style.transform = `scaleX(${LENS[n].scale.toFixed(4)}) translate3d(${(-(el.scrollLeft + x0 + LENS[n].at)).toFixed(2)}px,0,0)`;
-          });
-        }
-      }
       dots.current?.querySelectorAll("button").forEach((b, k) => {
         const t = Math.max(0, 1 - Math.abs(p - k)); // 1 on the current photo, 0 away from it
         b.style.width = `${5 + 13 * t}px`;
@@ -200,27 +164,6 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
 
   return (
     <div className="pg">
-      <span className="pg-seam" ref={seam} aria-hidden>
-        {LENS.map((_, n) => (
-          <span key={n} className="pg-seam-slice" style={{ left: n * SLICE, width: SLICE }}>
-            <span className="pg-seam-film">
-              {SLIDES.map((sl, k) =>
-                sl === "video" ? (
-                  <span key="v" className="pg-seam-pic" style={{ background: "#000" }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/videos/tutorial-poster.webp" alt="" style={{ objectFit: "contain" }} />
-                  </span>
-                ) : (
-                  <span key={k} className="pg-seam-pic" style={{ background: sl.bg }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={sl.src} alt="" style={{ objectFit: sl.fit ?? "cover" }} />
-                  </span>
-                )
-              )}
-            </span>
-          </span>
-        ))}
-      </span>
       <div className="pg-rail" ref={rail}>
         {SLIDES.map((s, k) =>
           s === "video" ? (
