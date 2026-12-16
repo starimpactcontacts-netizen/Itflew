@@ -1,3 +1,4 @@
+import MiniVsPro from "./MiniVsPro";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ShipPrice } from "./Price";
@@ -128,6 +129,8 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
           ))}
         </ol>
       </section>
+
+      <MiniVsPro current="fly-thread-pro" />
 
       <section className="ps-sec">
         <h2 className="ps-h2">Small enough to hide.</h2>

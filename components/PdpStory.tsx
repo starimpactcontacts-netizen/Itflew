@@ -1,3 +1,4 @@
+import MiniVsPro from "./MiniVsPro";
 import FilmPlayer from "./FilmPlayer";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -136,6 +137,8 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
           ))}
         </ol>
       </section>
+
+      <MiniVsPro current="fly-thread" />
 
       <section className="ps-sec">
         <h2 className="ps-h2">Small reel. Big moments.</h2>
