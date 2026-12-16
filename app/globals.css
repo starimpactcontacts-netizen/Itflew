@@ -2447,3 +2447,17 @@ font[style] { background: none !important; box-shadow: none !important; }
   .mvp-row .mvp-label { grid-column: auto; margin: 0; }
   .mvp-row p { font-size: 15px; }
 }
+/* three-way version on the Max page */
+.mvp-3 .mvp-box { padding-left: 14px; padding-right: 14px; }
+.mvp-3 .mvp-top, .mvp-3 .mvp-row { grid-template-columns: repeat(3, 1fr); column-gap: 10px; }
+.mvp-3 .mvp-row p { font-size: 13px; }
+.mvp-3 .mvp-row .mvp-label { font-size: 15px; }
+.mvp-3 .mvp-row p.is-here { font-weight: 500; }
+.mvp-3 .mvp-col.is-here .mvp-img { outline: 1.5px solid #111; outline-offset: -1.5px; }
+.mvp-3 .mvp-name { margin-bottom: 0; }
+.mvp-3 .mvp-price { margin-bottom: 12px; }
+@media (min-width: 900px) {
+  .mvp-3 .mvp-box { padding: 36px 40px 16px; }
+  .mvp-3 .mvp-top, .mvp-3 .mvp-row { grid-template-columns: 200px repeat(3, 1fr); column-gap: 32px; }
+  .mvp-3 .mvp-row p { font-size: 15px; }
+}

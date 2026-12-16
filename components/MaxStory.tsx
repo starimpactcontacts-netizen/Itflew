@@ -1,3 +1,4 @@
+import LineCompare from "./LineCompare";
 import GmCarousel from "./GmCarousel";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -90,6 +91,8 @@ export default function MaxStory({ rating = {} }: { rating?: Record<string, unkn
           </li>
         ))}
       </ul>
+
+      <LineCompare />
 
       <section className="ps-sec">
         <h2 className="ps-h2">Fits in your pocket.</h2>
