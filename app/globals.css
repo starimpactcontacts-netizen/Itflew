@@ -2339,21 +2339,23 @@ font[style] { background: none !important; box-shadow: none !important; }
   .pg-slide { scroll-snap-stop: always; }
   .pg-rail { overscroll-behavior-x: contain; }
   .pg-seam {
-    display: block; position: absolute; top: 0; left: -11px; z-index: 2; width: 22px; height: 100%;
-    pointer-events: none; opacity: 0; transition: opacity .18s ease; will-change: transform, opacity;
-    border-radius: 11px;
-    -webkit-backdrop-filter: blur(3px) saturate(200%) contrast(1.08); backdrop-filter: blur(3px) saturate(200%) contrast(1.08);
-    background: linear-gradient(90deg, rgba(0,0,0,.13), rgba(0,0,0,.02) 14%, rgba(255,255,255,.18) 30%, rgba(255,255,255,0) 50%, rgba(255,255,255,.18) 70%, rgba(0,0,0,.02) 86%, rgba(0,0,0,.13));
-    box-shadow:
-      inset 1.25px 0 0 rgba(255,255,255,.95), inset -1.25px 0 0 rgba(255,255,255,.95),
-      inset 3px 0 2px rgba(110,170,255,.32), inset -3px 0 2px rgba(255,140,190,.3),
-      0 0 0 .5px rgba(0,0,0,.22), 0 4px 18px rgba(0,0,0,.16);
+    display: block; position: absolute; top: 0; left: 0; z-index: 2; width: 40px; height: 100%;
+    pointer-events: none; opacity: 0; transition: opacity .15s ease; will-change: transform, opacity;
+    overflow: hidden; border-radius: 20px;
+    box-shadow: 0 0 0 .5px rgba(0,0,0,.18), 0 6px 20px rgba(0,0,0,.18);
   }
-  .pg-seam::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit;
-    background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,0) 18%, rgba(255,255,255,0) 82%, rgba(255,255,255,.45));
-    -webkit-mask: linear-gradient(90deg, #000 0 3px, transparent 3px calc(100% - 3px), #000 calc(100% - 3px));
-            mask: linear-gradient(90deg, #000 0 3px, transparent 3px calc(100% - 3px), #000 calc(100% - 3px));
+  .pg-seam-slice { position: absolute; top: 0; height: 100%; overflow: hidden; }
+  .pg-seam-film { position: absolute; top: 0; left: 0; height: 100%; display: flex; }
+  .pg-seam-pic { position: relative; flex: 0 0 var(--rw, 100vw); height: 100%; }
+  .pg-seam-pic img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+  /* the rim: crisp specular edges and a soft inner falloff, no blur or fog on the picture */
+  .pg-seam-rim {
+    position: absolute; inset: 0; border-radius: inherit;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,0) 9%, rgba(255,255,255,0) 91%, rgba(255,255,255,.55)),
+      linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 12%, rgba(255,255,255,0) 88%, rgba(255,255,255,.25));
+    box-shadow: inset 1px 0 0 rgba(255,255,255,.95), inset -1px 0 0 rgba(255,255,255,.95),
+      inset 4px 0 4px -2px rgba(0,0,0,.18), inset -4px 0 4px -2px rgba(0,0,0,.18);
   }
   /* Liquid-glass dot capsule floating over the photo */
   .pd-top .pg { position: relative; }

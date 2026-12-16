@@ -53,6 +53,16 @@ const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread Mini clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
+// Lens for the swipe seam: SEAM_W px wide, cut into SLICE px columns. LENS[n] is how far (px) each
+// column reaches sideways for its picture: slightly inward at the middle (magnifies), far outward at
+// the rim (squeezes and bends the photo), like the edge of a glass pane.
+const SEAM_W = 40;
+const SLICE = 1;
+const LENS = Array.from({ length: SEAM_W / SLICE }, (_, n) => {
+  const u = ((n + 0.5) * SLICE - SEAM_W / 2) / (SEAM_W / 2); // -1 .. 1
+  return u * (SEAM_W / 2) * (-0.3 + 4 * Math.pow(Math.abs(u), 4));
+});
+
 export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge = "" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
   const SHOTS = shots;
   // the tutorial clip sits second in the gallery so it's seen right away
@@ -89,13 +99,21 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
       const w = el.clientWidth;
       if (!w || el.scrollWidth <= w + 1) return; // stacked layout (desktop): nothing to animate
       const p = el.scrollLeft / w;
-      // Glass seam: rides the line between two photos while swiping, gone once a photo settles.
+      // Glass seam: a clear lens riding the line between two photos while swiping. Each thin slice
+      // shows the photos underneath, pulled outward toward the rim the way thick glass bends light.
       const g = seam.current;
       if (g) {
         const f = p - Math.floor(p);
         const live = f > 0.004 && f < 0.996;
-        g.style.transform = `translate3d(${((1 - f) * w).toFixed(1)}px,0,0)`;
         g.style.opacity = live ? "1" : "0";
+        g.style.setProperty("--rw", `${w}px`);
+        if (live) {
+          const x0 = (1 - f) * w - SEAM_W / 2;
+          g.style.transform = `translate3d(${x0.toFixed(1)}px,0,0)`;
+          g.querySelectorAll<HTMLElement>(".pg-seam-film").forEach((film, n) => {
+            film.style.transform = `translate3d(${(-(el.scrollLeft + x0 + n * SLICE + LENS[n])).toFixed(2)}px,0,0)`;
+          });
+        }
       }
       dots.current?.querySelectorAll("button").forEach((b, k) => {
         const t = Math.max(0, 1 - Math.abs(p - k)); // 1 on the current photo, 0 away from it
@@ -173,7 +191,28 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
 
   return (
     <div className="pg">
-      <span className="pg-seam" ref={seam} aria-hidden />
+      <span className="pg-seam" ref={seam} aria-hidden>
+        {LENS.map((_, n) => (
+          <span key={n} className="pg-seam-slice" style={{ left: n * SLICE, width: SLICE }}>
+            <span className="pg-seam-film">
+              {SLIDES.map((sl, k) =>
+                sl === "video" ? (
+                  <span key="v" className="pg-seam-pic" style={{ background: "#000" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/videos/tutorial-poster.webp" alt="" style={{ objectFit: "contain" }} />
+                  </span>
+                ) : (
+                  <span key={k} className="pg-seam-pic" style={{ background: sl.bg }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={sl.src} alt="" style={{ objectFit: sl.fit ?? "cover" }} />
+                  </span>
+                )
+              )}
+            </span>
+          </span>
+        ))}
+        <span className="pg-seam-rim" />
+      </span>
       <div className="pg-rail" ref={rail}>
         {SLIDES.map((s, k) =>
           s === "video" ? (
