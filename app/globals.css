@@ -2404,3 +2404,19 @@ font[style] { background: none !important; box-shadow: none !important; }
   .gm-tut .ring-steps { margin: 40px auto 0; width: calc(100% - 10vw); padding: 0; grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
   .pd .gm-tut .ring-steps p { font-size: 16px; }
 }
+
+/* Gentle Monster card row (GmCarousel) */
+.gmc-rail { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 11vw; overscroll-behavior-x: contain; }
+.gmc-rail::-webkit-scrollbar { display: none; }
+.gmc-card { position: relative; flex: 0 0 78vw; max-width: 900px; scroll-snap-align: center; border-radius: 22px; overflow: hidden; background: #000; }
+.gmc-card:not(.is-on) { cursor: pointer; }
+.gmc-card > img, .gmc-card > video { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.gmc-card > video { object-fit: contain; background: #000; }
+.gmc-card > .tv { width: 100%; height: 100%; aspect-ratio: auto; margin: 0 !important; border-radius: 0; outline: 0; }
+.gmc-text { width: 78vw; max-width: 900px; margin: 20px auto 0; padding: 0 12px; box-sizing: border-box; text-align: left; font: 400 15px/1.3 var(--sans); color: #58585c; animation: gmcIn .35s ease; }
+@keyframes gmcIn { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 900px) {
+  .gmc-rail { gap: 12px; padding: 0 calc(50vw - 450px); }
+  .gmc-card { flex-basis: 900px; }
+  .gmc-text { font-size: 16px; }
+}

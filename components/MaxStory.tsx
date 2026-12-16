@@ -1,3 +1,4 @@
+import GmCarousel from "./GmCarousel";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ShipPrice } from "./Price";
@@ -71,10 +72,14 @@ export default function MaxStory({ rating = {} }: { rating?: Record<string, unkn
           <p className="mx-review-eyebrow">Put to the test</p>
           <h2 className="mx-review-title">Tested on camera</h2>
         </div>
-        <div className="mx-review-card">
-          <video className="mx-review-video" src="/videos/max-review.mp4" poster="/videos/max-review-poster.webp" controls playsInline preload="metadata" aria-label="Fly Thread Max tested on camera: a book and a mug moved across a table" />
-        </div>
-        <p className="mx-review-note">Watch Fly Thread Max tested on camera. A paperback slides across the coffee table, a ceramic mug creeps along after it and a sheet of paper flies across the room into the hand. Filmed by an independent channel, in Spanish.</p>
+        <GmCarousel
+          start={1}
+          slides={[
+            { media: <img src="/product/fly-thread-max-arm.webp" alt="Fly Thread Max strapped to a forearm with a black band" loading="lazy" />, text: "Strap the reel to your forearm with the black band. It sits flat against the arm, ready to go under a sleeve." },
+            { media: <video src="/videos/max-review.mp4" poster="/videos/max-review-poster.webp" controls playsInline preload="metadata" aria-label="Fly Thread Max tested on camera: a book and a mug moved across a table" />, text: "Watch Fly Thread Max tested on camera. A paperback slides across the coffee table, a ceramic mug creeps along after it and a sheet of paper flies across the room into the hand. Filmed by an independent channel, in Spanish." },
+            { media: <img src="/product/fly-thread-max-sleeve.webp" alt="Fly Thread Max hidden under a shirt sleeve" loading="lazy" />, text: "Pull a long sleeve over it and it is out of sight. The remote stays in your pocket." },
+          ]}
+        />
       </section>
 
       <ul className="ps-promise">

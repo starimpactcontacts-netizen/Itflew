@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ShipPrice } from "./Price";
 import TutorialVideo from "./TutorialVideo";
+import GmCarousel from "./GmCarousel";
 import { PRO } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
 
@@ -101,13 +102,21 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
           <p className="mx-review-eyebrow">Tutorial</p>
           <h2 className="mx-review-title">Make the can fly</h2>
         </div>
-        <TutorialVideo src="/videos/pro-tutorial-web.mp4" poster="/videos/pro-tutorial-poster.webp" label="Fly Thread Pro tutorial: a can floats up into the hand"
+        <GmCarousel
+          start={1}
+          ratio="1 / 1"
+          slides={[
+            { media: <img src="/product/fly-thread-pro-hand-w.webp" alt="Fly Thread Pro in an open palm, and the same hand from the back with nothing showing" loading="lazy" />, text: "Small enough to sit in an open palm. Turn the hand over and nothing shows." },
+            { media: <TutorialVideo src="/videos/pro-tutorial-web.mp4" poster="/videos/pro-tutorial-poster.webp" label="Fly Thread Pro tutorial: a can floats up into the hand"
           captions={[
             { from: 0, text: "Use a light, empty can with a ring pull." },
             { from: 4.5, text: "Tie the thread to the ring pull with a knot." },
             { from: 10.5, text: "Hide the reel between your fingers, palm down." },
             { from: 15, text: "Drop the can. The thread runs out as it falls." },
             { from: 20, text: "Press the button and the can flies into your hand. Let go of the button once it lands." },
+          ]}
+        />, text: "The whole trick in about half a minute: tie the thread on, hide the reel, drop the can and press the button. Every step is written out below." },
+            { media: <img src="/product/fly-thread-pro-hero.webp" alt="Fly Thread Pro: thread spool and motor on its base, with the trigger button at the front" loading="lazy" />, text: "Thread spool, motor and trigger button, all on one small black base." },
           ]}
         />
         <ol className="ring-steps">
