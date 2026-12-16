@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 // either side peeking in, and the text under the row follows the active card.
 export type GmSlide = { media: ReactNode; text: string };
 
-export default function GmCarousel({ slides, start = 0, ratio = "16 / 9" }: { slides: GmSlide[]; start?: number; ratio?: string }) {
+export default function GmCarousel({ slides, start = 0, ratio = "16 / 9", variant = "" }: { slides: GmSlide[]; start?: number; ratio?: string; variant?: string }) {
   const rail = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(start);
 
@@ -39,17 +39,20 @@ export default function GmCarousel({ slides, start = 0, ratio = "16 / 9" }: { sl
     return () => { el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); cancelAnimationFrame(raf); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // a video stops when its card leaves the middle
+  // a video stops when its card leaves the middle; looping clips (data-auto) start when theirs arrives
   useEffect(() => {
     const el = rail.current;
     if (!el) return;
     [...el.children].forEach((c, k) => {
-      if (k !== on) c.querySelectorAll("video").forEach((v) => v.pause());
+      c.querySelectorAll("video").forEach((v) => {
+        if (k !== on) v.pause();
+        else if (v.dataset.auto === "1" && v.dataset.held !== "1") v.play().catch(() => {});
+      });
     });
   }, [on]);
 
   return (
-    <div className="gmc">
+    <div className={`gmc${variant ? ` gmc-${variant}` : ""}`}>
       <div className="gmc-rail" ref={rail}>
         {slides.map((s, k) => (
           <div
