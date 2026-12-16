@@ -21,7 +21,11 @@ function CalloutSvg({ c, w, h }: { c: Callout; w: number; h: number }) {
       </g>
       <circle className="pg-call-ring" cx={c.cx} cy={c.cy} r={c.r} style={{ strokeDasharray: circ, strokeDashoffset: circ }} transform={`rotate(-110 ${c.cx} ${c.cy})`} />
       <polyline className="pg-call-line" points={c.line.map((p) => p.join(",")).join(" ")} style={{ strokeDasharray: lineLen, strokeDashoffset: lineLen }} />
-      <text className="pg-call-text" x={c.tx} y={c.ty} textAnchor="middle">{c.text}</text>
+      <text className="pg-call-text" x={c.tx} y={c.ty} textAnchor="middle">
+        {c.text.split("\n").map((t, n, all) => (
+          <tspan key={n} x={c.tx} dy={n === 0 ? `${-(all.length - 1) * 1.2}em` : "1.2em"}>{t}</tspan>
+        ))}
+      </text>
     </svg>
   );
 }

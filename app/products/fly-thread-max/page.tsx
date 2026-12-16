@@ -44,6 +44,12 @@ const SHOTS: Shot[] = [
     w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const,
     callout: { cx: 490, cy: 612, r: 140, text: "Stepless speed dial", tx: 805, ty: 872, line: [[545, 743], [598, 900], [990, 900]] },
   },
+  {
+    src: "/product/fly-thread-max-remote.webp",
+    alt: "Fly Thread Max wireless remote close up, with its round lock button on the front",
+    w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const,
+    callout: { cx: 553, cy: 677, r: 66, text: "One-click lock to avoid\naccidental touches", tx: 248, ty: 880, line: [[528, 738], [502, 905], [22, 905]] },
+  },
   { src: "/product/fly-thread-max-kit.webp", alt: "Fly Thread Max kit laid out: the reel, the wireless remote, two black straps and a white cloth", w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const },
   { src: "/product/fly-thread-max-spool.webp", alt: "Fly Thread Max with the side cover off, showing the metal spool of black thread taken out beside it", w: 1024, h: 1024, bg: "#ffffff", fit: "cover" as const },
 ];
