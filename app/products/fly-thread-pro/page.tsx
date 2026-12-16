@@ -51,6 +51,7 @@ export default async function FlyThreadProPage() {
             more=" Set a can on the table, hold your hand above it and watch it rise into your palm."
             rating={summary}
             wishKey="itflew-wish-pro"
+            tutorialAt="tutorial"
           />
         </div>
       </div>

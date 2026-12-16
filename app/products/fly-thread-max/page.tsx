@@ -77,6 +77,7 @@ export default async function FlyThreadMaxPage() {
             more=""
             rating={summary}
             wishKey="itflew-wish-max"
+            tutorialAt="review"
           />
         </div>
       </div>
