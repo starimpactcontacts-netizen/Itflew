@@ -74,7 +74,7 @@ export default function MaxStory({ rating = {} }: { rating?: Record<string, unkn
         <div className="mx-review-card">
           <video className="mx-review-video" src="/videos/max-review.mp4" poster="/videos/max-review-poster.webp" controls playsInline preload="metadata" aria-label="Fly Thread Max tested on camera: a book and a mug moved across a table" />
         </div>
-        <p className="mx-review-note">A book, a mug and a sheet of paper, moved with nothing touching them. An independent review, filmed in Spanish.</p>
+        <p className="mx-review-note">Watch Fly Thread Max tested on camera. A paperback slides across the coffee table, a ceramic mug creeps along after it and a sheet of paper flies across the room into the hand. Filmed by an independent channel, in Spanish.</p>
       </section>
 
       <ul className="ps-promise">

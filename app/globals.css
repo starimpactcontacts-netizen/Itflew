@@ -2388,5 +2388,5 @@ font[style] { background: none !important; box-shadow: none !important; }
 .mx-review-title { margin: 0; font: 600 clamp(32px, 8.6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; color: #111; }
 .mx-review-card { margin: 0 auto; width: calc(100% - 40px); max-width: 1000px; border-radius: 22px; overflow: hidden; background: #000; }
 .mx-review-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
-.mx-review-note { max-width: 34ch; margin: 22px auto 0; padding: 0 20px; text-align: center; font: 400 17px/1.5 var(--sans); color: #444; }
-@media (min-width: 900px) { .mx-review { padding: 110px 0 96px; } .mx-review-head { padding: 0 5vw; margin-bottom: 40px; } .mx-review-note { max-width: 46ch; } }
+.mx-review-note { width: calc(100% - 40px); max-width: 1000px; margin: 26px auto 0; padding: 0 12px; box-sizing: border-box; text-align: left; font: 400 19px/1.45 var(--sans); color: #555; }
+@media (min-width: 900px) { .mx-review { padding: 110px 0 96px; } .mx-review-head { padding: 0 5vw; margin-bottom: 40px; } .mx-review-note { font-size: 20px; } }
