@@ -74,8 +74,6 @@ export const MAX: Product = {
   image: "/product/fly-thread-max-thumb.webp",
   bagNote: () => "Rechargeable reel · ready to perform",
   price: 95,
-  soldOut: true,
-  comingSoon: true,
   blurb:
     "The top of the Fly Thread line. A pocket-size motorised reel, 6.5 × 5.3 × 2.5 cm, with an on/off switch, a press button on top and USB-C charging.",
   details: [
