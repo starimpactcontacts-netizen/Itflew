@@ -6,6 +6,7 @@ import GmCarousel from "./GmCarousel";
 // Street reactions: silent clips (no audio track) that loop while their card is in the middle
 const CLIPS = [
   { src: "/videos/reaction-1.mp4", poster: "/videos/reaction-1-poster.webp", label: "A woman reacts on the street as a trick happens in front of her", text: "Broad daylight on a busy street. She watches it move on its own, and her face does the rest." },
+  { src: "/videos/reaction-3.mp4", poster: "/videos/reaction-3-poster.webp", label: "People in a busy square react to a trick", text: "Daytime in a busy square. One small trick, and everyone nearby stops to look." },
   { src: "/videos/reaction-2.mp4", poster: "/videos/reaction-2-poster.webp", label: "A crowd at night reacts to a trick", text: "A night out, a crowd gathers, and nobody can explain what they just saw." },
 ];
 
@@ -43,7 +44,7 @@ export default function Reactions() {
         <p className="mx-review-eyebrow">Reactions</p>
         <h2 className="mx-review-title">Seen on the street</h2>
       </div>
-      <GmCarousel ratio="3 / 4" variant="tall" slides={CLIPS.map((c) => ({ media: <Clip src={c.src} poster={c.poster} label={c.label} />, text: c.text }))} />
+      <GmCarousel ratio="3 / 4" variant="tall" start={1} slides={CLIPS.map((c) => ({ media: <Clip src={c.src} poster={c.poster} label={c.label} />, text: c.text }))} />
     </section>
   );
 }
