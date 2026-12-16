@@ -11,7 +11,7 @@ import { useCart } from "@/components/CartProvider";
 const CARD: Record<string, { src: string; w: number; h: number; bg: string }> = {
   "fly-thread-max": { src: "/product/fly-thread-max.webp", w: 1024, h: 1024, bg: "#ffffff" },
   "fly-thread-pro": { src: "/product/fly-thread-pro-1.webp", w: 843, h: 1264, bg: "#000000" },
-  "fly-thread": { src: "/product/reel-close-v1-w.webp", w: 896, h: 1200, bg: "#ffffff" },
+  "fly-thread": { src: "/product/reel-two-w.webp", w: 1024, h: 1373, bg: "#ffffff" },
   "fly-ring": { src: "/product/fly-ring-1.webp", w: 896, h: 1200, bg: "#0a0908" },
 };
 
