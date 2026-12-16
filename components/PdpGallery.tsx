@@ -53,14 +53,23 @@ const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread Mini clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
-// Lens for the swipe seam: SEAM_W px wide, cut into SLICE px columns. LENS[n] is how far (px) each
-// column reaches sideways for its picture: slightly inward at the middle (magnifies), far outward at
-// the rim (squeezes and bends the photo), like the edge of a glass pane.
-const SEAM_W = 40;
-const SLICE = 1;
+// Swipe seam: each photo's edge acts as a glass bevel BEVEL px wide. Inside the bevel the photo is
+// squeezed toward its own edge (each column reaches PULL px further into its own photo at the rim,
+// easing to nothing at the inner side), the way the edge of a glass pane bends what is behind it.
+const BEVEL = 16;
+const PULL = 22;
+const SEAM_W = BEVEL * 2;
+const SLICE = 2;
+const lens = (x: number) => {
+  const t = Math.min(1, Math.abs(x - BEVEL) / BEVEL); // 0 at the line between photos, 1 at the inner side
+  const k = PULL * Math.pow(1 - t, 2.4);
+  return x < BEVEL ? -k : k;
+};
+// per column: where its picture starts, and how much it is squeezed (scaled, so it stays smooth)
 const LENS = Array.from({ length: SEAM_W / SLICE }, (_, n) => {
-  const u = ((n + 0.5) * SLICE - SEAM_W / 2) / (SEAM_W / 2); // -1 .. 1
-  return u * (SEAM_W / 2) * (-0.3 + 4 * Math.pow(Math.abs(u), 4));
+  const x = n * SLICE;
+  const squeeze = 1 + (lens(x + SLICE) - lens(x)) / SLICE;
+  return { at: x + lens(x), scale: 1 / squeeze };
 });
 
 export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge = "" }: { shots?: Shot[]; video?: boolean; badge?: string }) {
@@ -111,7 +120,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
           const x0 = (1 - f) * w - SEAM_W / 2;
           g.style.transform = `translate3d(${x0.toFixed(1)}px,0,0)`;
           g.querySelectorAll<HTMLElement>(".pg-seam-film").forEach((film, n) => {
-            film.style.transform = `translate3d(${(-(el.scrollLeft + x0 + n * SLICE + LENS[n])).toFixed(2)}px,0,0)`;
+            film.style.transform = `scaleX(${LENS[n].scale.toFixed(4)}) translate3d(${(-(el.scrollLeft + x0 + LENS[n].at)).toFixed(2)}px,0,0)`;
           });
         }
       }
@@ -211,7 +220,6 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
             </span>
           </span>
         ))}
-        <span className="pg-seam-rim" />
       </span>
       <div className="pg-rail" ref={rail}>
         {SLIDES.map((s, k) =>
