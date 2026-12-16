@@ -66,6 +66,12 @@ export default function MaxStory({ rating = {} }: { rating?: Record<string, unkn
 
   return (
     <>
+      <section className="ps-sec mx-review" id="review">
+        <h2 className="ps-h2">Put to the test</h2>
+        <video className="mx-review-video" src="/videos/max-review.mp4" poster="/videos/max-review-poster.webp" controls playsInline preload="metadata" aria-label="Fly Thread Max tested on camera: a book and a mug moved across a table" />
+        <p className="mx-review-note">An independent review, filmed in Spanish.</p>
+      </section>
+
       <ul className="ps-promise">
         {PROMISES.map(([big, label]) => (
           <li key={label}>

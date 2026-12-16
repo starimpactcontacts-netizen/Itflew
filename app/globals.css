@@ -2380,3 +2380,7 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (min-width: 900px) { .bw { padding: 96px 5vw 100px; }  .bw-slate { padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { .bw-dust, .bw-stick-top { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .film-grain, .film-vignette { animation: none; } }
+
+/* Fly Thread Max: review video */
+.mx-review-video { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; margin: 0 auto; background: #000; border-radius: 12px; object-fit: contain; }
+.mx-review-note { max-width: 960px; margin: 14px auto 0; font-size: 15px; color: #666; }
