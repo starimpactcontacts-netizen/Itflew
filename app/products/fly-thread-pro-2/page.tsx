@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PdpGallery, { type Shot } from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
-import Reviews from "@/components/Reviews";
 import AlsoLike from "@/components/AlsoLike";
 import { getReviews, ratingJsonLd } from "@/lib/reviews";
 import Pro2Story from "@/components/Pro2Story";
@@ -46,11 +45,12 @@ export default async function FlyThreadPro2Page() {
             more=""
             rating={summary}
             wishKey="itflew-wish-pro2"
+            tutorial={false}
+            minimal
           />
         </div>
       </div>
       <Pro2Story rating={ratingJsonLd(reviews, summary)} />
-      <Reviews reviews={reviews} summary={summary} />
       <AlsoLike current="fly-thread-pro-2" />
     </main>
   );

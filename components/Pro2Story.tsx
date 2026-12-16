@@ -1,26 +1,5 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
-import { ShipPrice } from "./Price";
 import { PRO2 } from "@/lib/products";
 import { SHIP_COUNTRIES } from "@/lib/countries";
-
-const SPECS = [
-  ["Look", "Compact matte black case"],
-  ["Thread", "Black thread through a metal guide, with a metal stopper on the end"],
-  ["In the box", "1 Fly Thread Pro 2"],
-];
-
-const FAQ = [
-    ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Need it sooner? Express arrives in 3–5 business days. Shipping is one flat rate per order, shown in your currency before you pay."],
-  ["What if it's not for me?", "Return it unused within 14 days for a full refund. Just email support@itflew.com."],
-];
-
-const PROMISES: [ReactNode, string][] = [
-  [<ShipPrice key="ship" />, "Tracked shipping"],
-  ["14 days", "Returns"],
-  ["Stripe", "Secure checkout"],
-  ["Real people", "Support"],
-];
 
 export default function Pro2Story({ rating = {} }: { rating?: Record<string, unknown> }) {
   const jsonLd = [
@@ -61,42 +40,6 @@ export default function Pro2Story({ rating = {} }: { rating?: Record<string, unk
 
   return (
     <>
-      <ul className="ps-promise">
-        {PROMISES.map(([big, label]) => (
-          <li key={label}>
-            <strong>{big}</strong>
-            <span>{label}</span>
-          </li>
-        ))}
-      </ul>
-
-      <section className="ps-sec">
-        <h2 className="ps-h2">Built to hide.</h2>
-        <dl className="ps-specs">
-          {SPECS.map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="ps-sec" id="faq">
-        <h2 className="ps-h2">Before you buy</h2>
-        <div className="ps-faq">
-          {FAQ.map(([q, a], i) => (
-            <details key={q} open={i === 0}>
-              <summary>{q}<i aria-hidden /></summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
-        <p className="ps-help">
-          Still unsure? <Link href="/contact">Write to us</Link> at support@itflew.com.
-        </p>
-      </section>
-
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

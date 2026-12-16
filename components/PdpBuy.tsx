@@ -39,6 +39,7 @@ type BuyProps = {
   offer?: Offer;
   more?: string;
   tutorial?: boolean;
+  minimal?: boolean; // coming-soon page: name, price and the Coming soon button only
   wishKey?: string;
   rating?: { count: number; avg: number };
 };
@@ -51,6 +52,7 @@ export default function PdpBuy({
   offer = THREAD_OFFER,
   more = MORE,
   tutorial = true,
+  minimal = false,
   wishKey = "itflew-wish-itr",
   rating,
 }: BuyProps) {
@@ -100,9 +102,9 @@ export default function PdpBuy({
         <a href="#reviews" className="dr-rating"><Stars value={rating.avg} size={15} /><span>({rating.count})</span></a>
       )}
       <p className="dr-price" translate="no">{fmt(unitPrice(product.slug, cur), cur)}</p>
-      {refCode && <p className="dr-ref"><span translate="no">{refCode}</span> sent you · Free shipping applied</p>}
+      {refCode && !minimal && <p className="dr-ref"><span translate="no">{refCode}</span> sent you · Free shipping applied</p>}
 
-      <div className="dr-opts">
+      {!minimal && <div className="dr-opts">
         <button className="dr-link" onClick={() => setPick(!pick)} aria-expanded={pick}>
           {qty === 1 ? "Select quantity" : `Quantity: ${qty}`}
         </button>
@@ -112,8 +114,8 @@ export default function PdpBuy({
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
           </button>
         )}
-      </div>
-      {pick && (
+      </div>}
+      {pick && !minimal && (
         <div className="dr-qty" role="radiogroup" aria-label="Quantity">
           {[1, 2, 3, 4, 5].map((n) => (
             <button key={n} role="radio" aria-checked={qty === n} className={qty === n ? "on" : ""} onClick={() => { setQty(n); setPick(false); }}>
@@ -126,6 +128,7 @@ export default function PdpBuy({
       <button ref={addRef} className="dr-add dr-pill" onClick={() => add(qty, product.slug)} disabled={product.soldOut}>
         {product.soldOut ? (product.comingSoon ? "Coming soon" : "Out of stock") : <>Add to cart{qty > 1 ? <> · <span translate="no">{fmt(unitPrice(product.slug, cur) * qty, cur)}</span></> : ""}</>}
       </button>
+      {!minimal && <>
       <button className="dr-advisor" onClick={() => window.dispatchEvent(new Event("itflew:open-chat"))}>Questions? Chat with us</button>
       <ul className="dr-pay" aria-label="Accepted payment methods">
         {["apple-pay", "google-pay", "visa", "mastercard", "amex", "discover", "klarna"].map((m) => (
@@ -133,6 +136,7 @@ export default function PdpBuy({
           <li key={m}><img src={`/pay/${m}.svg`} alt={m.replace("-", " ")} width={38} height={24} loading="lazy" /></li>
         ))}
       </ul>
+      </>}
       <p className="dr-ship">{!product.soldOut && <svg className="dr-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg>}<span>{product.soldOut ? product.comingSoon ? <><strong className="dr-instock">Coming soon</strong> · Tap the heart to save it.</> : <><strong className="dr-instock">Out of stock</strong> · Restocking soon. Tap the heart to save it.</> : <><strong className="dr-instock">In stock!</strong> · Arrives in 7–15 business days, or 3–5 with express · 14-day returns.</>}</span></p>
 
       {!product.soldOut && <div className={`dr-sticky${sticky ? " show" : ""}`} aria-hidden={!sticky}>
@@ -141,7 +145,7 @@ export default function PdpBuy({
         </button>
       </div>}
 
-      <div className="dr-acc">
+      {!minimal && <div className="dr-acc">
         <Acc title="Description" open>
           <p>{product.blurb}{more}</p>
         </Acc>
@@ -160,7 +164,7 @@ export default function PdpBuy({
             How it works <Chev />
           </button>
         )}
-      </div>
+      </div>}
     </div>
   );
 }
