@@ -1,3 +1,4 @@
+import Reactions from "@/components/Reactions";
 import Image from "next/image";
 import Link from "next/link";
 import Collection from "@/components/Collection";
@@ -125,6 +126,8 @@ export default async function Home() {
 
       {/* mind games: things float past on invisible threads, steered by the visitor */}
       <FloatParade />
+
+      <Reactions />
 
       {/* HOW — tutorial */}
       <Tutorial />

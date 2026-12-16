@@ -2463,3 +2463,10 @@ font[style] { background: none !important; box-shadow: none !important; }
 }
 /* white sections: give the white photo cards an edge */
 .gmc-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #e6e7ea; pointer-events: none; }
+
+/* Homepage: street reaction clips (silent, looping) */
+.rx { background: #fff; color: #111; padding: 72px 0 64px; font-family: var(--sans); }
+.rx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: calc(100% - 40px); max-width: 1000px; margin: 0 auto; }
+.rx-card { border-radius: 22px; overflow: hidden; background: #000; aspect-ratio: 3 / 4; }
+.rx-card video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .rx { padding: 110px 0 96px; } .rx-row { width: calc(100% - 10vw); gap: 20px; max-width: 900px; } }
