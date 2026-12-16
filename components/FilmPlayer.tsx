@@ -50,11 +50,6 @@ export default function FilmPlayer({ src, poster, title, credit, label }: { src:
               <source src={src} type="video/mp4" />
             </video>
           </div>
-          <dl className="bw-cells">
-            <div><dt>Scene</dt><dd>1</dd></div>
-            <div><dt>Take</dt><dd>1</dd></div>
-            <div><dt>Roll</dt><dd>3:39</dd></div>
-          </dl>
         </div>
 
         {stage !== "on" && (
