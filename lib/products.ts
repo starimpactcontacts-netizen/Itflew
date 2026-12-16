@@ -73,7 +73,7 @@ export const MAX: Product = {
   short: "Premium motorised reel",
   image: "/product/fly-thread-max-thumb.webp",
   bagNote: () => "Rechargeable reel · ready to perform",
-  price: 120,
+  price: 95,
   soldOut: true,
   comingSoon: true,
   blurb:
