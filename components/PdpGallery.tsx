@@ -9,7 +9,7 @@ import Inspector from "./Inspector";
 export type Dim = { x1: number; y1: number; x2: number; y2: number; label: string; lx: number; ly: number; rot?: number };
 // callout: a circle around part of the photo with a leader line to a label
 export type Callout = { cx: number; cy: number; r: number; text: string; tx: number; ty: number; line: [number, number][] };
-export type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain"; dims?: Dim[]; callout?: Callout };
+export type Shot = { src: string; alt: string; w: number; h: number; bg: string; fit?: "cover" | "contain"; dims?: Dim[]; callout?: Callout; loop?: string };
 
 function CalloutSvg({ c, w, h }: { c: Callout; w: number; h: number }) {
   const circ = 2 * Math.PI * c.r;
@@ -53,6 +53,7 @@ function Dims({ dims, w, h }: { dims: Dim[]; w: number; h: number }) {
 
 const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-two-w.webp", alt: "Two Fly Thread Mini reels with clips and invisible thread: the Buy 1, Get 2 pack", w: 1024, h: 1373, bg: "#ffffff" },
+  { src: "/videos/mini-360-poster.webp", loop: "/videos/mini-360.mp4", alt: "Fly Thread Mini turning a full 360 degrees: glitter black end caps, clear tube, striped thread spool and steel clip", w: 1080, h: 1080, bg: "#ffffff" },
   { src: "/product/reel-one-w.webp", alt: "Fly Thread Mini from the side: clip on top, thread spool inside the clear tube and the bead on the invisible thread", w: 1024, h: 1373, bg: "#ffffff" },
   { src: "/product/reel-close-v1-w.webp", alt: "Fly Thread Mini close-up: clip, thread spool and the bead on the invisible thread", w: 896, h: 1200, bg: "#ffffff" },
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread Mini clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
@@ -203,6 +204,10 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13" /></svg>
                 )}
               </button>
+            </div>
+          ) : s.loop ? (
+            <div key={s.src} className="pg-slide pg-loop" style={{ background: s.bg }}>
+              <video className="pg-img" src={s.loop} poster={s.src} autoPlay muted loop playsInline preload="metadata" aria-label={s.alt} style={{ objectFit: s.fit ?? "cover" }} />
             </div>
           ) : (
             <div
