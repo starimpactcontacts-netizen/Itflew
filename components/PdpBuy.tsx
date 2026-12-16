@@ -39,6 +39,7 @@ type BuyProps = {
   offer?: Offer;
   more?: string;
   tutorial?: boolean;
+  tutorialAt?: string; // id of an on-page tutorial section to scroll to, instead of the tutorial popup
   minimal?: boolean; // coming-soon page: name, price and the Coming soon button only
   wishKey?: string;
   rating?: { count: number; avg: number };
@@ -52,6 +53,7 @@ export default function PdpBuy({
   offer = THREAD_OFFER,
   more = MORE,
   tutorial = true,
+  tutorialAt,
   minimal = false,
   wishKey = "itflew-wish-itr",
   rating,
@@ -89,6 +91,11 @@ export default function PdpBuy({
     return () => io.disconnect();
   }, []);
 
+  const openTutorial = () => {
+    if (tutorialAt) document.getElementById(tutorialAt)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.dispatchEvent(new Event("itflew:show-tutorial"));
+  };
+
   return (
     <div className="dr">
       <div className="dr-top">
@@ -109,7 +116,7 @@ export default function PdpBuy({
           {qty === 1 ? "Select quantity" : `Quantity: ${qty}`}
         </button>
         {tutorial && (
-          <button className="dr-link" onClick={() => window.dispatchEvent(new Event("itflew:show-tutorial"))}>
+          <button className="dr-link" onClick={openTutorial}>
             Watch tutorial
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
           </button>
@@ -160,7 +167,7 @@ export default function PdpBuy({
           <p>Prices include applicable duties and taxes for your country, so there are no extra customs fees to pay on delivery. <Link href="/shipping-returns">Full policy</Link></p>
         </Acc>
         {tutorial && (
-          <button className="dr-acc-link" onClick={() => window.dispatchEvent(new Event("itflew:show-tutorial"))}>
+          <button className="dr-acc-link" onClick={openTutorial}>
             How it works <Chev />
           </button>
         )}

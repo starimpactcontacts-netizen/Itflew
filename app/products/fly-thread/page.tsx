@@ -37,7 +37,7 @@ export default async function ProductPage() {
       <div className="pd-top">
         <PdpGallery />
         <div className="pd-info">
-          <PdpBuy rating={summary} tutorial={false} />
+          <PdpBuy rating={summary} tutorialAt="full-tutorial" />
         </div>
       </div>
       <PdpStory rating={ratingJsonLd(reviews, summary)} />
