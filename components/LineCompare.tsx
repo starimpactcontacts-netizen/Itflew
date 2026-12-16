@@ -16,7 +16,7 @@ const ROWS: [string, string, string, string][] = [
   ["Safety lock", "—", "—", "One-click lock against accidental presses"],
   ["Where it hides", "Clipped inside a collar or jacket", "Between your fingers", "Strapped to your forearm, under the sleeve"],
   ["Charging", "No battery", "—", "USB-C rechargeable"],
-  ["Sound", "—", "—", "Almost silent"],
+  ["Sound", "Silent", "—", "Almost silent"],
 ];
 
 export default function LineCompare() {
