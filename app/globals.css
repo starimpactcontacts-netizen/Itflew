@@ -2382,7 +2382,6 @@ font[style] { background: none !important; box-shadow: none !important; }
 .bw-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
 .bw.is-on .bw-video { object-fit: contain; }
 .bw-hit { position: absolute; inset: -60px 0 0; z-index: 3; display: flex; align-items: flex-end; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.bw-sub { position: relative; margin: 30px auto 0; max-width: 30ch; font: 400 17px/1.45 var(--display); color: rgba(242,242,242,.78); }
 @media (min-width: 900px) { .bw { padding: 96px 5vw 100px; }  .bw-slate { padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { .bw-dust, .bw-stick-top { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .film-grain, .film-vignette { animation: none; } }

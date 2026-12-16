@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 
 // Full-tutorial player, black & white picture-house style. The player itself is the clapperboard:
 // clapper sticks sit on top of the screen, the cells under it are the slate. Tap it, it claps, the film rolls.
-export default function FilmPlayer({ src, poster, title, credit, label }: { src: string; poster: string; title: string; kicker?: string; credit: string; label: string }) {
+export default function FilmPlayer({ src, poster, title, label }: { src: string; poster: string; title: string; kicker?: string; credit?: string; label: string }) {
   const v = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<"idle" | "clap" | "on">("idle");
 
@@ -57,7 +57,6 @@ export default function FilmPlayer({ src, poster, title, credit, label }: { src:
         )}
       </div>
 
-      <p className="bw-sub">{credit}</p>
     </div>
   );
 }
