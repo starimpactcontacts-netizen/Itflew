@@ -55,7 +55,7 @@ export const PRO: Product = {
   short: "Telekinesis can rig",
   image: "/product/fly-thread-pro-thumb.webp",
   bagNote: () => "Complete rig · ready to perform",
-  price: 49,
+  price: 39,
   blurb:
     "The big brother of Fly Thread Mini. A compact black rig that hides in your hand and lets you lift a full-size soda can off the table and float it up to your palm.",
   details: [
@@ -86,26 +86,7 @@ export const MAX: Product = {
   ],
 };
 
-export const PRO2: Product = {
-  slug: "fly-thread-pro-2",
-  name: "Fly Thread Pro 2",
-  model: "2026 model",
-  short: "Retractable thread reel",
-  image: "/product/fly-thread-pro-2-thumb.webp",
-  bagNote: () => "Reel with thread and stopper",
-  price: 32,
-  soldOut: true,
-  comingSoon: true,
-  blurb:
-    "Fly Thread Pro 2, the 2026 model. A compact matte black reel with black thread that runs out through a metal guide and ends in a metal stopper.",
-  details: [
-    "Compact matte black case",
-    "Black thread through a metal guide",
-    "Metal stopper on the end of the thread",
-  ],
-};
-
-export const CATALOG: Record<string, Product> = { [MAX.slug]: MAX, [PRO2.slug]: PRO2, [PRO.slug]: PRO, [ITR.slug]: ITR, [RING.slug]: RING };
+export const CATALOG: Record<string, Product> = { [MAX.slug]: MAX, [PRO.slug]: PRO, [ITR.slug]: ITR, [RING.slug]: RING };
 export const productBySlug = (slug: string) => CATALOG[slug];
 
 export const formatPrice = (n: number) => `$${n.toFixed(2)}`;

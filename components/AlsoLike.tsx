@@ -6,7 +6,6 @@ import { getSummaries } from "@/lib/reviews";
 
 const CARDS: Record<string, { img: string; w: number; h: number; tag: string }> = {
   "fly-thread-max": { img: "/product/fly-thread-max.webp", w: 1024, h: 1024, tag: "The top of the line." },
-  "fly-thread-pro-2": { img: "/product/fly-thread-pro-2.webp", w: 1024, h: 1024, tag: "The new Pro." },
   "fly-thread-pro": { img: "/product/fly-thread-pro-1.webp", w: 843, h: 1264, tag: "Make the can fly." },
   "fly-thread": { img: "/product/reel-jacket-v2.webp", w: 1792, h: 2390, tag: "Make anything fly." },
   "fly-ring": { img: "/product/fly-ring-1.webp", w: 896, h: 1200, tag: "Move it with your mind." },

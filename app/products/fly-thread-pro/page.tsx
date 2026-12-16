@@ -10,7 +10,7 @@ import { PRO } from "@/lib/products";
 export const metadata: Metadata = {
   title: { absolute: "Fly Thread Pro – Telekinesis Can Trick | It Flew!" },
   description:
-    "Fly Thread Pro by It Flew!: a compact rig that hides in your hand and floats a soda can up off the table into your palm. $49.",
+    "Fly Thread Pro by It Flew!: a compact rig that hides in your hand and floats a soda can up off the table into your palm. $39.",
   alternates: { canonical: "/products/fly-thread-pro" },
   openGraph: {
     title: "Fly Thread Pro – Telekinesis Can Trick | It Flew!",
