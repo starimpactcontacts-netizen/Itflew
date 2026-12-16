@@ -9,7 +9,7 @@ const SIDES = [
 ] as const;
 
 const ROWS: [string, string, string, string][] = [
-  ["What it makes fly", "Light things: rings, cards, bills, paper", "A light, empty soda can", "A paperback book, a ceramic mug, a sheet of paper across the room"],
+  ["What it makes fly", "Light things: rings, cards, bills, paper", "A light, empty soda can", "Everything Mini and Pro do, plus heavier things: a paperback book, a ceramic mug, paper flying across the room"],
   ["Power", "None. Your hands do the work", "Motor", "Motor"],
   ["How you trigger it", "Raise your hands", "Hold the button on the rig", "Wireless remote in your pocket"],
   ["Speed control", "As fast as you move", "—", "Stepless speed dial"],
