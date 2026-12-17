@@ -24,7 +24,7 @@ const SPECS = [
   ["Best with", "Light objects: rings, bills, cards, straws, paper"],
   ["Not for", "Cans. For the can trick, get Fly Thread Pro"],
   ["Level", "Beginner friendly. Looks smooth after 10–15 minutes of practice"],
-  ["In the box", "3 × Fly Thread Mini reels"],
+  ["In the box", "2 × Fly Thread Mini reels"],
 ];
 
 const FAQ = [
