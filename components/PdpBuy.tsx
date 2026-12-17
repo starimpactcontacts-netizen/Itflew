@@ -109,6 +109,7 @@ export default function PdpBuy({
         <a href="#reviews" className="dr-rating"><Stars value={rating.avg} size={15} /><span>({rating.count})</span></a>
       )}
       <p className="dr-price" translate="no">{fmt(unitPrice(product.slug, cur), cur)}</p>
+      {!minimal && !product.soldOut && <XmasLine />}
       {refCode && !minimal && <p className="dr-ref"><span translate="no">{refCode}</span> sent you · Free shipping applied</p>}
 
       {!minimal && <div className="dr-opts">
@@ -174,4 +175,11 @@ export default function PdpBuy({
       </div>}
     </div>
   );
+}
+
+// gift season: the first thing under the price says it can still arrive before Christmas
+function XmasLine() {
+  const { xmas, expressBy } = useDelivery();
+  if (!xmas || !expressBy) return null;
+  return <p className="dr-xmas"><strong>Arrives before Christmas</strong> · express, by {expressBy.replace(/^\w+, /, "")}</p>;
 }

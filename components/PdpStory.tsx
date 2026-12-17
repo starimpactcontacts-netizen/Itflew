@@ -106,6 +106,15 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
 
   return (
     <>
+      <section className="ps-sec ps-full" id="full-tutorial">
+        <FilmPlayer
+          src="/videos/mini-full-tutorial.mp4"
+          poster="/videos/mini-full-tutorial-poster.webp"
+          title="The Full Tutorial"
+          label="Fly Thread Mini full tutorial and showcase"
+        />
+      </section>
+
       <ul className="ps-promise">
         {PROMISES.map(([big, label]) => (
           <li key={label}>
@@ -117,14 +126,6 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
 
       <Reactions product="fly-thread" />
 
-      <section className="ps-sec ps-full" id="full-tutorial">
-        <FilmPlayer
-          src="/videos/mini-full-tutorial.mp4"
-          poster="/videos/mini-full-tutorial-poster.webp"
-          title="The Full Tutorial"
-          label="Fly Thread Mini full tutorial and showcase"
-        />
-      </section>
 
       <section id="tutorial" className="ps-tut">
         <h2 className="ps-h2">Learn it in a minute</h2>

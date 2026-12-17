@@ -42,7 +42,7 @@ export default async function FlyThreadProPage() {
       <meta property="product:price:currency" content="USD" />
       <meta property="product:retailer_item_id" content="fly-thread-pro" />
       <div className="pd-top">
-        <PdpGallery shots={SHOTS} video={false} badge="" />
+        <PdpGallery shots={SHOTS} video badge="" />
         <div className="pd-info">
           <PdpBuy
             slug="fly-thread-pro"
