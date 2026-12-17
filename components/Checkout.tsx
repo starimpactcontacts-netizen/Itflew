@@ -355,7 +355,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             {!intent.partner && (
               <label className={!express && intent.share ? "on" : sup !== "off" && sup !== "verified" ? "on" : ""}>
                 <input type="radio" name="ship" checked={(!express && !!intent.share) || (sup !== "off" && sup !== "verified")} onChange={() => { if (intent.share) refresh({ ship: "standard", share: true }); else setSup("steps"); }} />
-                <span className="co-ship-t"><strong>Support a partner</strong><span>{intent.share ? "Free standard shipping unlocked" : "Refer us in the comments and standard shipping is free"}</span></span>
+                <span className="co-ship-t"><strong>Refer 5 people</strong><span>{intent.share ? "Free standard shipping unlocked" : "Point 5 people to us in the comments and standard shipping is free"}</span></span>
                 <span className="co-ship-p">Free</span>
               </label>
             )}
@@ -381,7 +381,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                     <button type="button" className="co-sup-done" onClick={() => { leftAt.current = 0; setSup("steps"); }}>Restart</button>
                   </>
                 )}
-                {sup === "verified" && <p className="co-sup-state co-sup-ok">Verified. Free standard shipping unlocked. Thanks for supporting our partners.</p>}
+                {sup === "verified" && <p className="co-sup-state co-sup-ok">Verified. Free standard shipping unlocked. Thanks for referring us.</p>}
               </div>
             )}
           </fieldset>
