@@ -108,6 +108,11 @@ export default async function Home() {
         <p className="emblem-line">Make anything fly.<br />No magic skills needed.</p>
         <Link href="/products/fly-thread" className="emblem-link">Discover</Link>
         <div className="emblem-tiles">
+          <Link href="/products/fly-thread-max" className="emblem-tile">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/product/fly-thread-max-stage.webp" alt="Fly Thread Max on a magician's table beside a top hat, white-gloved hands holding a wand" width={864} height={1152} loading="lazy" />
+            <span>Fly Thread Max</span>
+          </Link>
           <Link href="/products/fly-thread-pro" className="emblem-tile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/product/fly-thread-pro-1.webp" alt="Fly Thread Pro, a compact black rig held in both hands" width={843} height={1264} loading="lazy" />
@@ -117,6 +122,11 @@ export default async function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/product/reel-jacket-v2.webp" alt="Fly Thread Mini clipped inside a jacket, thread running down the lining" width={1792} height={2390} loading="lazy" />
             <span>Fly Thread Mini</span>
+          </Link>
+          <Link href="/products/fly-ring" className="emblem-tile">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/product/fly-ring-1.webp" alt="Fly Ring on a hand, with a coin held against the finger by the magnet inside" width={896} height={1200} loading="lazy" />
+            <span>Fly Ring</span>
           </Link>
         </div>
       </section>
