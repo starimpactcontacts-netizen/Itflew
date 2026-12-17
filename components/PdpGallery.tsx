@@ -136,6 +136,23 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
     else if (!userPaused.current) v.play().catch(() => {});
   }, [i]);
 
+  // turntable shots play once each time they come into view, then hold on the last frame
+  useEffect(() => {
+    const box = rail.current;
+    if (!box) return;
+    const vids = Array.from(box.querySelectorAll<HTMLVideoElement>(".pg-loop video"));
+    if (!vids.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.intersectionRatio >= 0.6) { if (v.dataset.on !== "1") { v.dataset.on = "1"; v.currentTime = 0; v.play().catch(() => {}); } }
+        else if (e.intersectionRatio < 0.2) { v.dataset.on = "0"; v.pause(); }
+      });
+    }, { threshold: [0, 0.2, 0.6, 1] });
+    vids.forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, []);
+
   // don't keep decoding the clip once the gallery is scrolled off screen
   useEffect(() => {
     const v = vid.current;
@@ -207,7 +224,7 @@ export default function PdpGallery({ shots = THREAD_SHOTS, video = false, badge 
             </div>
           ) : s.loop ? (
             <div key={s.src} className="pg-slide pg-loop" style={{ background: s.bg }}>
-              <video className="pg-img" src={s.loop} poster={s.src} autoPlay muted loop playsInline preload="metadata" aria-label={s.alt} style={{ objectFit: s.fit ?? "cover" }} />
+              <video className="pg-img" src={s.loop} poster={s.src} muted playsInline preload="auto" aria-label={s.alt} style={{ objectFit: s.fit ?? "cover" }} />
             </div>
           ) : (
             <div
