@@ -7,7 +7,7 @@ import { useDelivery } from "./useDelivery";
 
 // Shown before any details are entered: when it arrives, where, and what it costs.
 export default function DeliveryEstimate({ shipping, currency }: { shipping?: number; currency?: Cur }) {
-  const { place, range } = useDelivery();
+  const { place, range, expressRange, xmas } = useDelivery();
   const visitor = useCurrency();
   const cur = currency ?? visitor;
   const free = useReferral();
@@ -22,6 +22,7 @@ export default function DeliveryEstimate({ shipping, currency }: { shipping?: nu
         <p className="de-where">
           Standard shipping{place ? <> to <strong>{place}</strong></> : null} ·<span translate="no"> {ship ? fmt(ship, cur) : "Free"}</span>
         </p>
+        {xmas && expressRange && <p className="de-xmas">Need it for Christmas? Express arrives {expressRange.replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), /g, "")}. Pick it at checkout.</p>}
         <p className="de-note">Holiday season: ships within 1–3 business days with tracking. Timing depends on your location.</p>
       </div>
     </div>

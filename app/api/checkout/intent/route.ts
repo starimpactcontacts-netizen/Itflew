@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   try {
     void ensureStripeSetup();
     if (!publishableKey()) return NextResponse.json({ hosted: true });
-    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number; email?: string; id?: string; promo?: string; currency?: string; shipping?: string };
+    const body = (await req.json().catch(() => ({}))) as { items?: CartItems; qty?: number; email?: string; id?: string; promo?: string; currency?: string; shipping?: string; share?: boolean };
     const cur = asCur(body.currency);
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : undefined;
     const promo = typeof body.promo === "string" ? body.promo.trim().toUpperCase().slice(0, 40) : "";
@@ -46,9 +46,11 @@ export async function POST(req: Request) {
     const ownCode = !!partnerAff && !!email && partnerAff.email === email;
     const partner = partnerAff && !ownCode ? partnerAff.code : null;
     const ref = partner ?? linkRef;
-    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, welcome, pct, cur, !!ref, asShip(body.shipping));
+    // Shared the site with a friend at checkout: free standard shipping (no partner, no commission)
+    const shared = body.share === true;
+    const p = priceFor(body.items ?? { "fly-thread": Number(body.qty) || 1 }, welcome, pct, cur, !!ref || shared, asShip(body.shipping));
     const usedPromo = p.discountKind === "promo" ? promo : "";
-    const metadata = { qty: String(p.qty), items: encodeItems(p.items), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, ref: ref ?? "", ship: p.shippingMethod, ship_amt: String(p.shipping), product: "itflew" };
+    const metadata = { qty: String(p.qty), items: encodeItems(p.items), welcome: p.discountKind === "welcome" ? "1" : "0", promo: usedPromo, ref: ref ?? "", ship: p.shippingMethod, ship_amt: String(p.shipping), share: shared && !ref ? "1" : "0", product: "itflew" };
     const description = itemsLabel(p.items);
 
     let intent;
@@ -86,6 +88,7 @@ export async function POST(req: Request) {
       welcome: p.discountKind === "welcome",
       promo: usedPromo || null,
       partner,
+      share: shared && !ref,
       promoError: ownCode ? "You can't use your own partner code." : promo && !pct && !partner ? "That code isn't valid or has already been used." : null,
     });
   } catch (e) {

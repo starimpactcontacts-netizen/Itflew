@@ -36,6 +36,7 @@ export function useDelivery() {
   const [range, setRange] = useState<string | null>(null);
   const [by, setBy] = useState<string | null>(null);
   const [expressRange, setExpressRange] = useState<string | null>(null);
+  const [xmas, setXmas] = useState(false); // express still lands by Dec 24
 
   useEffect(() => {
     const { from, to } = deliveryWindow();
@@ -43,10 +44,12 @@ export function useDelivery() {
     setBy(fmtDay(to));
     const x = deliveryWindow(new Date(), true);
     setExpressRange(`${fmtDay(x.from)} – ${fmtDay(x.to)}`);
+    const now = new Date();
+    setXmas(now.getMonth() === 11 && x.to.getMonth() === 11 && x.to.getDate() <= 24);
     let live = true;
     loadGeo().then((g) => live && setPlace(placeName(g)));
     return () => { live = false; };
   }, []);
 
-  return { place, range, by, expressRange };
+  return { place, range, by, expressRange, xmas };
 }

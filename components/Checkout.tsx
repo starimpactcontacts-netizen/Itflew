@@ -39,6 +39,7 @@ type Intent = {
   promo?: string | null;
   promoError?: string | null;
   partner?: string | null;
+  share?: boolean;
   error?: string;
 };
 
@@ -157,10 +158,11 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const expressRate = { id: "express", displayName: "Express shipping (3–5 business days)", amount: opts.express, deliveryEstimate: { minimum: { unit: "business_day" as const, value: 3 }, maximum: { unit: "business_day" as const, value: 5 } } };
 
   const refresh = useCallback(
-    async (next: { items?: CartItems; email?: string; promo?: string; ship?: "standard" | "express" }) => {
+    async (next: { items?: CartItems; email?: string; promo?: string; ship?: "standard" | "express"; share?: boolean }) => {
       const promo = next.promo ?? intent.promo ?? intent.partner ?? "";
       const shipping = next.ship ?? intent.shippingMethod ?? "standard";
-      const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo, currency: intent.currency, shipping });
+      const share = next.share ?? intent.share ?? false;
+      const i = await callIntent({ id: intent.id, items: next.items ?? items, email: next.email ?? email, promo, currency: intent.currency, shipping, share });
       if (i.error) return setMsg(i.error);
       setIntent({ ...intent, ...i, clientSecret: intent.clientSecret });
       await (elements as StripeElements | null)?.fetchUpdates();
@@ -172,6 +174,30 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   useEffect(() => {
     if (qty >= 1 && encodeItems(items) !== encodeItems(intent.items ?? {})) refresh({ items });
   }, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // gift season: express is picked first while it still lands before Christmas
+  const xmasPicked = useRef(false);
+  useEffect(() => {
+    if (!delivery.xmas || xmasPicked.current || intent.share) return;
+    xmasPicked.current = true;
+    if (shipMethod !== "express") refresh({ ship: "express" });
+  }, [delivery.xmas]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // third option: send It Flew! to a friend, standard shipping becomes free
+  const [shareNote, setShareNote] = useState("");
+  const shareForShipping = async () => {
+    const url = "https://itflew.com/";
+    const text = "Look at this, it makes things fly. It Flew!";
+    let done = false;
+    const canShare = typeof navigator !== "undefined" && "share" in navigator;
+    if (canShare) {
+      try { await navigator.share({ title: "It Flew!", text, url }); done = true; } catch { done = false; }
+      if (!done) setShareNote("Share it with a friend to unlock free shipping.");
+    } else {
+      try { await navigator.clipboard.writeText(url); done = true; setShareNote("Link copied. Send it to a friend."); } catch { setShareNote("Copy itflew.com and send it to a friend."); }
+    }
+    if (done) { if (canShare) setShareNote("Thanks for sharing. Free shipping unlocked."); await refresh({ ship: "standard", share: true }); }
+  };
 
   const returnUrl = () => `${window.location.origin}/checkout/success`;
 
@@ -298,17 +324,27 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
           </div>
           <fieldset className="co-ship">
             <legend>Delivery{delivery.place ? <> to <strong>{delivery.place}</strong></> : null}</legend>
-            {([
-              ["standard", "Standard", delivery.range ?? "in 7–15 business days", opts.standard],
-              ["express", "Express", delivery.expressRange ?? "in 3–5 business days", opts.express],
-            ] as const).map(([k, label, when, amt]) => (
-              <label key={k} className={shipMethod === k ? "on" : ""}>
-                <input type="radio" name="ship" checked={shipMethod === k} onChange={() => refresh({ ship: k })} />
-                <span className="co-ship-t"><strong>{label}</strong><span>Arrives {when.replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), /g, "")}</span></span>
-                <span className="co-ship-p">{amt ? money(amt) : "Free"}</span>
+            <label className={express ? "on" : ""}>
+              <input type="radio" name="ship" checked={express} onChange={() => refresh({ ship: "express", share: false })} />
+              <span className="co-ship-t">
+                <strong>Express{delivery.xmas ? <em className="co-xmas">Before Christmas</em> : null}</strong>
+                <span>Arrives {(delivery.expressRange ?? "in 3–5 business days").replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), /g, "")}</span>
+              </span>
+              <span className="co-ship-p">{opts.express ? money(opts.express) : "Free"}</span>
+            </label>
+            <label className={!express && !intent.share ? "on" : ""}>
+              <input type="radio" name="ship" checked={!express && !intent.share} onChange={() => refresh({ ship: "standard", share: false })} />
+              <span className="co-ship-t"><strong>Standard</strong><span>Arrives {(delivery.range ?? "in 7–15 business days").replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), /g, "")}</span></span>
+              <span className="co-ship-p">{intent.share ? money(stdFee) : opts.standard ? money(opts.standard) : "Free"}</span>
+            </label>
+            {!intent.partner && (
+              <label className={!express && intent.share ? "on" : ""}>
+                <input type="radio" name="ship" checked={!express && !!intent.share} onChange={() => { if (!intent.share) shareForShipping(); else refresh({ ship: "standard", share: true }); }} />
+                <span className="co-ship-t"><strong>Share with a friend</strong><span>{intent.share ? "Free standard shipping unlocked" : "Send It Flew! to a friend and standard shipping is free"}</span></span>
+                <span className="co-ship-p">Free</span>
               </label>
-            ))}
-            {!intent.partner && <p className="co-ship-hint">Have a partner code? It makes standard shipping free and takes {money(stdFee)} off express.</p>}
+            )}
+            {shareNote && <p className="co-ship-hint">{shareNote}</p>}
           </fieldset>
           <button className="co-primary" onClick={() => go("details")}>
             <span>Continue to checkout</span>
@@ -329,7 +365,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
                 resolve({
                   emailRequired: true,
                   shippingAddressRequired: true,
-                  shippingRates: (shipMethod === "express" ? [expressRate, standardRate] : [standardRate, expressRate]),
+                  shippingRates: (shipMethod === "express" || !intent.share ? [expressRate, standardRate] : [standardRate, expressRate]),
                 })
               }
               onShippingRateChange={async (ev) => {

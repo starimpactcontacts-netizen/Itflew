@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCart } from "./CartProvider";
 import { Analytics } from "@vercel/analytics/next";
 
 const KEY = "itflew-cookies";
@@ -27,6 +29,10 @@ export default function CookieBanner() {
   const [choice, setChoice] = useState<Choice | null | undefined>(undefined);
   const [prefs, setPrefs] = useState(false);
   const [perf, setPerf] = useState(false);
+  // never stand between a shopper and paying: stays out of the way while the bag or checkout is open
+  const { open: bagOpen } = useCart();
+  const path = usePathname() ?? "";
+  const busy = bagOpen || path.startsWith("/checkout");
 
   useEffect(() => {
     try { setChoice((localStorage.getItem(KEY) as Choice | null) ?? null); } catch { setChoice(null); }
@@ -40,7 +46,7 @@ export default function CookieBanner() {
   return (
     <>
       {choice === "all" && <Analytics />}
-      {choice === null && (
+      {choice === null && !(busy && !prefs) && (
         <div className="ck-wrap">
           <div className={`ck-card${prefs ? "" : " ck-mini"}`} role="dialog" aria-modal="false" aria-label={prefs ? "Privacy preference center" : "Cookie preferences"}>
             {!prefs ? (
@@ -49,11 +55,11 @@ export default function CookieBanner() {
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </button>
                 <p className="ck-copy">
-                  We use cookies to make the site work and, if you allow it, to see how it&rsquo;s used. <Link href="/privacy#cookies">Learn more</Link>
+                  Cookies help us improve the site. <button type="button" className="ck-link" onClick={() => setPrefs(true)}>Settings</button>
                 </p>
                 <div className="ck-mini-btns">
-                  <button type="button" className="ck-text-btn" onClick={() => setPrefs(true)}>Preferences</button>
-                  <button type="button" className="ck-primary" onClick={() => pick("all")}>Accept all</button>
+                  <button type="button" className="ck-text-btn" onClick={() => pick("necessary")}>Decline</button>
+                  <button type="button" className="ck-primary" onClick={() => pick("all")}>Accept</button>
                 </div>
               </>
             ) : (
