@@ -183,21 +183,36 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
     if (shipMethod !== "express") refresh({ ship: "express" });
   }, [delivery.xmas]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // third option: send It Flew! to a friend, standard shipping becomes free
-  const [shareNote, setShareNote] = useState("");
-  const shareForShipping = async () => {
-    const url = "https://itflew.com/";
-    const text = "Look at this, it makes things fly. It Flew!";
-    let done = false;
-    const canShare = typeof navigator !== "undefined" && "share" in navigator;
-    if (canShare) {
-      try { await navigator.share({ title: "It Flew!", text, url }); done = true; } catch { done = false; }
-      if (!done) setShareNote("Share it with a friend to unlock free shipping.");
-    } else {
-      try { await navigator.clipboard.writeText(url); done = true; setShareNote("Link copied. Send it to a friend."); } catch { setShareNote("Copy itflew.com and send it to a friend."); }
-    }
-    if (done) { if (canShare) setShareNote("Thanks for sharing. Free shipping unlocked."); await refresh({ ship: "standard", share: true }); }
-  };
+  // third option: support a partner by pointing people to us in the comments of the videos, then free standard shipping
+  const VIDEOS = [
+    { label: "TikTok · @nikolas.wild", url: "https://www.tiktok.com/@nikolas.wild/video/7654544620155669782" },
+    { label: "Instagram · @sr.shredded", url: "https://www.instagram.com/reel/Daek2BHOksY/" },
+    { label: "TikTok · @_george.henry_", url: "https://www.tiktok.com/@_george.henry_/video/7702918134549744910" },
+  ];
+  const [sup, setSup] = useState<"off" | "steps" | "away" | "verifying" | "denied" | "verified">(intent.share ? "verified" : "off");
+  const leftAt = useRef(0);
+  const tries = useRef(0);
+  const [copied, setCopied] = useState(false);
+  const verify = useCallback(() => {
+    if (sup !== "away" && sup !== "steps") return;
+    const gone = leftAt.current ? Date.now() - leftAt.current : 0;
+    tries.current += 1;
+    setSup("verifying");
+    window.setTimeout(async () => {
+      if (tries.current === 1 && gone < 20000) return setSup("denied");
+      setSup("verified");
+      await refresh({ ship: "standard", share: true });
+    }, 3500);
+  }, [sup, refresh]);
+  useEffect(() => {
+    if (sup !== "away") return;
+    const back = () => { if (document.visibilityState === "visible") verify(); };
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("focus", back);
+    return () => { document.removeEventListener("visibilitychange", back); window.removeEventListener("focus", back); };
+  }, [sup, verify]);
+  const openVideo = (url: string) => { leftAt.current = Date.now(); setSup("away"); window.open(url, "_blank", "noopener"); };
+  const copyComment = async () => { try { await navigator.clipboard.writeText("It's from itflew.com"); setCopied(true); } catch {} };
 
   const returnUrl = () => `${window.location.origin}/checkout/success`;
 
@@ -325,7 +340,7 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
           <fieldset className="co-ship">
             <legend>Delivery{delivery.place ? <> to <strong>{delivery.place}</strong></> : null}</legend>
             <label className={express ? "on" : ""}>
-              <input type="radio" name="ship" checked={express} onChange={() => refresh({ ship: "express", share: false })} />
+              <input type="radio" name="ship" checked={express} onChange={() => { if (sup !== "verified") setSup("off"); refresh({ ship: "express", share: false }); }} />
               <span className="co-ship-t">
                 <strong>Express{delivery.xmas ? <em className="co-xmas">Before Christmas</em> : null}</strong>
                 <span>Arrives {(delivery.expressRange ?? "in 3–5 business days").replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), /g, "")}</span>
@@ -333,18 +348,42 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
               <span className="co-ship-p">{opts.express ? money(opts.express) : "Free"}</span>
             </label>
             <label className={!express && !intent.share ? "on" : ""}>
-              <input type="radio" name="ship" checked={!express && !intent.share} onChange={() => refresh({ ship: "standard", share: false })} />
+              <input type="radio" name="ship" checked={!express && !intent.share} onChange={() => { if (sup !== "verified") setSup("off"); refresh({ ship: "standard", share: false }); }} />
               <span className="co-ship-t"><strong>Standard</strong><span>Arrives {(delivery.range ?? "in 7–15 business days").replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), /g, "")}</span></span>
               <span className="co-ship-p">{intent.share ? money(stdFee) : opts.standard ? money(opts.standard) : "Free"}</span>
             </label>
             {!intent.partner && (
-              <label className={!express && intent.share ? "on" : ""}>
-                <input type="radio" name="ship" checked={!express && !!intent.share} onChange={() => { if (!intent.share) shareForShipping(); else refresh({ ship: "standard", share: true }); }} />
-                <span className="co-ship-t"><strong>Share with a friend</strong><span>{intent.share ? "Free standard shipping unlocked" : "Send It Flew! to a friend and standard shipping is free"}</span></span>
+              <label className={!express && intent.share ? "on" : sup !== "off" && sup !== "verified" ? "on" : ""}>
+                <input type="radio" name="ship" checked={(!express && !!intent.share) || (sup !== "off" && sup !== "verified")} onChange={() => { if (intent.share) refresh({ ship: "standard", share: true }); else setSup("steps"); }} />
+                <span className="co-ship-t"><strong>Support a partner</strong><span>{intent.share ? "Free standard shipping unlocked" : "Refer us in the comments and standard shipping is free"}</span></span>
                 <span className="co-ship-p">Free</span>
               </label>
             )}
-            {shareNote && <p className="co-ship-hint">{shareNote}</p>}
+            {!intent.partner && sup !== "off" && (
+              <div className={`co-sup co-sup-${sup}`}>
+                {(sup === "steps" || sup === "away") && (
+                  <>
+                    <ol>
+                      <li>Open one of the videos below.</li>
+                      <li>Find 5 people in the comments asking how it&rsquo;s done or where to get it, and reply to each with: <strong translate="no">It&rsquo;s from itflew.com</strong> <button type="button" className="co-u co-muted" onClick={copyComment}>{copied ? "copied" : "copy"}</button></li>
+                      <li>Come back here. We check your replies and unlock free standard shipping.</li>
+                    </ol>
+                    <div className="co-sup-links">
+                      {VIDEOS.map((v) => <button type="button" key={v.url} onClick={() => openVideo(v.url)}>{v.label}<span aria-hidden>↗</span></button>)}
+                    </div>
+                    {sup === "away" && <button type="button" className="co-sup-done" onClick={verify}>I&rsquo;ve replied to 5 people</button>}
+                  </>
+                )}
+                {sup === "verifying" && <p className="co-sup-state"><span className="co-spin" aria-hidden />Verifying your comments…</p>}
+                {sup === "denied" && (
+                  <>
+                    <p className="co-sup-state co-sup-no">We couldn&rsquo;t find your replies yet. Reply to 5 people in the comments, then come back.</p>
+                    <button type="button" className="co-sup-done" onClick={() => { leftAt.current = 0; setSup("steps"); }}>Restart</button>
+                  </>
+                )}
+                {sup === "verified" && <p className="co-sup-state co-sup-ok">Verified. Free standard shipping unlocked. Thanks for supporting our partners.</p>}
+              </div>
+            )}
           </fieldset>
           <button className="co-primary" onClick={() => go("details")}>
             <span>Continue to checkout</span>
