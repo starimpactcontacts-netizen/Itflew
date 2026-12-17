@@ -59,14 +59,39 @@ function Clip({ src, poster, label, tag }: { src: string; poster: string; label:
   );
 }
 
-export default function Reactions() {
+// the line under each clip describes the product, like the product notes under Gentle Monster's slides
+const COPY: Record<string, string[]> = {
+  "fly-thread": [
+    "Fly Thread Mini is a pocket-size reel loaded with ultra-fine invisible thread, made for light objects like rings, bills, cards and straws.",
+    "Clip it inside your sleeve or under a jacket, draw out the thread and hook it to almost anything light. Nobody sees a thing.",
+    "Smooth, quiet retraction pulls the thread back into the reel the moment you're done. Every order ships with two reels.",
+  ],
+  "fly-thread-pro": [
+    "Fly Thread Pro is a compact black rig that hides in your palm and lifts a full-size soda can up into your hand.",
+    "Built for repeat performances, close up, in person or on camera.",
+    "Easy to learn with a little practice, and the step-by-step tutorial is included.",
+  ],
+  "fly-thread-max": [
+    "Fly Thread Max is a pocket-size motorised reel, 6.5 × 5.3 × 2.5 cm, that makes everything Mini and Pro do fly, and heavier things too.",
+    "A wireless remote with a one-click safety lock lets you trigger it from across the room, and the stepless dial sets the speed.",
+    "Almost silent and rechargeable over USB-C, so it's ready whenever you are.",
+  ],
+  home: [
+    "Fly Thread Mini is a pocket-size reel with ultra-fine invisible thread that makes rings, bills, cards and straws rise from your fingertips.",
+    "Fly Thread Pro hides in your palm and lifts a full-size soda can up into your hand.",
+    "Fly Thread Max is a motorised reel with a wireless remote and a stepless speed dial, our most capable rig.",
+  ],
+};
+
+export default function Reactions({ product = "home" }: { product?: string }) {
+  const copy = COPY[product] ?? COPY.home;
   return (
     <section className="rx" id="reactions">
       <div className="mx-review-head">
         <p className="mx-review-eyebrow">Reactions</p>
         <h2 className="mx-review-title">Seen on the street</h2>
       </div>
-      <GmCarousel ratio="3 / 4" variant="tall" start={1} slides={CLIPS.map((c) => ({ media: <Clip src={c.src} poster={c.poster} label={c.label} tag={c.tag} />, text: c.text }))} />
+      <GmCarousel ratio="3 / 4" variant="tall" start={1} slides={CLIPS.map((c, k) => ({ media: <Clip src={c.src} poster={c.poster} label={c.label} tag={c.tag} />, text: copy[k] }))} />
     </section>
   );
 }

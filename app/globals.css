@@ -2482,3 +2482,12 @@ font[style] { background: none !important; box-shadow: none !important; }
   .gmc-tall .gmc-card { flex-basis: 460px; }
   .gmc-tall .gmc-text { width: 460px; }
 }
+
+/* GM carousel: cards either side sit behind a soft frosted veil; it clears as a card comes to the middle */
+.gmc-card::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  background: rgba(255,255,255,.28); -webkit-backdrop-filter: blur(5px) saturate(.85); backdrop-filter: blur(5px) saturate(.85);
+  opacity: 1; transition: opacity .45s ease; }
+.gmc-card.is-on::before { opacity: 0; }
+/* the product note under the slides, set like Gentle Monster's */
+.gmc-text { font: 400 16px/1.42 var(--sans); letter-spacing: -0.005em; color: #55555a; padding: 0 22px; margin-top: 22px; }
+@media (min-width: 900px) { .gmc-text { font-size: 17px; } }

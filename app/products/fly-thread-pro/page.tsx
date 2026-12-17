@@ -57,7 +57,7 @@ export default async function FlyThreadProPage() {
         </div>
       </div>
       <ProStory rating={ratingJsonLd(reviews, summary)} />
-      <Reactions />
+      <Reactions product="fly-thread-pro" />
       <Reviews reviews={reviews} summary={summary} />
       <AlsoLike current="fly-thread-pro" />
     </main>

@@ -42,7 +42,7 @@ export default async function ProductPage() {
         </div>
       </div>
       <PdpStory rating={ratingJsonLd(reviews, summary)} />
-      <Reactions />
+      <Reactions product="fly-thread" />
       <Reviews reviews={reviews} summary={summary} />
       <AlsoLike current="fly-thread" />
     </main>

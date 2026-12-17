@@ -83,7 +83,7 @@ export default async function FlyThreadMaxPage() {
         </div>
       </div>
       <MaxStory rating={ratingJsonLd(reviews, summary)} />
-      <Reactions />
+      <Reactions product="fly-thread-max" />
       <Reviews reviews={reviews} summary={summary} />
       <AlsoLike current="fly-thread-max" />
     </main>
