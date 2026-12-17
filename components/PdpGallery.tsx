@@ -54,8 +54,7 @@ function Dims({ dims, w, h }: { dims: Dim[]; w: number; h: number }) {
 const THREAD_SHOTS: Shot[] = [
   { src: "/product/reel-two-w.webp", alt: "Two Fly Thread Mini reels with clips and invisible thread: the Buy 1, Get 2 pack", w: 1024, h: 1373, bg: "#ffffff" },
   { src: "/product/reel-one-w.webp", alt: "Fly Thread Mini from the side: clip on top, thread spool inside the clear tube and the bead on the invisible thread", w: 1024, h: 1373, bg: "#ffffff" },
-  { src: "/videos/mini-360-poster.webp", loop: "/videos/mini-360.mp4", alt: "Fly Thread Mini turning slowly into view: glitter black end caps, clear tube, striped thread spool, steel clip and the bead on the invisible thread", w: 1024, h: 1372, bg: "#ffffff" },
-  { src: "/product/reel-close-v1-w.webp", alt: "Fly Thread Mini close-up: clip, thread spool and the bead on the invisible thread", w: 896, h: 1200, bg: "#ffffff" },
+  { src: "/videos/mini-360-poster.webp", loop: "/videos/mini-360.mp4", alt: "Fly Thread Mini close up, turning slowly into view: glitter black end cap, steel clip on the clear tube, striped thread spool and the bead on the invisible thread", w: 896, h: 1200, bg: "#ffffff" },
   { src: "/product/reel-jacket-v2.webp", alt: "Fly Thread Mini clipped inside a jacket, thread running down the lining", w: 1792, h: 2390, bg: "linear-gradient(90deg,#1b1d2c 50%,#131217 50%)" },
 ];
 
