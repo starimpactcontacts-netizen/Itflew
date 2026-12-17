@@ -1,3 +1,4 @@
+import Reactions from "./Reactions";
 import MiniVsPro from "./MiniVsPro";
 import FilmPlayer from "./FilmPlayer";
 import type { ReactNode } from "react";
@@ -113,6 +114,8 @@ export default function PdpStory({ rating = {} }: { rating?: Record<string, unkn
           </li>
         ))}
       </ul>
+
+      <Reactions product="fly-thread" />
 
       <section className="ps-sec ps-full" id="full-tutorial">
         <FilmPlayer

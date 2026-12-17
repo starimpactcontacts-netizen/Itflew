@@ -1,4 +1,3 @@
-import Reactions from "@/components/Reactions";
 import type { Metadata } from "next";
 import PdpGallery from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
@@ -57,7 +56,6 @@ export default async function FlyThreadProPage() {
         </div>
       </div>
       <ProStory rating={ratingJsonLd(reviews, summary)} />
-      <Reactions product="fly-thread-pro" />
       <Reviews reviews={reviews} summary={summary} />
       <AlsoLike current="fly-thread-pro" />
     </main>

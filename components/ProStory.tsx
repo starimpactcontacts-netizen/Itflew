@@ -1,3 +1,4 @@
+import Reactions from "./Reactions";
 import MiniVsPro from "./MiniVsPro";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -97,6 +98,8 @@ export default function ProStory({ rating = {} }: { rating?: Record<string, unkn
           </li>
         ))}
       </ul>
+
+      <Reactions product="fly-thread-pro" />
 
       <section id="tutorial" className="ps-tut ring-how gm-tut">
         <div className="mx-review-head">

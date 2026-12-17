@@ -1,4 +1,3 @@
-import Reactions from "@/components/Reactions";
 import type { Metadata } from "next";
 import PdpGallery, { type Shot } from "@/components/PdpGallery";
 import PdpBuy from "@/components/PdpBuy";
@@ -83,7 +82,6 @@ export default async function FlyThreadMaxPage() {
         </div>
       </div>
       <MaxStory rating={ratingJsonLd(reviews, summary)} />
-      <Reactions product="fly-thread-max" />
       <Reviews reviews={reviews} summary={summary} />
       <AlsoLike current="fly-thread-max" />
     </main>

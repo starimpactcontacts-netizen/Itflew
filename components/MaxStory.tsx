@@ -1,3 +1,4 @@
+import Reactions from "./Reactions";
 import LineCompare from "./LineCompare";
 import GmCarousel from "./GmCarousel";
 import type { ReactNode } from "react";
@@ -91,6 +92,8 @@ export default function MaxStory({ rating = {} }: { rating?: Record<string, unkn
           </li>
         ))}
       </ul>
+
+      <Reactions product="fly-thread-max" />
 
       <LineCompare />
 
