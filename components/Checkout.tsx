@@ -137,7 +137,6 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
   const elements = useElements();
   const { qty, items, setItem } = useCart();
   INTENT_CUR = (intent.currency || "usd").toUpperCase();
-  const [step, setStep] = useState<"review" | "details">("review");
   const delivery = useDelivery();
   const [editQty, setEditQty] = useState<string | null>(null);
   const [email, setEmail] = useState("");
@@ -232,12 +231,6 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
     if (error) setMsg(error.message ?? "Payment failed. Try again.");
   };
 
-  const go = (s: "review" | "details") => {
-    setStep(s);
-    setMsg("");
-    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
-  };
-
   if (qty < 1)
     return (
       <div className="co-empty">
@@ -301,42 +294,65 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
         })}
       </section>
 
-      {step === "review" ? (
-        <section className="co-block">
-          <h2 className="co-h2">Total</h2>
-          {totals}
-          <div className="co-promo">
-            {intent.partner ? (
-              <p className="co-ok">
-                Partner code <span translate="no">{intent.partner}</span> applied: {express ? <>{money(stdFee)} off express</> : "free shipping"}.{" "}
-                <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
-              </p>
-            ) : intent.promo ? (
-              <p className="co-ok">
-                Code {intent.promo} applied: {intent.discountPercent}% off.{" "}
-                <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
-              </p>
-            ) : !codeOpen ? (
-              <button type="button" className="co-u co-muted" onClick={() => setCodeOpen(true)}>Have a promo or partner code?</button>
-            ) : (
-              <form
-                className="co-promo-row"
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  const c = code.trim().toUpperCase();
-                  if (!c) return;
-                  setCodeMsg("");
-                  const i = await refresh({ promo: c });
-                  if (i?.promoError) setCodeMsg(i.promoError);
-                  else if (i && !i.partner && i.discountKind !== "promo") setCodeMsg("Your welcome offer is already the bigger discount.");
-                }}
-              >
-                <input className="co-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Promo or partner code" autoCapitalize="characters" autoComplete="off" aria-label="Promo or partner code" />
-                <button className="co-apply">Apply</button>
-              </form>
-            )}
-            {codeMsg && <p className="co-err">{codeMsg}</p>}
+      {/* EXPRESS PAY */}
+      <section className={`co-block co-express-top${expressReady ? "" : " hidden"}`}>
+          <div className={`co-express${expressReady ? "" : " hidden"}`}>
+                        <ExpressCheckoutElement
+              options={{
+                buttonHeight: 54,
+                buttonType: { applePay: "plain", googlePay: "plain" },
+                buttonTheme: { applePay: "white-outline", googlePay: "white" },
+                paymentMethods: { applePay: "always", googlePay: "auto", link: "auto", paypal: "never", amazonPay: "never", klarna: "auto" },
+                layout: { maxColumns: 1, overflow: "never" },
+              }}
+              onReady={(e) => setExpressReady(!!e.availablePaymentMethods)}
+              onClick={({ resolve }) =>
+                resolve({
+                  emailRequired: true,
+                  shippingAddressRequired: true,
+                  shippingRates: (shipMethod === "express" || !intent.share ? [expressRate, standardRate] : [standardRate, expressRate]),
+                })
+              }
+              onShippingRateChange={async (ev) => {
+                await refresh({ ship: ev.shippingRate.id === "express" ? "express" : "standard" });
+                ev.resolve();
+              }}
+              onConfirm={async (ev) => {
+                if (!stripe || !elements) return;
+                const mail = ev.billingDetails?.email ?? undefined;
+                if (mail) await refresh({ email: mail });
+                const sa = ev.shippingAddress;
+                const { error } = await stripe.confirmPayment({
+                  elements,
+                  confirmParams: {
+                    return_url: returnUrl(),
+                    receipt_email: mail,
+                    shipping: sa ? { name: sa.name, address: { ...sa.address, line2: sa.address.line2 ?? undefined } } : undefined,
+                  },
+                });
+                if (error) setMsg(error.message ?? "Payment failed.");
+              }}
+            />
+            <div className="co-or"><span>or pay with card</span></div>
           </div>
+      </section>
+      <section className="co-block">
+        <h2 className="co-h2">Contact</h2>
+        <div className="co-card">
+          <input
+            className="co-input"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="* Email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => EMAIL.test(email) && refresh({ email })}
+          />
+          {intent.welcome && <p className="co-ok">Welcome offer applied: 10% off your first order.</p>}
+        </div>
+      </section>
+      <section className="co-block">
           <fieldset className="co-ship">
             <legend>Delivery{delivery.place ? <> to <strong>{delivery.place}</strong></> : null}</legend>
             <label className={express ? "on" : ""}>
@@ -385,96 +401,57 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
               </div>
             )}
           </fieldset>
-          <button className="co-primary" onClick={() => go("details")}>
-            <span>Continue to checkout</span>
-            <span>{money(intent.total)}</span>
-          </button>
-          <div className={`co-express${expressReady ? "" : " hidden"}`}>
-            <div className="co-or"><span>or pay with</span></div>
-            <ExpressCheckoutElement
-              options={{
-                buttonHeight: 54,
-                buttonType: { applePay: "plain", googlePay: "plain" },
-                buttonTheme: { applePay: "white-outline", googlePay: "white" },
-                paymentMethods: { applePay: "always", googlePay: "auto", link: "auto", paypal: "never", amazonPay: "never", klarna: "auto" },
-                layout: { maxColumns: 1, overflow: "never" },
-              }}
-              onReady={(e) => setExpressReady(!!e.availablePaymentMethods)}
-              onClick={({ resolve }) =>
-                resolve({
-                  emailRequired: true,
-                  shippingAddressRequired: true,
-                  shippingRates: (shipMethod === "express" || !intent.share ? [expressRate, standardRate] : [standardRate, expressRate]),
-                })
-              }
-              onShippingRateChange={async (ev) => {
-                await refresh({ ship: ev.shippingRate.id === "express" ? "express" : "standard" });
-                ev.resolve();
-              }}
-              onConfirm={async (ev) => {
-                if (!stripe || !elements) return;
-                const mail = ev.billingDetails?.email ?? undefined;
-                if (mail) await refresh({ email: mail });
-                const sa = ev.shippingAddress;
-                const { error } = await stripe.confirmPayment({
-                  elements,
-                  confirmParams: {
-                    return_url: returnUrl(),
-                    receipt_email: mail,
-                    shipping: sa ? { name: sa.name, address: { ...sa.address, line2: sa.address.line2 ?? undefined } } : undefined,
-                  },
-                });
-                if (error) setMsg(error.message ?? "Payment failed.");
-              }}
-            />
+        <div className="co-card co-addr">
+          <AddressElement options={{ mode: "shipping", fields: { phone: "never" } }} />
+        </div>
+      </section>
+      <section className="co-block">
+        <h2 className="co-h2">Payment</h2>
+        <div className="co-card">
+          <PaymentElement options={{ layout: "tabs", wallets: { applePay: "never", googlePay: "never" } }} />
+        </div>
+      </section>
+      <section className="co-block">
+        <h2 className="co-h2">Total</h2>
+        {totals}
+          <div className="co-promo">
+            {intent.partner ? (
+              <p className="co-ok">
+                Partner code <span translate="no">{intent.partner}</span> applied: {express ? <>{money(stdFee)} off express</> : "free shipping"}.{" "}
+                <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
+              </p>
+            ) : intent.promo ? (
+              <p className="co-ok">
+                Code {intent.promo} applied: {intent.discountPercent}% off.{" "}
+                <button type="button" className="co-u co-muted" onClick={async () => { setCode(""); setCodeMsg(""); await refresh({ promo: "" }); }}>Remove</button>
+              </p>
+            ) : !codeOpen ? (
+              <button type="button" className="co-u co-muted" onClick={() => setCodeOpen(true)}>Have a promo or partner code?</button>
+            ) : (
+              <form
+                className="co-promo-row"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const c = code.trim().toUpperCase();
+                  if (!c) return;
+                  setCodeMsg("");
+                  const i = await refresh({ promo: c });
+                  if (i?.promoError) setCodeMsg(i.promoError);
+                  else if (i && !i.partner && i.discountKind !== "promo") setCodeMsg("Your welcome offer is already the bigger discount.");
+                }}
+              >
+                <input className="co-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Promo or partner code" autoCapitalize="characters" autoComplete="off" aria-label="Promo or partner code" />
+                <button className="co-apply">Apply</button>
+              </form>
+            )}
+            {codeMsg && <p className="co-err">{codeMsg}</p>}
           </div>
-          {msg && <p className="co-error" role="alert">{msg}</p>}
-        </section>
-      ) : (
-        <>
-          <section className="co-block">
-            <div className="co-h">
-              <h2>Contact</h2>
-              <button className="co-u co-muted" onClick={() => go("review")}>Edit bag</button>
-            </div>
-            <div className="co-card">
-              <input
-                className="co-input"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                placeholder="* Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                onBlur={() => EMAIL.test(email) && refresh({ email })}
-              />
-              {intent.welcome && <p className="co-ok">Welcome offer applied: 10% off your first order.</p>}
-            </div>
-          </section>
-          <section className="co-block">
-            <h2 className="co-h2">Delivery</h2>
-            <div className="co-card">
-              <AddressElement options={{ mode: "shipping", fields: { phone: "never" } }} />
-              <p className="co-note">{express ? "Express" : "Standard"} shipping{delivery.place ? ` to ${delivery.place}` : ""} {intent.shipping ? money(intent.shipping) : "free"} · arrives {(express ? delivery.expressRange : delivery.range) ?? (express ? "in 3–5 business days" : "in 7–15 business days")} · <button type="button" className="co-u co-muted" onClick={() => go("review")}>change</button></p>
-            </div>
-          </section>
-          <section className="co-block">
-            <h2 className="co-h2">Payment</h2>
-            <div className="co-card">
-              <PaymentElement options={{ layout: "tabs", wallets: { applePay: "never", googlePay: "never" } }} />
-            </div>
-          </section>
-          <section className="co-block">
-            <h2 className="co-h2">Total</h2>
-            {totals}
-            {msg && <p className="co-error" role="alert">{msg}</p>}
-            <button className="co-primary" onClick={pay} disabled={busy || !stripe}>
-              <span>{busy ? "Processing…" : "Pay now"}</span>
-              <span>{money(intent.total)}</span>
-            </button>
-          </section>
-        </>
-      )}
+        {msg && <p className="co-error" role="alert">{msg}</p>}
+        <button className="co-primary" onClick={pay} disabled={busy || !stripe}>
+          <span>{busy ? "Processing…" : "Pay now"}</span>
+          <span>{money(intent.total)}</span>
+        </button>
+      </section>
 
       {/* HELP & SERVICES */}
       <section className="co-block">
@@ -504,10 +481,10 @@ function Form({ intent, setIntent }: { intent: Intent; setIntent: (i: Intent) =>
             <p>A partner code makes standard shipping free and takes {money(stdFee)} off express.</p>
           </Acc>
           <Acc
-            title="Free returns within 14 days"
+            title="14-day returns"
             icon={<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden><rect x="4" y="5" width="16" height="15" rx="1" /><path d="M4 9h16M9 3v4M15 3v4" /></svg>}
           >
-            <p>Return unused items within 14 days for a full refund. <Link href="/shipping-returns">Shipping &amp; Returns</Link></p>
+            <p>Return unused items within 14 days of delivery for a refund of the item price. <Link href="/shipping-returns">Shipping &amp; Returns</Link></p>
           </Acc>
         </div>
       </section>

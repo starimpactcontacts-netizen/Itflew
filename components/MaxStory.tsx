@@ -20,7 +20,7 @@ const SPECS = [
 const FAQ = [
   ["How is it different from Fly Thread Pro?", "Fly Thread Max is the top of the line: a pocket-size motorised reel in a matte black case that charges over USB-C, with an on/off switch and a press button on top."],
   ["How long does delivery take?", "We ship within 1–3 business days and delivery usually takes 7–15 business days, depending on where you are. Need it sooner? Express arrives in 3–5 business days. Shipping is one flat rate per order, shown in your currency before you pay."],
-  ["What if it's not for me?", "Return it unused within 14 days for a full refund. Just email support@itflew.com."],
+  ["What if it's not for me?", "Return it unused within 14 days of delivery for a refund of the item price. Just email support@itflew.com."],
 ];
 
 const PROMISES: [ReactNode, string][] = [
