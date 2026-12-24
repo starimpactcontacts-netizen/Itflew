@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe/server";
+import { stripe, publishableKey } from "@/lib/stripe/server";
 
 // Checkout bridge for the Eveholm store (eveholm.com), which shares this Stripe account.
 // Prices and models are read from Eveholm's public content, never from the request,
@@ -14,6 +14,34 @@ type Doc = { shop?: { price?: string; shipCents?: number }; design?: { cards?: C
 
 const slugOf = (name: string) => (name.replace(/^eveholm\s+/i, "").trim() || name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
 
+// Shoppers in these countries pay in their own currency, which is what lets Klarna appear
+// (a European Stripe account can only offer Klarna in the shopper's local currency).
+const LOCAL: Record<string, string> = { IE: "eur", DE: "eur", FR: "eur", NL: "eur", BE: "eur", LU: "eur", AT: "eur", FI: "eur", ES: "eur", PT: "eur", IT: "eur", GB: "gbp", CH: "chf", NO: "nok", SE: "sek", DK: "dkk", PL: "pln", CZ: "czk" };
+const STEP: Record<string, number> = { eur: 10, gbp: 10, chf: 10, pln: 10, nok: 100, sek: 100, dkk: 100, czk: 100 };
+const KLARNA = new Set(["AT", "BE", "CH", "CZ", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IT", "NL", "NO", "PL", "PT", "SE"]);
+
+async function rates(): Promise<Record<string, number> | null> {
+  try {
+    const r = await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,CHF,NOK,SEK,DKK,PLN,CZK", { next: { revalidate: 21600 } });
+    if (!r.ok) return null;
+    return ((await r.json()) as { rates?: Record<string, number> }).rates ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// Converts USD cents to the shopper's currency, rounded up to a clean price. Falls back to USD.
+async function localize(country: unknown, usd: number, ship: number) {
+  const cc = typeof country === "string" ? country.toUpperCase() : "";
+  const cur = LOCAL[cc];
+  const rate = cur ? (await rates())?.[cur.toUpperCase()] : undefined;
+  if (!cur || !rate || !(rate > 0)) return { currency: "usd", amount: usd, ship, country: cc, klarna: false };
+  const step = STEP[cur] * 100;
+  const amount = Math.ceil((usd * rate) / step) * step;
+  const shipL = ship ? Math.ceil((ship * rate) / 100) * 100 : 0;
+  return { currency: cur, amount, ship: shipL, country: cc, klarna: KLARNA.has(cc) };
+}
+
 async function loadEve(): Promise<Doc | null> {
   try {
     const r = await fetch(`${EVE_SB}/rest/v1/eve_content?id=eq.home&select=doc`, { headers: { apikey: EVE_KEY, Authorization: `Bearer ${EVE_KEY}` }, cache: "no-store" });
@@ -26,7 +54,7 @@ async function loadEve(): Promise<Doc | null> {
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown };
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown };
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
@@ -38,13 +66,14 @@ export async function POST(req: Request) {
     const sc = Number(doc?.shop?.shipCents);
     const ship = Number.isInteger(sc) && sc >= 0 && sc < 100000 ? sc : 0;
     const ref = "EH" + Math.floor(100000 + Math.random() * 900000);
-    const meta = { product: "eveholm", model: slug, build, order_number: ref };
+    const loc = await localize(body.country, amount, ship);
+    const meta = { product: "eveholm", model: slug, build, order_number: ref, usd_price: String(amount / 100) };
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       excluded_payment_method_types: ["paypal", "amazon_pay"],
-      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: amount, product_data: { name: card.name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
+      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name: card.name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
       shipping_address_collection: { allowed_countries: [...COUNTRIES] },
-      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Discreet delivery, unmarked box", fixed_amount: { amount: ship, currency: "usd" } } }],
+      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Discreet delivery, unmarked box", fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
       phone_number_collection: { enabled: true },
       custom_text: { submit: { message: "By paying you confirm you are 18 or older. Ships in one plain, unmarked box." } },
       metadata: meta,
@@ -76,6 +105,7 @@ function shape(cs: import("stripe").Stripe.Checkout.Session) {
     phone: cs.customer_details?.phone ?? null,
     address: sh?.address ?? null,
     amount: (cs.amount_total ?? 0) / 100,
+    currency: cs.currency ?? "usd",
     created: new Date(cs.created * 1000).toISOString(),
   };
 }
@@ -84,6 +114,14 @@ export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
   const s = q.get("s") ?? "";
   try {
+    if (q.has("quote")) {
+      // Local price for the product page: currency, amount in minor units, and whether Klarna applies.
+      const doc = await loadEve();
+      const usd = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
+      if (!(usd >= 100)) return NextResponse.json({ currency: "usd", amount: 0, klarna: false });
+      const loc = await localize(q.get("country"), usd, 0);
+      return NextResponse.json({ currency: loc.currency, amount: loc.amount, country: loc.country, klarna: loc.klarna, pk: loc.klarna ? publishableKey() : "" }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
+    }
     if (s) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
       const cs = await stripe().checkout.sessions.retrieve(s);
