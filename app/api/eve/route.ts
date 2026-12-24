@@ -7,7 +7,7 @@ import { stripe, publishableKey } from "@/lib/stripe/server";
 const EVE = "https://eveholm.com";
 const EVE_SB = "https://quzehjbasgalunchumfg.supabase.co";
 const EVE_KEY = "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV";
-const COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "AT", "CH", "NO", "SE", "DK", "FI", "ES", "PT", "IT", "PL", "CZ"] as const;
+const COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "AT", "CH", "NO", "SE", "DK", "FI", "ES", "PT", "IT", "PL", "CZ", "GR", "RO", "HU", "BG", "HR", "SK", "SI", "LT", "LV", "EE", "CY", "MT"] as const;
 
 type Card = { name?: string; media?: { url?: string; kind?: string } | null };
 type Doc = { shop?: { price?: string; shipCents?: number }; design?: { cards?: Card[] }; products?: Record<string, { builds?: { name: string }[] }> };
