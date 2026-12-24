@@ -78,7 +78,8 @@ export async function POST(req: Request) {
     const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
     const amount = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
     if (!card?.name || !(amount >= 100)) return NextResponse.json({ error: "This model is not available." }, { status: 400 });
-    const slug = slugOf(card.name);
+    const name = card.name;
+    const slug = slugOf(name);
     const builds = doc?.products?.[slug]?.builds?.map((b) => b.name) ?? [];
     const build = typeof body.build === "string" && builds.includes(body.build) ? body.build : builds[0] ?? "";
     const sc = Number(doc?.shop?.shipCents);
@@ -92,13 +93,13 @@ export async function POST(req: Request) {
     const open = (klarna: boolean) => stripe().checkout.sessions.create({
       mode: "payment",
       ...(klarna ? { payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
-      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name: card.name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
+      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
       shipping_address_collection: { allowed_countries: [...COUNTRIES] },
       shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Discreet delivery, unmarked box", fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
       phone_number_collection: { enabled: true },
       custom_text: { submit: { message: "By paying you confirm you are 18 or older. Ships in one plain, unmarked box." } },
       metadata: meta,
-      payment_intent_data: { metadata: meta, description: `${card.name} order ${ref}` },
+      payment_intent_data: { metadata: meta, description: `${name} order ${ref}` },
       branding_settings: { display_name: "EVEHOLM", background_color: "#ffffff", button_color: "#111111", border_style: "rounded" },
       success_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
       cancel_url: `${EVE}/shop/${slug}`,
