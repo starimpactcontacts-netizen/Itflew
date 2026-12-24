@@ -16,13 +16,13 @@ const slugOf = (name: string) => (name.replace(/^eveholm\s+/i, "").trim() || nam
 
 // Shoppers in these countries pay in their own currency, which is what lets Klarna appear
 // (a European Stripe account can only offer Klarna in the shopper's local currency).
-const LOCAL: Record<string, string> = { EU: "eur", IE: "eur", DE: "eur", FR: "eur", NL: "eur", BE: "eur", LU: "eur", AT: "eur", FI: "eur", ES: "eur", PT: "eur", IT: "eur", GB: "gbp", CH: "chf", NO: "nok", SE: "sek", DK: "dkk", PL: "pln", CZ: "czk" };
-const STEP: Record<string, number> = { eur: 10, gbp: 10, chf: 10, pln: 10, nok: 100, sek: 100, dkk: 100, czk: 100 };
-const KLARNA = new Set(["AT", "BE", "CH", "CZ", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IT", "NL", "NO", "PL", "PT", "SE"]);
+const LOCAL: Record<string, string> = { EU: "eur", GR: "eur", SK: "eur", SI: "eur", EE: "eur", LV: "eur", LT: "eur", HR: "eur", CY: "eur", MT: "eur", BG: "eur", RO: "ron", HU: "eur", IE: "eur", DE: "eur", FR: "eur", NL: "eur", BE: "eur", LU: "eur", AT: "eur", FI: "eur", ES: "eur", PT: "eur", IT: "eur", GB: "gbp", CH: "chf", NO: "nok", SE: "sek", DK: "dkk", PL: "pln", CZ: "czk" };
+const STEP: Record<string, number> = { eur: 10, gbp: 10, chf: 10, pln: 10, ron: 100, nok: 100, sek: 100, dkk: 100, czk: 100 };
+const KLARNA = new Set(["AT", "BE", "CH", "CZ", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IT", "NL", "NO", "PL", "PT", "RO", "SE"]);
 
 async function rates(): Promise<Record<string, number> | null> {
   try {
-    const r = await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,CHF,NOK,SEK,DKK,PLN,CZK", { next: { revalidate: 21600 } });
+    const r = await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP,CHF,NOK,SEK,DKK,PLN,CZK,RON", { next: { revalidate: 21600 } });
     if (!r.ok) return null;
     return ((await r.json()) as { rates?: Record<string, number> }).rates ?? null;
   } catch {
@@ -42,16 +42,21 @@ async function localize(country: unknown, usd: number, ship: number) {
   return { currency: cur, amount, ship: shipL, country: cc, klarna: KLARNA.has(cc) };
 }
 
-// The headline Klarna figure (e.g. "As low as €60 / month"), as Stripe's own messaging shows it.
-async function monthly(amount: number, currency: string, country: string, pk: string) {
+// Klarna's real plans for this price, from Stripe's own messaging: the headline text, and the lowest
+// monthly instalment in minor units (financing over months, or interest-free instalments 30 days apart).
+type Plan = { installment_amount?: number; number_of_installments?: number; interval?: { frequency?: number; unit?: string } };
+async function monthly(amount: number, currency: string, country: string, pk: string): Promise<{ text: string; amount: number }> {
   try {
     const u = `https://ppm.stripe.com/config?amount=${amount}&currency=${currency.toUpperCase()}&country=${country}&locale=en&key=${encodeURIComponent(pk)}&payment_methods[0]=klarna`;
     const r = await fetch(u, { headers: { Origin: EVE, Referer: `${EVE}/` }, next: { revalidate: 3600 } });
-    if (!r.ok) return "";
-    const j = (await r.json()) as { content?: { promotion?: { message?: string } } };
-    return (j.content?.promotion?.message ?? "").slice(0, 80);
+    if (!r.ok) return { text: "", amount: 0 };
+    const j = (await r.json()) as { content?: { promotion?: { message?: string } }; payment_plan_groups?: { payment_plans?: Plan[] }[] };
+    const each = (j.payment_plan_groups ?? []).flatMap((g) => g.payment_plans ?? [])
+      .filter((p) => (p.number_of_installments ?? 0) > 1 && ((p.interval?.unit === "month" && p.interval.frequency === 1) || (p.interval?.unit === "day" && p.interval.frequency === 30)))
+      .map((p) => p.installment_amount ?? 0).filter((n) => n > 0);
+    return { text: (j.content?.promotion?.message ?? "").slice(0, 80), amount: each.length ? Math.min(...each) : 0 };
   } catch {
-    return "";
+    return { text: "", amount: 0 };
   }
 }
 
@@ -132,10 +137,22 @@ export async function GET(req: Request) {
       const doc = await loadEve();
       const usd = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
       if (!(usd >= 100)) return NextResponse.json({ currency: "usd", amount: 0, klarna: false });
-      const loc = await localize(q.get("country"), usd, 0);
+      let loc = await localize(q.get("country"), usd, 0);
+      let month = { text: "", amount: 0 };
+      let home = "";
+      if (loc.country === "EU") {
+        // Euro prices for the whole EU. Klarna needs a real country, so use the shopper's own.
+        const own = await localize(q.get("from"), usd, 0);
+        if (own.klarna && own.currency === "eur") loc = own;
+        else if (own.klarna) {
+          // Klarna there works only in the local currency: show that plan in euros, and name the region that has it.
+          const m = await monthly(own.amount, own.currency, own.country, publishableKey());
+          if (m.amount) { month = { text: "", amount: Math.round((m.amount * loc.amount) / own.amount) }; home = own.country; }
+        }
+      }
       const pk = loc.klarna ? publishableKey() : "";
-      const month = pk ? await monthly(loc.amount, loc.currency, loc.country, pk) : "";
-      return NextResponse.json({ currency: loc.currency, amount: loc.amount, country: loc.country, klarna: loc.klarna, pk, monthly: month }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
+      if (pk) month = await monthly(loc.amount, loc.currency, loc.country, pk);
+      return NextResponse.json({ currency: loc.currency, amount: loc.amount, country: loc.country, klarna: loc.klarna, pk, monthly: month.text, month: month.amount, home }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
     }
     if (s) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
