@@ -42,6 +42,19 @@ async function localize(country: unknown, usd: number, ship: number) {
   return { currency: cur, amount, ship: shipL, country: cc, klarna: KLARNA.has(cc) };
 }
 
+// The headline Klarna figure (e.g. "As low as €60 / month"), as Stripe's own messaging shows it.
+async function monthly(amount: number, currency: string, country: string, pk: string) {
+  try {
+    const u = `https://ppm.stripe.com/config?amount=${amount}&currency=${currency.toUpperCase()}&country=${country}&locale=en&key=${encodeURIComponent(pk)}&payment_methods[0]=klarna`;
+    const r = await fetch(u, { headers: { Origin: EVE, Referer: `${EVE}/` }, next: { revalidate: 3600 } });
+    if (!r.ok) return "";
+    const j = (await r.json()) as { content?: { promotion?: { message?: string } } };
+    return (j.content?.promotion?.message ?? "").slice(0, 80);
+  } catch {
+    return "";
+  }
+}
+
 async function loadEve(): Promise<Doc | null> {
   try {
     const r = await fetch(`${EVE_SB}/rest/v1/eve_content?id=eq.home&select=doc`, { headers: { apikey: EVE_KEY, Authorization: `Bearer ${EVE_KEY}` }, cache: "no-store" });
@@ -120,7 +133,9 @@ export async function GET(req: Request) {
       const usd = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
       if (!(usd >= 100)) return NextResponse.json({ currency: "usd", amount: 0, klarna: false });
       const loc = await localize(q.get("country"), usd, 0);
-      return NextResponse.json({ currency: loc.currency, amount: loc.amount, country: loc.country, klarna: loc.klarna, pk: loc.klarna ? publishableKey() : "" }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
+      const pk = loc.klarna ? publishableKey() : "";
+      const month = pk ? await monthly(loc.amount, loc.currency, loc.country, pk) : "";
+      return NextResponse.json({ currency: loc.currency, amount: loc.amount, country: loc.country, klarna: loc.klarna, pk, monthly: month }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
     }
     if (s) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
