@@ -30,15 +30,15 @@ async function rates(): Promise<Record<string, number> | null> {
   }
 }
 
-// Converts USD cents to the shopper's currency, rounded up to a clean price. Falls back to USD.
+// Converts USD cents to the shopper's currency, rounded down to a clean price. Falls back to USD.
 async function localize(country: unknown, usd: number, ship: number) {
   const cc = typeof country === "string" ? country.toUpperCase() : "";
   const cur = LOCAL[cc];
   const rate = cur ? (await rates())?.[cur.toUpperCase()] : undefined;
   if (!cur || !rate || !(rate > 0)) return { currency: "usd", amount: usd, ship, country: cc, klarna: false };
   const step = STEP[cur] * 100;
-  const amount = Math.ceil((usd * rate) / step) * step;
-  const shipL = ship ? Math.ceil((ship * rate) / 100) * 100 : 0;
+  const amount = Math.floor((usd * rate) / step) * step;
+  const shipL = ship ? Math.floor((ship * rate) / 100) * 100 : 0;
   return { currency: cur, amount, ship: shipL, country: cc, klarna: KLARNA.has(cc) };
 }
 
