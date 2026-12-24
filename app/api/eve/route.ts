@@ -1,0 +1,74 @@
+import { NextResponse } from "next/server";
+import { stripe } from "@/lib/stripe/server";
+
+// Checkout bridge for the Eveholm store (eveholm.com), which shares this Stripe account.
+// Prices and models are read from Eveholm's public content, never from the request,
+// so callers can only open sessions for real models at the listed price.
+const EVE = "https://eveholm.com";
+const EVE_SB = "https://quzehjbasgalunchumfg.supabase.co";
+const EVE_KEY = "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV";
+const COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "AT", "CH", "NO", "SE", "DK", "FI", "ES", "PT", "IT", "PL", "CZ"] as const;
+
+type Card = { name?: string; media?: { url?: string; kind?: string } | null };
+type Doc = { shop?: { price?: string; shipCents?: number }; design?: { cards?: Card[] }; products?: Record<string, { builds?: { name: string }[] }> };
+
+const slugOf = (name: string) => (name.replace(/^eveholm\s+/i, "").trim() || name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+
+async function loadEve(): Promise<Doc | null> {
+  try {
+    const r = await fetch(`${EVE_SB}/rest/v1/eve_content?id=eq.home&select=doc`, { headers: { apikey: EVE_KEY, Authorization: `Bearer ${EVE_KEY}` }, cache: "no-store" });
+    if (!r.ok) return null;
+    return ((await r.json()) as { doc: Doc }[])?.[0]?.doc ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function POST(req: Request) {
+  try {
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown };
+    if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
+    const doc = await loadEve();
+    const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
+    const amount = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
+    if (!card?.name || !(amount >= 100)) return NextResponse.json({ error: "This model is not available." }, { status: 400 });
+    const slug = slugOf(card.name);
+    const builds = doc?.products?.[slug]?.builds?.map((b) => b.name) ?? [];
+    const build = typeof body.build === "string" && builds.includes(body.build) ? body.build : builds[0] ?? "";
+    const sc = Number(doc?.shop?.shipCents);
+    const ship = Number.isInteger(sc) && sc >= 0 && sc < 100000 ? sc : 0;
+    const ref = "EH" + Math.floor(100000 + Math.random() * 900000);
+    const meta = { product: "eveholm", model: slug, build, order_number: ref };
+    const session = await stripe().checkout.sessions.create({
+      mode: "payment",
+      excluded_payment_method_types: ["paypal", "amazon_pay"],
+      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: amount, product_data: { name: card.name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
+      shipping_address_collection: { allowed_countries: [...COUNTRIES] },
+      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Discreet delivery, unmarked box", fixed_amount: { amount: ship, currency: "usd" } } }],
+      phone_number_collection: { enabled: true },
+      custom_text: { submit: { message: "By paying you confirm you are 18 or older. Ships in one plain, unmarked box." } },
+      metadata: meta,
+      payment_intent_data: { metadata: meta, description: `${card.name} order ${ref}` },
+      branding_settings: { display_name: "EVEHOLM", background_color: "#ffffff", button_color: "#111111", border_style: "rounded" },
+      success_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${EVE}/shop/${slug}`,
+    });
+    return NextResponse.json({ url: session.url });
+  } catch (e) {
+    console.error("eve checkout", e);
+    return NextResponse.json({ error: "Checkout is unavailable right now. Try again shortly." }, { status: 502 });
+  }
+}
+
+// Minimal receipt lookup for Eveholm's thank-you page.
+export async function GET(req: Request) {
+  const s = new URL(req.url).searchParams.get("s") ?? "";
+  if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
+  try {
+    const cs = await stripe().checkout.sessions.retrieve(s);
+    if (cs.metadata?.product !== "eveholm") return NextResponse.json({ paid: false }, { status: 404 });
+    return NextResponse.json({ paid: cs.payment_status === "paid", ref: cs.metadata?.order_number ?? null, email: cs.customer_details?.email ?? null });
+  } catch {
+    return NextResponse.json({ paid: false }, { status: 404 });
+  }
+}
