@@ -60,14 +60,45 @@ export async function POST(req: Request) {
   }
 }
 
-// Minimal receipt lookup for Eveholm's thank-you page.
+// Order lookup for Eveholm: by checkout session id (thank-you page), or by order number + email (order tracking).
+// Returns the buyer's own order details only to someone who already holds the session id or both ref and email.
+type Ship = { name?: string | null; address?: Record<string, string | null> | null } | null;
+function shape(cs: import("stripe").Stripe.Checkout.Session) {
+  const x = cs as unknown as { collected_information?: { shipping_details?: Ship }; shipping_details?: Ship };
+  const sh = x.collected_information?.shipping_details ?? x.shipping_details ?? null;
+  return {
+    paid: cs.payment_status === "paid",
+    ref: cs.metadata?.order_number ?? null,
+    email: cs.customer_details?.email ?? null,
+    model: cs.metadata?.model ?? null,
+    build: cs.metadata?.build ?? null,
+    name: sh?.name ?? cs.customer_details?.name ?? null,
+    phone: cs.customer_details?.phone ?? null,
+    address: sh?.address ?? null,
+    amount: (cs.amount_total ?? 0) / 100,
+    created: new Date(cs.created * 1000).toISOString(),
+  };
+}
+
 export async function GET(req: Request) {
-  const s = new URL(req.url).searchParams.get("s") ?? "";
-  if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
+  const q = new URL(req.url).searchParams;
+  const s = q.get("s") ?? "";
   try {
-    const cs = await stripe().checkout.sessions.retrieve(s);
-    if (cs.metadata?.product !== "eveholm") return NextResponse.json({ paid: false }, { status: 404 });
-    return NextResponse.json({ paid: cs.payment_status === "paid", ref: cs.metadata?.order_number ?? null, email: cs.customer_details?.email ?? null });
+    if (s) {
+      if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
+      const cs = await stripe().checkout.sessions.retrieve(s);
+      if (cs.metadata?.product !== "eveholm") return NextResponse.json({ paid: false }, { status: 404 });
+      return NextResponse.json(shape(cs));
+    }
+    const ref = (q.get("ref") ?? "").toUpperCase();
+    const email = (q.get("email") ?? "").trim().toLowerCase();
+    if (!/^EH\d{6}$/.test(ref) || !email.includes("@")) return NextResponse.json({ paid: false }, { status: 400 });
+    const found = await stripe().paymentIntents.search({ query: `metadata['order_number']:'${ref}' AND metadata['product']:'eveholm'`, limit: 1 });
+    const pi = found.data[0];
+    if (!pi) return NextResponse.json({ paid: false }, { status: 404 });
+    const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1 })).data[0];
+    if (!cs || (cs.customer_details?.email ?? "").toLowerCase() !== email) return NextResponse.json({ paid: false }, { status: 404 });
+    return NextResponse.json(shape(cs));
   } catch {
     return NextResponse.json({ paid: false }, { status: 404 });
   }
