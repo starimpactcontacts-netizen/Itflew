@@ -7,6 +7,8 @@ import { stripe, publishableKey } from "@/lib/stripe/server";
 const EVE = "https://eveholm.com";
 const EVE_SB = "https://quzehjbasgalunchumfg.supabase.co";
 const EVE_KEY = "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV";
+// Air freight in USD cents (2-3 weeks). Sea freight (3-4 weeks) is free unless the shop sets shipCents.
+const AIR = 45000;
 const COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "AT", "CH", "NO", "SE", "DK", "FI", "ES", "PT", "IT", "PL", "CZ", "GR", "RO", "HU", "BG", "HR", "SK", "SI", "LT", "LV", "EE", "CY", "MT"] as const;
 
 type Card = { name?: string; media?: { url?: string; kind?: string } | null };
@@ -38,7 +40,8 @@ async function localize(country: unknown, usd: number, ship: number) {
   if (!cur || !rate || !(rate > 0)) return { currency: "usd", amount: usd, ship, country: cc, klarna: false };
   const step = STEP[cur] * 100;
   const amount = Math.floor((usd * rate) / step) * step;
-  const shipL = ship ? Math.floor((ship * rate) / 100) * 100 : 0;
+  const unit = ship * rate >= step * 10 ? step : 100;
+  const shipL = ship ? Math.floor((ship * rate) / unit) * unit : 0;
   return { currency: cur, amount, ship: shipL, country: cc, klarna: KLARNA.has(cc) };
 }
 
@@ -72,7 +75,7 @@ async function loadEve(): Promise<Doc | null> {
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown };
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown };
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
@@ -85,8 +88,9 @@ export async function POST(req: Request) {
     const sc = Number(doc?.shop?.shipCents);
     const ship = Number.isInteger(sc) && sc >= 0 && sc < 100000 ? sc : 0;
     const ref = "EH" + Math.floor(100000 + Math.random() * 900000);
-    const loc = await localize(body.country, amount, ship);
-    const meta = { product: "eveholm", model: slug, build, order_number: ref, usd_price: String(amount / 100) };
+    const air = body.delivery === "air";
+    const loc = await localize(body.country, amount, air ? AIR : ship);
+    const meta = { product: "eveholm", model: slug, build, order_number: ref, delivery: air ? "air" : "sea", usd_price: String(amount / 100) };
     // "Payment plan" opens Klarna only; it needs a country where Klarna works in the local currency.
     const eu = String(body.country).toUpperCase() === "EU" && loc.currency === "eur";
     const klarnaOnly = body.plan === true && (loc.klarna || eu);
@@ -95,7 +99,7 @@ export async function POST(req: Request) {
       ...(klarna ? { payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
       line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
       shipping_address_collection: { allowed_countries: [...COUNTRIES] },
-      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Discreet delivery, unmarked box", fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
+      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: air ? "Air freight, 2-3 weeks" : "Sea freight, 3-4 weeks", fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
       phone_number_collection: { enabled: true },
       custom_text: { submit: { message: "By paying you confirm you are 18 or older. Ships in one plain, unmarked box." } },
       metadata: meta,
@@ -129,6 +133,7 @@ function shape(cs: import("stripe").Stripe.Checkout.Session) {
     email: cs.customer_details?.email ?? null,
     model: cs.metadata?.model ?? null,
     build: cs.metadata?.build ?? null,
+    delivery: cs.metadata?.delivery ?? null,
     name: sh?.name ?? cs.customer_details?.name ?? null,
     phone: cs.customer_details?.phone ?? null,
     address: sh?.address ?? null,
@@ -147,12 +152,12 @@ export async function GET(req: Request) {
       const doc = await loadEve();
       const usd = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
       if (!(usd >= 100)) return NextResponse.json({ currency: "usd", amount: 0, klarna: false });
-      let loc = await localize(q.get("country"), usd, 0);
+      let loc = await localize(q.get("country"), usd, AIR);
       let month = { text: "", amount: 0 };
       let home = "";
       if (loc.country === "EU") {
         // Euro prices for the whole EU. Klarna needs a real country, so use the shopper's own.
-        const own = await localize(q.get("from"), usd, 0);
+        const own = await localize(q.get("from"), usd, AIR);
         if (own.klarna && own.currency === "eur") loc = own;
         else if (own.klarna) {
           // Klarna there works only in the local currency: show that plan in euros, and name the region that has it.
@@ -162,7 +167,7 @@ export async function GET(req: Request) {
       }
       const pk = loc.klarna ? publishableKey() : "";
       if (pk) month = await monthly(loc.amount, loc.currency, loc.country, pk);
-      return NextResponse.json({ currency: loc.currency, amount: loc.amount, country: loc.country, klarna: loc.klarna, pk, monthly: month.text, month: month.amount, home }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
+      return NextResponse.json({ currency: loc.currency, amount: loc.amount, air: loc.ship, country: loc.country, klarna: loc.klarna, pk, monthly: month.text, month: month.amount, home }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
     }
     if (s) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
