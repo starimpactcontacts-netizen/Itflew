@@ -72,7 +72,7 @@ async function loadEve(): Promise<Doc | null> {
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown };
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown };
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
@@ -86,9 +86,12 @@ export async function POST(req: Request) {
     const ref = "EH" + Math.floor(100000 + Math.random() * 900000);
     const loc = await localize(body.country, amount, ship);
     const meta = { product: "eveholm", model: slug, build, order_number: ref, usd_price: String(amount / 100) };
-    const session = await stripe().checkout.sessions.create({
+    // "Payment plan" opens Klarna only; it needs a country where Klarna works in the local currency.
+    const eu = String(body.country).toUpperCase() === "EU" && loc.currency === "eur";
+    const klarnaOnly = body.plan === true && (loc.klarna || eu);
+    const open = (klarna: boolean) => stripe().checkout.sessions.create({
       mode: "payment",
-      excluded_payment_method_types: ["paypal", "amazon_pay"],
+      ...(klarna ? { payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
       line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name: card.name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
       shipping_address_collection: { allowed_countries: [...COUNTRIES] },
       shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Discreet delivery, unmarked box", fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
@@ -99,6 +102,12 @@ export async function POST(req: Request) {
       branding_settings: { display_name: "EVEHOLM", background_color: "#ffffff", button_color: "#111111", border_style: "rounded" },
       success_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
       cancel_url: `${EVE}/shop/${slug}`,
+    });
+    // If Klarna alone is refused, fall back to the normal checkout rather than an error.
+    const session = await open(klarnaOnly).catch((e) => {
+      if (!klarnaOnly) throw e;
+      console.error("eve klarna checkout", e);
+      return open(false);
     });
     return NextResponse.json({ url: session.url });
   } catch (e) {
