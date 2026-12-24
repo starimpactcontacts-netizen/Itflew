@@ -16,7 +16,7 @@ const slugOf = (name: string) => (name.replace(/^eveholm\s+/i, "").trim() || nam
 
 // Shoppers in these countries pay in their own currency, which is what lets Klarna appear
 // (a European Stripe account can only offer Klarna in the shopper's local currency).
-const LOCAL: Record<string, string> = { IE: "eur", DE: "eur", FR: "eur", NL: "eur", BE: "eur", LU: "eur", AT: "eur", FI: "eur", ES: "eur", PT: "eur", IT: "eur", GB: "gbp", CH: "chf", NO: "nok", SE: "sek", DK: "dkk", PL: "pln", CZ: "czk" };
+const LOCAL: Record<string, string> = { EU: "eur", IE: "eur", DE: "eur", FR: "eur", NL: "eur", BE: "eur", LU: "eur", AT: "eur", FI: "eur", ES: "eur", PT: "eur", IT: "eur", GB: "gbp", CH: "chf", NO: "nok", SE: "sek", DK: "dkk", PL: "pln", CZ: "czk" };
 const STEP: Record<string, number> = { eur: 10, gbp: 10, chf: 10, pln: 10, nok: 100, sek: 100, dkk: 100, czk: 100 };
 const KLARNA = new Set(["AT", "BE", "CH", "CZ", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IT", "NL", "NO", "PL", "PT", "SE"]);
 
