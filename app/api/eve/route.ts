@@ -9,6 +9,8 @@ const EVE_SB = "https://quzehjbasgalunchumfg.supabase.co";
 const EVE_KEY = "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV";
 // Air freight in USD cents (2-3 weeks). Sea freight (3-4 weeks) is free unless the shop sets shipCents.
 const AIR = 45000;
+const AIR_NAME = "Air freight, 2-3 weeks";
+const SEA_NAME = "Sea freight, 3-4 weeks";
 const COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "AT", "CH", "NO", "SE", "DK", "FI", "ES", "PT", "IT", "PL", "CZ", "GR", "RO", "HU", "BG", "HR", "SK", "SI", "LT", "LV", "EE", "CY", "MT"] as const;
 
 type Card = { name?: string; media?: { url?: string; kind?: string } | null };
@@ -75,7 +77,7 @@ async function loadEve(): Promise<Doc | null> {
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown };
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown };
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
@@ -101,7 +103,7 @@ export async function POST(req: Request) {
       ...(klarna ? { payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
       line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
       shipping_address_collection: { allowed_countries: [...COUNTRIES] },
-      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: air ? "Air freight, 2-3 weeks" : "Sea freight, 3-4 weeks", fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
+      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: air ? AIR_NAME : SEA_NAME, fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
       phone_number_collection: { enabled: true },
       custom_text: { submit: { message: "By paying you confirm you are 18 or older. Ships in one plain, unmarked box." } },
       metadata: meta,
@@ -110,6 +112,33 @@ export async function POST(req: Request) {
       success_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
       cancel_url: `${EVE}/shop/${slug}`,
     });
+    // page: the checkout on eveholm.com itself. Same order, but every field sits on Eveholm's own page
+    // and the shopper can still switch delivery there. Anything wrong falls through to Stripe's hosted page.
+    if (body.page === true) {
+      try {
+        const other = await localize(body.country, amount, air ? ship : AIR);
+        const rate = (isAir: boolean, cents: number) => ({ shipping_rate_data: { type: "fixed_amount" as const, display_name: isAir ? AIR_NAME : SEA_NAME, fixed_amount: { amount: cents, currency: loc.currency } } });
+        const options = other.currency === loc.currency ? [rate(air, loc.ship), rate(!air, other.ship)] : [rate(air, loc.ship)];
+        const pk = publishableKey();
+        const cs = await stripe().checkout.sessions.create({
+          mode: "payment",
+          ui_mode: "elements",
+          adaptive_pricing: { enabled: false },
+          ...(klarnaOnly ? { payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
+          line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
+          shipping_address_collection: { allowed_countries: [...COUNTRIES] },
+          shipping_options: options,
+          phone_number_collection: { enabled: true },
+          metadata: meta,
+          payment_intent_data: { metadata: meta, description: `${name} order ${ref}` },
+          wallet_options: { link: { display: "never" } },
+          return_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
+        });
+        if (cs.client_secret && pk) return NextResponse.json({ cs: cs.client_secret, pk });
+      } catch (e) {
+        console.error("eve page checkout", (e as Error).message);
+      }
+    }
     // If Klarna alone is refused, fall back to the normal checkout rather than an error.
     const session = await open(klarnaOnly).catch((e) => {
       if (!klarnaOnly) throw e;
@@ -128,14 +157,18 @@ export async function POST(req: Request) {
 type Ship = { name?: string | null; address?: Record<string, string | null> | null } | null;
 function shape(cs: import("stripe").Stripe.Checkout.Session) {
   const x = cs as unknown as { collected_information?: { shipping_details?: Ship }; shipping_details?: Ship };
+  // The delivery the shopper ended up paying for, which they can change at checkout.
+  const rate = cs.shipping_cost?.shipping_rate;
+  const chosen = rate && typeof rate === "object" ? rate.display_name : null;
   const sh = x.collected_information?.shipping_details ?? x.shipping_details ?? null;
   return {
     paid: cs.payment_status === "paid",
+    open: cs.status === "open",
     ref: cs.metadata?.order_number ?? null,
     email: cs.customer_details?.email ?? null,
     model: cs.metadata?.model ?? null,
     build: cs.metadata?.build ?? null,
-    delivery: cs.metadata?.delivery ?? null,
+    delivery: chosen === AIR_NAME ? "air" : chosen === SEA_NAME ? "sea" : cs.metadata?.delivery ?? null,
     name: sh?.name ?? cs.customer_details?.name ?? null,
     phone: cs.customer_details?.phone ?? null,
     address: sh?.address ?? null,
@@ -173,7 +206,7 @@ export async function GET(req: Request) {
     }
     if (s) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
-      const cs = await stripe().checkout.sessions.retrieve(s);
+      const cs = await stripe().checkout.sessions.retrieve(s, { expand: ["shipping_cost.shipping_rate"] });
       if (cs.metadata?.product !== "eveholm") return NextResponse.json({ paid: false }, { status: 404 });
       return NextResponse.json(shape(cs));
     }
@@ -183,7 +216,7 @@ export async function GET(req: Request) {
     const found = await stripe().paymentIntents.search({ query: `metadata['order_number']:'${ref}' AND metadata['product']:'eveholm'`, limit: 1 });
     const pi = found.data[0];
     if (!pi) return NextResponse.json({ paid: false }, { status: 404 });
-    const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1 })).data[0];
+    const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1, expand: ["data.shipping_cost.shipping_rate"] })).data[0];
     if (!cs || (cs.customer_details?.email ?? "").toLowerCase() !== email) return NextResponse.json({ paid: false }, { status: 404 });
     return NextResponse.json(shape(cs));
   } catch {
