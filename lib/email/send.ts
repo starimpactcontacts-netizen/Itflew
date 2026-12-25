@@ -14,7 +14,7 @@ export const AUTO_ORDER_CONFIRMATION = true;
 const FROM = "It Flew! <orders@itflew.com>";
 const REPLY_TO = "support@itflew.com";
 
-export async function sendEmail(to: string, email: { subject: string; html: string; text: string }, idempotencyKey?: string) {
+export async function sendEmail(to: string, email: { subject: string; html: string; text: string }, idempotencyKey?: string, sender: { from: string; replyTo: string } = { from: FROM, replyTo: REPLY_TO }) {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) throw new Error("RESEND_API_KEY is not set");
   const res = await fetch("https://api.resend.com/emails", {
@@ -24,7 +24,7 @@ export async function sendEmail(to: string, email: { subject: string; html: stri
       "Content-Type": "application/json",
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },
-    body: JSON.stringify({ from: FROM, to: [to], reply_to: REPLY_TO, subject: email.subject, html: email.html, text: email.text }),
+    body: JSON.stringify({ from: sender.from, to: [to], reply_to: sender.replyTo, subject: email.subject, html: email.html, text: email.text }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
   return (await res.json()) as { id: string };

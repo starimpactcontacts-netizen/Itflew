@@ -19,16 +19,20 @@ export function afsEmail(o: { name: string; email: string; ref: string }) {
   };
 }
 
+export async function sendInvite(o: { name?: string | null; email: string; ref: string }, key: string) {
+  const { data, error } = await admin().from("private_settings").select("value").eq("key", "eve_trustpilot_afs").maybeSingle();
+  if (error) throw new Error(`settings: ${error.message}`);
+  if (!data?.value) return; // switched off
+  await sendEmail(data.value, afsEmail({ name: o.name || "Customer", email: o.email, ref: o.ref }), key);
+}
+
 // Throws when something is temporarily missing, so the webhook answers with an error and Stripe tries again.
 export async function inviteEveReview(pi: Stripe.PaymentIntent) {
   const ref = pi.metadata.order_number ?? "";
   if (!pi.livemode || pi.status !== "succeeded" || !/^EH\d{6}$/.test(ref)) return;
-  const { data, error } = await admin().from("private_settings").select("value").eq("key", "eve_trustpilot_afs").maybeSingle();
-  if (error) throw new Error(`settings: ${error.message}`);
-  if (!data?.value) return; // switched off
   const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1 })).data[0];
   const email = (cs?.customer_details?.email ?? pi.receipt_email ?? "").trim().toLowerCase();
   if (!email) throw new Error(`no buyer email yet for ${ref}`);
   const name = cs?.collected_information?.shipping_details?.name ?? cs?.customer_details?.name ?? "";
-  await sendEmail(data.value, afsEmail({ name: name || "Customer", email, ref }), `eve-trustpilot-${pi.id}`);
+  await sendInvite({ name, email, ref }, `eve-trustpilot-${pi.id}`);
 }
