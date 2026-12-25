@@ -14,8 +14,8 @@ export const AUTO_ORDER_CONFIRMATION = true;
 const FROM = "It Flew! <orders@itflew.com>";
 const REPLY_TO = "support@itflew.com";
 
-export async function sendEmail(to: string, email: { subject: string; html: string; text: string }, idempotencyKey?: string, sender: { from: string; replyTo: string } = { from: FROM, replyTo: REPLY_TO }) {
-  const key = process.env.RESEND_API_KEY?.trim();
+export async function sendEmail(to: string, email: { subject: string; html: string; text: string }, idempotencyKey?: string, sender: { from: string; replyTo: string; key?: string } = { from: FROM, replyTo: REPLY_TO }) {
+  const key = sender.key ?? process.env.RESEND_API_KEY?.trim();
   if (!key) throw new Error("RESEND_API_KEY is not set");
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

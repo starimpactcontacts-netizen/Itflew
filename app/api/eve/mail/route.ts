@@ -1,13 +1,28 @@
 import { NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email/send";
+import { admin } from "@/lib/supabase/admin";
 import { sendInvite } from "@/lib/email/eveReview";
 
 // Sends Eveholm's account emails. Eveholm's database posts only a random row id; the content is collected
 // from that database once, so nobody can use this address to send mail of their own.
 const EVE_SB = "https://quzehjbasgalunchumfg.supabase.co";
 const EVE_KEY = "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV";
-// The server's Resend key may only send from itflew.com. mail.eveholm.com is verified and ready for a key of its own.
-const SENDER = { from: "Eveholm <login@itflew.com>", replyTo: "hello@eveholm.com" };
+const REPLY = "hello@eveholm.com";
+
+// Codes come from Eveholm's own address, using a key that can only send from there. If that fails, the
+// shared key sends the same code from itflew.com so nobody is locked out.
+async function sendCode(to: string, code: string, id: string) {
+  const { data } = await admin().from("private_settings").select("value").eq("key", "eve_resend_key").maybeSingle();
+  if (data?.value) {
+    try {
+      await sendEmail(to, codeEmail(code), `eve-mail-${id}`, { from: "Eveholm <login@mail.eveholm.com>", replyTo: REPLY, key: data.value });
+      return;
+    } catch (e) {
+      console.error("eve mail: own sender failed, using shared", (e as Error).message);
+    }
+  }
+  await sendEmail(to, codeEmail(code), `eve-mail-b-${id}`, { from: "Eveholm <login@itflew.com>", replyTo: REPLY });
+}
 
 function codeEmail(code: string) {
   const f = "font-family:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;color:#111";
@@ -25,7 +40,7 @@ export async function POST(req: Request) {
     const r = await fetch(`${EVE_SB}/rest/v1/rpc/eve_mail_take`, { method: "POST", headers: { apikey: EVE_KEY, Authorization: `Bearer ${EVE_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ mail_id: id }), cache: "no-store" });
     const m = r.ok ? ((await r.json()) as { kind?: string; email?: string; code?: string; name?: string | null; ref?: string } | null) : null;
     if (!m?.email) return NextResponse.json({ ok: false }, { status: 404 });
-    if (m.kind === "code" && /^\d{6}$/.test(m.code ?? "")) await sendEmail(m.email, codeEmail(m.code!), `eve-mail-${id}`, SENDER);
+    if (m.kind === "code" && /^\d{6}$/.test(m.code ?? "")) await sendCode(m.email, m.code!, id);
     else if (m.kind === "review" && m.ref) await sendInvite({ name: m.name, email: m.email, ref: m.ref }, `eve-mail-${id}`);
     return NextResponse.json({ ok: true });
   } catch (e) {
