@@ -7,6 +7,7 @@ import { createClient as createAdmin } from "@supabase/supabase-js";
 import { stripe, webhookSecret } from "@/lib/stripe/server";
 import { SUPABASE_URL } from "@/lib/supabase/config";
 import { sendOrderConfirmation } from "@/lib/email/send";
+import { inviteEveReview } from "@/lib/email/eveReview";
 import { decodeItems } from "@/lib/cart";
 
 export const runtime = "nodejs";
@@ -39,6 +40,15 @@ export async function POST(req: Request) {
   if (event.type === "payment_intent.succeeded") {
     // always read the live PaymentIntent from Stripe
     const pi = await stripe().paymentIntents.retrieve((event.data.object as Stripe.PaymentIntent).id);
+    if (pi.metadata.product === "eveholm") {
+      try {
+        await inviteEveReview(pi);
+      } catch (e) {
+        console.error("webhook: eveholm review invite failed", (e as Error).message);
+        return NextResponse.json({ error: "invite" }, { status: 500 }); // Stripe will retry
+      }
+      return NextResponse.json({ received: true });
+    }
     // the Stripe account is shared with other stores: only record It Flew! orders
     if (!["itflew", "fly-thread", "levitation-pod", "invisible-thread"].includes(pi.metadata.product ?? "")) return NextResponse.json({ received: true, ignored: true });
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
