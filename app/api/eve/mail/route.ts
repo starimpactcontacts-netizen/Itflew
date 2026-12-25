@@ -6,7 +6,8 @@ import { sendInvite } from "@/lib/email/eveReview";
 // from that database once, so nobody can use this address to send mail of their own.
 const EVE_SB = "https://quzehjbasgalunchumfg.supabase.co";
 const EVE_KEY = "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV";
-const SENDER = { from: "Eveholm <login@mail.eveholm.com>", replyTo: "hello@eveholm.com" };
+// The server's Resend key may only send from itflew.com. mail.eveholm.com is verified and ready for a key of its own.
+const SENDER = { from: "Eveholm <login@itflew.com>", replyTo: "hello@eveholm.com" };
 
 function codeEmail(code: string) {
   const f = "font-family:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;color:#111";
