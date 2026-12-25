@@ -96,6 +96,8 @@ export async function POST(req: Request) {
     const klarnaOnly = body.plan === true && (loc.klarna || eu);
     const open = (klarna: boolean) => stripe().checkout.sessions.create({
       mode: "payment",
+      // Charge exactly the currency shown on eveholm.com; no second conversion on Stripe's page.
+      adaptive_pricing: { enabled: false },
       ...(klarna ? { payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
       line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
       shipping_address_collection: { allowed_countries: [...COUNTRIES] },
