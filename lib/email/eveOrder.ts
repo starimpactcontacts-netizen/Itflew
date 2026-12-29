@@ -1,6 +1,7 @@
-// Eveholm's USDT order emails. Kept discreet: buyers' emails never say what was bought.
+// Eveholm's order emails. Kept discreet: buyers' emails never say what was bought.
 export type EveOrderMail = {
   ref?: string; amount?: number | string; model?: string; build?: string | null; delivery?: string | null; country?: string | null;
+  currency?: string | null; name?: string | null; ship_to?: string | null; po_box?: boolean | null;
   carrier?: string | null; tracking_number?: string | null; tracking_url?: string | null;
 };
 
@@ -14,7 +15,7 @@ function build(m: Mail) {
   const p = (t: string, s = "font-size:16px;line-height:1.55;margin:0 0 16px") => `<p style="${s}">${esc(t)}</p>`;
   return {
     subject: m.subject,
-    html: `<!doctype html><html><body style="margin:0;background:#fff"><div style="max-width:480px;margin:0 auto;padding:40px 24px;${FONT}">${p("Eveholm", "font-size:16px;font-weight:600;margin:0 0 32px")}<h1 style="font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0 0 14px">${esc(m.title)}</h1>${m.body.map((t) => p(t)).join("")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0;border-top:1px solid #e3e3e5;font-size:15px;color:#111">${rows.map(([k, v]) => `<tr><td style="padding:12px 16px 12px 0;border-bottom:1px solid #e3e3e5;color:#666;white-space:nowrap">${esc(k)}</td><td align="right" style="padding:12px 0;border-bottom:1px solid #e3e3e5;word-break:break-word">${esc(v)}</td></tr>`).join("")}</table><a href="${esc(m.button[1])}" style="display:block;background:#111;color:#fff;text-align:center;text-decoration:none;font-size:16px;font-weight:500;padding:16px;border-radius:10px">${esc(m.button[0])}</a>${m.note ? p(m.note, "font-size:14px;line-height:1.55;color:#666;margin:24px 0 0") : ""}</div></body></html>`,
+    html: `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;background:#fff"><div style="max-width:480px;margin:0 auto;padding:40px 24px;${FONT}"><a href="https://eveholm.com" style="display:block;margin:0 0 36px;color:#111;text-decoration:none;font-size:18px;font-weight:600"><img src="https://eveholm.com/email-logo.png" width="150" alt="Eveholm" style="display:block;border:0;width:150px;height:auto"></a><h1 style="font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0 0 14px">${esc(m.title)}</h1>${m.body.map((t) => p(t)).join("")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0;border-top:1px solid #e3e3e5;font-size:15px;color:#111">${rows.map(([k, v]) => `<tr><td style="padding:12px 16px 12px 0;border-bottom:1px solid #e3e3e5;color:#666;white-space:nowrap">${esc(k)}</td><td align="right" style="padding:12px 0;border-bottom:1px solid #e3e3e5;word-break:break-word">${esc(v)}</td></tr>`).join("")}</table><a href="${esc(m.button[1])}" style="display:block;background:#111;color:#fff;text-align:center;text-decoration:none;font-size:16px;font-weight:500;padding:16px;border-radius:10px">${esc(m.button[0])}</a>${m.note ? p(m.note, "font-size:14px;line-height:1.55;color:#666;margin:24px 0 0") : ""}</div></body></html>`,
     text: [m.title, "", ...m.body, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", `${m.button[0]}: ${m.button[1]}`, ...(m.note ? ["", m.note] : [])].join("\n"),
   };
 }
@@ -41,6 +42,21 @@ export function eveOrderEmail(kind: string, o: EveOrderMail) {
     button: ["Track your order", track],
     note: `It comes in one plain, unmarked box. ${help}`,
   });
+  if (kind === "order_card") {
+    const cur = /^[a-z]{3}$/i.test(o.currency || "") ? o.currency!.toUpperCase() : "USD";
+    const first = (o.name || "").trim().split(/\s+/)[0];
+    return build({
+      subject: `Your Eveholm order ${o.ref}`,
+      title: first ? `Thank you, ${first}` : "Thank you for your order",
+      body: [
+        "Your payment went through and your order is confirmed. We'll email you the tracking as soon as it ships.",
+        ...(o.po_box ? ["We noticed the delivery address is a PO Box. Do you need it sent there, or is there a street address we could use? We'd prefer a street address, since the box is quite large and it makes delivery much easier. Just reply to this email."] : []),
+      ],
+      rows: [["Order", o.ref], ["Paid", new Intl.NumberFormat("en-US", { style: "currency", currency: cur }).format(Number(o.amount || 0))], ["Delivery", air ? "Air freight, 2–3 weeks" : "Sea freight, 3–4 weeks"], ["Deliver to", o.ship_to || ""]],
+      button: ["Track your order", track],
+      note: `It comes in one plain, unmarked box, and IT FLEW! is all your card statement shows. ${help}`,
+    });
+  }
   if (kind === "order_shipped" && o.tracking_number) {
     const link = /^https:\/\//.test(o.tracking_url || "") ? o.tracking_url! : track;
     return build({
