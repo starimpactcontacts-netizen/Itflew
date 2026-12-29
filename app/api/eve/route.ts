@@ -11,7 +11,7 @@ const EVE_KEY = "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV";
 const AIR = 45000;
 const AIR_NAME = "Air freight, 2-3 weeks";
 const SEA_NAME = "Sea freight, 3-4 weeks";
-const COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "AT", "CH", "NO", "SE", "DK", "FI", "ES", "PT", "IT", "PL", "CZ", "GR", "RO", "HU", "BG", "HR", "SK", "SI", "LT", "LV", "EE", "CY", "MT"] as const;
+const COUNTRIES = "AF AX AL DZ AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BE BZ BJ BM BT BO BA BW BR VG BN BG BF BI KH CM CA CV BQ KY CF TD CL CN CO KM CD CG CK CR CI HR CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT HN HK HU IS IN ID IQ IE IM IL IT JM JP JE JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MQ MR MU YT MX MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU MK NO OM PK PS PA PG PY PE PH PL PT PR QA RE RO RW WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA KR SS ES LK BL SH KN LC MF PM VC SD SR SE CH TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UY UZ VU VA VE VN WF YE ZM ZW".split(" ");
 
 type Card = { name?: string; media?: { url?: string; kind?: string } | null };
 type Choice = { label: string; add?: string; usd?: number };
@@ -159,7 +159,7 @@ export async function POST(req: Request) {
       adaptive_pricing: { enabled: false },
       ...(klarna ? { allowed_payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
       line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: about } } }],
-      shipping_address_collection: { allowed_countries: [...COUNTRIES] },
+      shipping_address_collection: { allowed_countries: COUNTRIES },
       shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: air ? AIR_NAME : SEA_NAME, fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
       phone_number_collection: { enabled: true },
       custom_text: { submit: { message: "By paying you confirm you are 18 or older. Ships in one plain, unmarked box." } },
