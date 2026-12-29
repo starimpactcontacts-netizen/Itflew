@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { createHash } from "crypto";
 import { stripe, publishableKey } from "@/lib/stripe/server";
+import { admin } from "@/lib/supabase/admin";
 
 // Checkout bridge for the Eveholm store (eveholm.com), which shares this Stripe account.
 // Prices and models are read from Eveholm's public content, never from the request,
@@ -94,6 +96,18 @@ async function loadEve(): Promise<Doc | null> {
   }
 }
 
+// A private code that sets the whole order to a fixed USD price, delivery included, for testing real payments.
+// Only its hash is stored, with an end date and a limit on paid uses. Returns the price in cents, or null.
+async function codePrice(code: unknown): Promise<number | null> {
+  if (typeof code !== "string" || code.length < 12 || code.length > 80) return null;
+  const { data } = await admin().from("private_settings").select("value").eq("key", "eve_code").maybeSingle();
+  if (!data?.value) return null;
+  const c = JSON.parse(data.value) as { sha256: string; cents: number; max: number; until: string };
+  if (createHash("sha256").update(code).digest("hex") !== c.sha256 || !(c.cents >= 100) || !(Date.now() < Date.parse(c.until))) return null;
+  const used = await stripe().paymentIntents.search({ query: "metadata['product']:'eveholm' AND metadata['code']:'yes' AND status:'succeeded'", limit: 100 });
+  return used.data.length < c.max ? c.cents : null;
+}
+
 type PI = import("stripe").Stripe.PaymentIntent;
 const SECRET = /^(pi_[A-Za-z0-9]{10,60})_secret_[A-Za-z0-9]{10,80}$/;
 const cents = (v: string | undefined) => (v !== undefined && /^\d+$/.test(v) ? Number(v) : null);
@@ -132,7 +146,7 @@ async function updateIntent(secret: unknown, delivery: unknown, email: unknown) 
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown; secret?: unknown; email?: unknown };
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown; secret?: unknown; email?: unknown; code?: unknown };
     if (body.secret !== undefined) return await updateIntent(body.secret, body.delivery, body.email);
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
@@ -144,12 +158,16 @@ export async function POST(req: Request) {
     const slug = slugOf(name);
     const build = item.build;
     const about = [item.own ? "" : "Series 1", build].filter(Boolean).join(", ") || name;
+    // A code that doesn't work is refused, so nobody pays the full price by mistake.
+    const coded = body.code ? await codePrice(body.code) : null;
+    if (body.code && !coded) return NextResponse.json({ error: "This code isn't valid any more." }, { status: 400 });
     const sc = Number(doc?.shop?.shipCents);
     const ship = Number.isInteger(sc) && sc >= 0 && sc < 100000 ? sc : 0;
     const ref = "EH" + Math.floor(100000 + Math.random() * 900000);
     const air = body.delivery === "air";
-    const loc = await localize(body.country, item.cents, air ? AIR : ship);
-    const meta = { product: "eveholm", model: slug, build, order_number: ref, delivery: air ? "air" : "sea", usd_price: String(amount / 100) };
+    const flat = coded ? { currency: "usd", amount: coded, ship: 0, country: "", klarna: false, rate: 1 } : null;
+    const loc = flat ?? await localize(body.country, item.cents, air ? AIR : ship);
+    const meta = { product: "eveholm", model: slug, build, order_number: ref, delivery: air ? "air" : "sea", usd_price: String((coded ?? amount) / 100), ...(coded ? { code: "yes" } : {}) };
     // "Payment plan" opens Klarna only; it needs a country where Klarna works in the local currency.
     const eu = String(body.country).toUpperCase() === "EU" && loc.currency === "eur";
     const klarnaOnly = body.plan === true && (loc.klarna || eu);
@@ -173,7 +191,7 @@ export async function POST(req: Request) {
     // who leaves shows as Incomplete in Stripe. Anything wrong falls through to Stripe's hosted page.
     if (body.page === true) {
       try {
-        const other = await localize(body.country, item.cents, air ? ship : AIR);
+        const other = flat ?? await localize(body.country, item.cents, air ? ship : AIR);
         const same = other.currency === loc.currency;
         const pk = publishableKey();
         // Both delivery prices are kept on the payment, so changing delivery never takes a price from the browser.
