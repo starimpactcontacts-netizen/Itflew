@@ -75,9 +75,46 @@ async function loadEve(): Promise<Doc | null> {
   }
 }
 
+type PI = import("stripe").Stripe.PaymentIntent;
+const SECRET = /^(pi_[A-Za-z0-9]{10,60})_secret_[A-Za-z0-9]{10,80}$/;
+const cents = (v: string | undefined) => (v !== undefined && /^\d+$/.test(v) ? Number(v) : null);
+
+// The payment behind a client secret, only for whoever holds the whole secret.
+async function bySecret(secret: unknown, expand: string[] = []): Promise<PI | null> {
+  const id = typeof secret === "string" ? SECRET.exec(secret)?.[1] : undefined;
+  if (!id) return null;
+  const pi = await stripe().paymentIntents.retrieve(id, { expand });
+  return pi.client_secret === secret && pi.metadata.product === "eveholm" ? pi : null;
+}
+
+const intentView = (pi: PI) => ({
+  secret: pi.client_secret, status: pi.status, currency: pi.currency, total: pi.amount,
+  price: cents(pi.metadata.price) ?? pi.amount, sea: cents(pi.metadata.ship_sea), air: cents(pi.metadata.ship_air),
+  delivery: pi.metadata.delivery === "air" ? "air" : "sea",
+});
+
+// Reads an open checkout, or changes its delivery and email. Amounts come from the payment itself.
+async function updateIntent(secret: unknown, delivery: unknown, email: unknown) {
+  const pi = await bySecret(secret);
+  if (!pi) return NextResponse.json({ error: "This checkout has expired." }, { status: 400 });
+  const way = delivery === "air" || delivery === "sea" ? delivery : null;
+  const mail = typeof email === "string" && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) ? email.trim().toLowerCase().slice(0, 254) : null;
+  if (!way && !mail) return NextResponse.json(intentView(pi));
+  if (pi.status !== "requires_payment_method" && pi.status !== "requires_confirmation") return NextResponse.json({ error: "This checkout has already been used." }, { status: 400 });
+  const price = cents(pi.metadata.price);
+  const ship = way ? cents(way === "air" ? pi.metadata.ship_air : pi.metadata.ship_sea) : null;
+  if (way && (price === null || ship === null)) return NextResponse.json({ error: "That delivery option isn't available." }, { status: 400 });
+  const next = await stripe().paymentIntents.update(pi.id, {
+    ...(way ? { amount: price! + ship! } : {}),
+    metadata: { ...(way ? { delivery: way } : {}), ...(mail ? { email: mail } : {}) },
+  });
+  return NextResponse.json(intentView(next));
+}
+
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown };
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown; secret?: unknown; email?: unknown };
+    if (body.secret !== undefined) return await updateIntent(body.secret, body.delivery, body.email);
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
@@ -112,29 +149,25 @@ export async function POST(req: Request) {
       success_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
       cancel_url: `${EVE}/shop/${slug}`,
     });
-    // page: the checkout on eveholm.com itself. Same order, but every field sits on Eveholm's own page
-    // and the shopper can still switch delivery there. Anything wrong falls through to Stripe's hosted page.
+    // page: the checkout on eveholm.com itself. The payment is created as soon as checkout opens, so a shopper
+    // who leaves shows as Incomplete in Stripe. Anything wrong falls through to Stripe's hosted page.
     if (body.page === true) {
       try {
         const other = await localize(body.country, amount, air ? ship : AIR);
-        const rate = (isAir: boolean, cents: number) => ({ shipping_rate_data: { type: "fixed_amount" as const, display_name: isAir ? AIR_NAME : SEA_NAME, fixed_amount: { amount: cents, currency: loc.currency } } });
-        const options = other.currency === loc.currency ? [rate(air, loc.ship), rate(!air, other.ship)] : [rate(air, loc.ship)];
+        const same = other.currency === loc.currency;
         const pk = publishableKey();
-        const cs = await stripe().checkout.sessions.create({
-          mode: "payment",
-          ui_mode: "elements",
-          adaptive_pricing: { enabled: false },
-          ...(klarnaOnly ? { allowed_payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
-          line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
-          shipping_address_collection: { allowed_countries: [...COUNTRIES] },
-          shipping_options: options,
-          phone_number_collection: { enabled: true },
-          metadata: meta,
-          payment_intent_data: { metadata: meta, description: `${name} order ${ref}` },
-          wallet_options: { link: { display: "never" } },
-          return_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
-        });
-        if (cs.client_secret && pk) return NextResponse.json({ cs: cs.client_secret, pk });
+        // Both delivery prices are kept on the payment, so changing delivery never takes a price from the browser.
+        const costs = { price: String(loc.amount), [air ? "ship_air" : "ship_sea"]: String(loc.ship), ...(same ? { [air ? "ship_sea" : "ship_air"]: String(other.ship) } : {}) };
+        if (pk) {
+          const pi = await stripe().paymentIntents.create({
+            amount: loc.amount + loc.ship,
+            currency: loc.currency,
+            ...(klarnaOnly ? { allowed_payment_method_types: ["klarna" as const] } : { automatic_payment_methods: { enabled: true }, excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
+            description: `${name} order ${ref}`,
+            metadata: { ...meta, ...costs },
+          });
+          return NextResponse.json({ ...intentView(pi), pk });
+        }
       } catch (e) {
         console.error("eve page checkout", (e as Error).message);
       }
@@ -152,8 +185,8 @@ export async function POST(req: Request) {
   }
 }
 
-// Order lookup for Eveholm: by checkout session id (thank-you page), or by order number + email (order tracking).
-// Returns the buyer's own order details only to someone who already holds the session id or both ref and email.
+// Order lookup for Eveholm: by checkout session id or payment secret (thank-you page), or by order number + email (order tracking).
+// Returns the buyer's own order details only to someone who already holds that id or both ref and email.
 type Ship = { name?: string | null; address?: Record<string, string | null> | null } | null;
 function shape(cs: import("stripe").Stripe.Checkout.Session) {
   const x = cs as unknown as { collected_information?: { shipping_details?: Ship }; shipping_details?: Ship };
@@ -175,6 +208,26 @@ function shape(cs: import("stripe").Stripe.Checkout.Session) {
     amount: (cs.amount_total ?? 0) / 100,
     currency: cs.currency ?? "usd",
     created: new Date(cs.created * 1000).toISOString(),
+  };
+}
+
+// The same order details for a payment made on eveholm.com's own checkout.
+function shapeIntent(pi: PI) {
+  const ch = pi.latest_charge && typeof pi.latest_charge === "object" ? pi.latest_charge : null;
+  return {
+    paid: pi.status === "succeeded",
+    open: pi.status.startsWith("requires_"),
+    ref: pi.metadata.order_number ?? null,
+    email: pi.metadata.email ?? ch?.billing_details?.email ?? null,
+    model: pi.metadata.model ?? null,
+    build: pi.metadata.build ?? null,
+    delivery: pi.metadata.delivery ?? null,
+    name: pi.shipping?.name ?? ch?.billing_details?.name ?? null,
+    phone: pi.shipping?.phone ?? ch?.billing_details?.phone ?? null,
+    address: pi.shipping?.address ?? null,
+    amount: pi.amount / 100,
+    currency: pi.currency,
+    created: new Date(pi.created * 1000).toISOString(),
   };
 }
 
@@ -204,6 +257,10 @@ export async function GET(req: Request) {
       if (pk) month = await monthly(loc.amount, loc.currency, loc.country, pk);
       return NextResponse.json({ currency: loc.currency, amount: loc.amount, air: loc.ship, country: loc.country, klarna: loc.klarna, pk, monthly: month.text, month: month.amount, home }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
     }
+    if (SECRET.test(s)) {
+      const pi = await bySecret(s, ["latest_charge"]);
+      return pi ? NextResponse.json(shapeIntent(pi)) : NextResponse.json({ paid: false }, { status: 404 });
+    }
     if (s) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
       const cs = await stripe().checkout.sessions.retrieve(s, { expand: ["shipping_cost.shipping_rate"] });
@@ -213,11 +270,15 @@ export async function GET(req: Request) {
     const ref = (q.get("ref") ?? "").toUpperCase();
     const email = (q.get("email") ?? "").trim().toLowerCase();
     if (!/^EH\d{6}$/.test(ref) || !email.includes("@")) return NextResponse.json({ paid: false }, { status: 400 });
-    const found = await stripe().paymentIntents.search({ query: `metadata['order_number']:'${ref}' AND metadata['product']:'eveholm'`, limit: 1 });
+    const found = await stripe().paymentIntents.search({ query: `metadata['order_number']:'${ref}' AND metadata['product']:'eveholm'`, limit: 1, expand: ["data.latest_charge"] });
     const pi = found.data[0];
     if (!pi) return NextResponse.json({ paid: false }, { status: 404 });
     const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1, expand: ["data.shipping_cost.shipping_rate"] })).data[0];
-    if (!cs || (cs.customer_details?.email ?? "").toLowerCase() !== email) return NextResponse.json({ paid: false }, { status: 404 });
+    if (!cs) {
+      const o = shapeIntent(pi);
+      return o.paid && (o.email ?? "").toLowerCase() === email ? NextResponse.json(o) : NextResponse.json({ paid: false }, { status: 404 });
+    }
+    if ((cs.customer_details?.email ?? "").toLowerCase() !== email) return NextResponse.json({ paid: false }, { status: 404 });
     return NextResponse.json(shape(cs));
   } catch {
     return NextResponse.json({ paid: false }, { status: 404 });

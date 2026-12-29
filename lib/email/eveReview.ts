@@ -31,8 +31,8 @@ export async function inviteEveReview(pi: Stripe.PaymentIntent) {
   const ref = pi.metadata.order_number ?? "";
   if (!pi.livemode || pi.status !== "succeeded" || !/^EH\d{6}$/.test(ref)) return;
   const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1 })).data[0];
-  const email = (cs?.customer_details?.email ?? pi.receipt_email ?? "").trim().toLowerCase();
+  const email = (cs?.customer_details?.email ?? pi.metadata.email ?? pi.receipt_email ?? "").trim().toLowerCase();
   if (!email) throw new Error(`no buyer email yet for ${ref}`);
-  const name = cs?.collected_information?.shipping_details?.name ?? cs?.customer_details?.name ?? "";
+  const name = cs?.collected_information?.shipping_details?.name ?? cs?.customer_details?.name ?? pi.shipping?.name ?? "";
   await sendInvite({ name, email, ref }, `eve-trustpilot-${pi.id}`);
 }
