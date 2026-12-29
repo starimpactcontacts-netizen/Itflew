@@ -14,9 +14,26 @@ const SEA_NAME = "Sea freight, 3-4 weeks";
 const COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "AT", "CH", "NO", "SE", "DK", "FI", "ES", "PT", "IT", "PL", "CZ", "GR", "RO", "HU", "BG", "HR", "SK", "SI", "LT", "LV", "EE", "CY", "MT"] as const;
 
 type Card = { name?: string; media?: { url?: string; kind?: string } | null };
-type Doc = { shop?: { price?: string; shipCents?: number }; design?: { cards?: Card[] }; products?: Record<string, { builds?: { name: string }[] }> };
+type Choice = { label: string; add?: string; usd?: number };
+type Item = { builds?: { name: string }[]; usd?: number; options?: { title: string; choices: Choice[] }[] };
+type Doc = { shop?: { price?: string; shipCents?: number }; design?: { cards?: Card[] }; products?: Record<string, Item> };
 
 const slugOf = (name: string) => (name.replace(/^eveholm\s+/i, "").trim() || name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+
+// What a model costs in USD cents: its own price or the shop price, then each option that was picked.
+// A build reads "Full silicone, Body heating, Voice". Anything unknown is dropped. Same rules as eveholm.com's lib/pricing.ts.
+function priced(doc: Doc | null, slug: string, raw: unknown) {
+  const p = doc?.products?.[slug];
+  const usd = Number(p?.usd) >= 1 ? Math.round(Number(p!.usd) * 100) : 0;
+  const shop = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
+  const parts = typeof raw === "string" ? raw.slice(0, 200).split(", ") : [];
+  const names = p?.builds?.map((b) => b.name) ?? [];
+  const picks = (p?.options ?? []).flatMap((o) => { const c = o.choices.find((x) => x.add && parts.includes(x.add)); return c ? [c] : []; });
+  return {
+    own: usd > 0, cents: [usd || shop, ...picks.map((c) => Math.round((c.usd ?? 0) * 100))],
+    build: [names.find((n) => parts.includes(n)) ?? names[0] ?? "", ...picks.map((c) => c.add!)].filter(Boolean).join(", "),
+  };
+}
 
 // Shoppers in these countries pay in their own currency, which is what lets Klarna appear
 // (a European Stripe account can only offer Klarna in the shopper's local currency).
@@ -35,16 +52,18 @@ async function rates(): Promise<Record<string, number> | null> {
 }
 
 // Converts USD cents to the shopper's currency, rounded down to a clean price. Falls back to USD.
-async function localize(country: unknown, usd: number, ship: number) {
+// The model and each option are rounded on their own, so the prices on the page always add up to the total.
+async function localize(country: unknown, parts: number[], ship: number) {
+  const usd = parts.reduce((a, b) => a + b, 0);
   const cc = typeof country === "string" ? country.toUpperCase() : "";
   const cur = LOCAL[cc];
   const rate = cur ? (await rates())?.[cur.toUpperCase()] : undefined;
-  if (!cur || !rate || !(rate > 0)) return { currency: "usd", amount: usd, ship, country: cc, klarna: false };
+  if (!cur || !rate || !(rate > 0)) return { currency: "usd", amount: usd, ship, country: cc, klarna: false, rate: 1 };
   const step = STEP[cur] * 100;
-  const amount = Math.floor((usd * rate) / step) * step;
+  const amount = parts.reduce((a, c) => a + Math.floor((c * rate) / step) * step, 0);
   const unit = ship * rate >= step * 10 ? step : 100;
   const shipL = ship ? Math.floor((ship * rate) / unit) * unit : 0;
-  return { currency: cur, amount, ship: shipL, country: cc, klarna: KLARNA.has(cc) };
+  return { currency: cur, amount, ship: shipL, country: cc, klarna: KLARNA.has(cc), rate };
 }
 
 // Klarna's real plans for this price, from Stripe's own messaging: the headline text, and the lowest
@@ -118,17 +137,18 @@ export async function POST(req: Request) {
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     const card = doc?.design?.cards?.find((c) => c.name && slugOf(c.name) === body.slug);
-    const amount = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
-    if (!card?.name || !(amount >= 100)) return NextResponse.json({ error: "This model is not available." }, { status: 400 });
+    const item = priced(doc, String(body.slug), body.build);
+    const amount = item.cents.reduce((a, b) => a + b, 0);
+    if (!card?.name || !(item.cents[0] >= 100)) return NextResponse.json({ error: "This model is not available." }, { status: 400 });
     const name = card.name;
     const slug = slugOf(name);
-    const builds = doc?.products?.[slug]?.builds?.map((b) => b.name) ?? [];
-    const build = typeof body.build === "string" && builds.includes(body.build) ? body.build : builds[0] ?? "";
+    const build = item.build;
+    const about = [item.own ? "" : "Series 1", build].filter(Boolean).join(", ") || name;
     const sc = Number(doc?.shop?.shipCents);
     const ship = Number.isInteger(sc) && sc >= 0 && sc < 100000 ? sc : 0;
     const ref = "EH" + Math.floor(100000 + Math.random() * 900000);
     const air = body.delivery === "air";
-    const loc = await localize(body.country, amount, air ? AIR : ship);
+    const loc = await localize(body.country, item.cents, air ? AIR : ship);
     const meta = { product: "eveholm", model: slug, build, order_number: ref, delivery: air ? "air" : "sea", usd_price: String(amount / 100) };
     // "Payment plan" opens Klarna only; it needs a country where Klarna works in the local currency.
     const eu = String(body.country).toUpperCase() === "EU" && loc.currency === "eur";
@@ -138,7 +158,7 @@ export async function POST(req: Request) {
       // Charge exactly the currency shown on eveholm.com; no second conversion on Stripe's page.
       adaptive_pricing: { enabled: false },
       ...(klarna ? { allowed_payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const] }),
-      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: build ? `Series 1, ${build}` : "Series 1" } } }],
+      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name, description: about } } }],
       shipping_address_collection: { allowed_countries: [...COUNTRIES] },
       shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: air ? AIR_NAME : SEA_NAME, fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
       phone_number_collection: { enabled: true },
@@ -153,7 +173,7 @@ export async function POST(req: Request) {
     // who leaves shows as Incomplete in Stripe. Anything wrong falls through to Stripe's hosted page.
     if (body.page === true) {
       try {
-        const other = await localize(body.country, amount, air ? ship : AIR);
+        const other = await localize(body.country, item.cents, air ? ship : AIR);
         const same = other.currency === loc.currency;
         const pk = publishableKey();
         // Both delivery prices are kept on the payment, so changing delivery never takes a price from the browser.
@@ -238,8 +258,8 @@ export async function GET(req: Request) {
     if (q.has("quote")) {
       // Local price for the product page: currency, amount in minor units, and whether Klarna applies.
       const doc = await loadEve();
-      const usd = Math.round(Number(String(doc?.shop?.price ?? "").replace(/[^0-9.]/g, "")) * 100);
-      if (!(usd >= 100)) return NextResponse.json({ currency: "usd", amount: 0, klarna: false });
+      const usd = priced(doc, q.get("model") ?? "", q.get("build") ?? "").cents;
+      if (!(usd[0] >= 100)) return NextResponse.json({ currency: "usd", amount: 0, klarna: false });
       let loc = await localize(q.get("country"), usd, AIR);
       let month = { text: "", amount: 0 };
       let home = "";
@@ -255,7 +275,7 @@ export async function GET(req: Request) {
       }
       const pk = loc.klarna ? publishableKey() : "";
       if (pk) month = await monthly(loc.amount, loc.currency, loc.country, pk);
-      return NextResponse.json({ currency: loc.currency, amount: loc.amount, air: loc.ship, country: loc.country, klarna: loc.klarna, pk, monthly: month.text, month: month.amount, home }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
+      return NextResponse.json({ currency: loc.currency, amount: loc.amount, air: loc.ship, rate: loc.rate, country: loc.country, klarna: loc.klarna, pk, monthly: month.text, month: month.amount, home }, { headers: { "Cache-Control": "public, s-maxage=3600" } });
     }
     if (SECRET.test(s)) {
       const pi = await bySecret(s, ["latest_charge"]);
