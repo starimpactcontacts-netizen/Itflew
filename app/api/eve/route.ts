@@ -123,6 +123,7 @@ async function openReservation(id: unknown): Promise<PI | null> {
 
 type PI = import("stripe").Stripe.PaymentIntent;
 const SECRET = /^(pi_[A-Za-z0-9]{10,60})_secret_[A-Za-z0-9]{10,80}$/;
+const creatorOf = (v: unknown) => (typeof v === "string" && /^[A-Z0-9]{3,20}$/.test(v) ? v : null);
 const cents = (v: string | undefined) => (v !== undefined && /^\d+$/.test(v) ? Number(v) : null);
 
 // The payment behind a client secret, only for whoever holds the whole secret.
@@ -141,27 +142,29 @@ const intentView = (pi: PI) => ({
 });
 
 // Reads an open checkout, or changes its delivery and email. Amounts come from the payment itself.
-async function updateIntent(secret: unknown, delivery: unknown, email: unknown) {
+async function updateIntent(secret: unknown, delivery: unknown, email: unknown, creator: unknown) {
   const pi = await bySecret(secret);
   if (!pi) return NextResponse.json({ error: "This checkout has expired." }, { status: 400 });
   const way = delivery === "air" || delivery === "sea" ? delivery : null;
   const mail = typeof email === "string" && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) ? email.trim().toLowerCase().slice(0, 254) : null;
-  if (!way && !mail) return NextResponse.json(intentView(pi));
+  // "" takes the creator code off again. Eveholm's database checks that a code is real when it saves the order.
+  const by = creator === "" ? "" : creatorOf(creator);
+  if (!way && !mail && by === null) return NextResponse.json(intentView(pi));
   if (pi.status !== "requires_payment_method" && pi.status !== "requires_confirmation") return NextResponse.json({ error: "This checkout has already been used." }, { status: 400 });
   const price = cents(pi.metadata.price);
   const ship = way ? cents(way === "air" ? pi.metadata.ship_air : pi.metadata.ship_sea) : null;
   if (way && (price === null || ship === null)) return NextResponse.json({ error: "That delivery option isn't available." }, { status: 400 });
   const next = await stripe().paymentIntents.update(pi.id, {
     ...(way ? { amount: price! + ship! } : {}),
-    metadata: { ...(way ? { delivery: way } : {}), ...(mail ? { email: mail } : {}) },
+    metadata: { ...(way ? { delivery: way } : {}), ...(mail ? { email: mail } : {}), ...(by !== null ? { creator: by } : {}) },
   });
   return NextResponse.json(intentView(next));
 }
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown; secret?: unknown; email?: unknown; code?: unknown; reserve?: unknown; reserved?: unknown };
-    if (body.secret !== undefined) return await updateIntent(body.secret, body.delivery, body.email);
+    const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown; secret?: unknown; email?: unknown; code?: unknown; reserve?: unknown; reserved?: unknown; creator?: unknown };
+    if (body.secret !== undefined) return await updateIntent(body.secret, body.delivery, body.email, body.creator);
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     // Paying the rest of a reservation: the model, build and total are the ones that were held.
@@ -193,7 +196,8 @@ export async function POST(req: Request) {
     const left = held ? Number(held.metadata.full) - held.amount : 0;
     if (held && (whole.currency !== held.currency || !(left >= 100))) throw new Error("balance currency");
     const loc = hold ?? (held ? { ...whole, amount: left } : whole);
-    const meta = { product: "eveholm", model: slug, build, order_number: ref, delivery: air ? "air" : "sea", usd_price: String((coded ?? amount) / 100), ...(coded ? { code: "yes" } : {}),
+    const by = held ? creatorOf(held.metadata.creator) : creatorOf(body.creator);
+    const meta = { product: "eveholm", ...(by ? { creator: by } : {}), model: slug, build, order_number: ref, delivery: air ? "air" : "sea", usd_price: String((coded ?? amount) / 100), ...(coded ? { code: "yes" } : {}),
       ...(hold ? { reserve: "yes", full: String(whole.amount), country: whole.country } : {}),
       ...(held ? { balance_for: held.id, deposit: String(held.amount), full: held.metadata.full } : {}) };
     // "Payment plan" opens Klarna only; it needs a country where Klarna works in the local currency.
@@ -275,6 +279,7 @@ function shape(cs: import("stripe").Stripe.Checkout.Session) {
     ref: cs.metadata?.order_number ?? null,
     email: cs.customer_details?.email ?? null,
     model: cs.metadata?.model ?? null,
+    creator: cs.metadata?.creator || null,
     build: cs.metadata?.build ?? null,
     delivery: chosen === AIR_NAME ? "air" : chosen === SEA_NAME ? "sea" : cs.metadata?.delivery ?? null,
     name: sh?.name ?? cs.customer_details?.name ?? null,
@@ -296,6 +301,7 @@ function shapeIntent(pi: PI) {
     ref: pi.metadata.order_number ?? null,
     email: pi.metadata.email ?? ch?.billing_details?.email ?? null,
     model: pi.metadata.model ?? null,
+    creator: pi.metadata.creator || null,
     build: pi.metadata.build ?? null,
     delivery: pi.metadata.delivery ?? null,
     name: pi.shipping?.name ?? ch?.billing_details?.name ?? null,
