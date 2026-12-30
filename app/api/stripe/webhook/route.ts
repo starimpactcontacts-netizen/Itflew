@@ -41,6 +41,17 @@ export async function POST(req: Request) {
     // always read the live PaymentIntent from Stripe
     const pi = await stripe().paymentIntents.retrieve((event.data.object as Stripe.PaymentIntent).id);
     if (pi.metadata.product === "eveholm") {
+      // Saves the order on Eveholm's side even when the buyer never gets back to the thank-you page.
+      if (pi.client_secret && pi.livemode) {
+        const saved = await fetch("https://quzehjbasgalunchumfg.supabase.co/rest/v1/rpc/eve_card_order", {
+          method: "POST", headers: { apikey: "sb_publishable_s4JZ4cyo_B06q1mxmkEuLQ_nAfNwiXV", "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: pi.client_secret }), signal: AbortSignal.timeout(15000),
+        }).then((r) => r.ok).catch(() => false);
+        if (!saved) console.error("webhook: eveholm order not saved", pi.id);
+      }
+      // The rest of a reservation is paid: close the reservation so its link can't charge twice.
+      if (/^pi_[A-Za-z0-9]+$/.test(pi.metadata.balance_for ?? "")) await stripe().paymentIntents.update(pi.metadata.balance_for, { metadata: { settled: "yes" } });
+      if (pi.metadata.reserve === "yes") return NextResponse.json({ received: true });
       try {
         await inviteEveReview(pi);
       } catch (e) {

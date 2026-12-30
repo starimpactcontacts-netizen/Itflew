@@ -1,7 +1,7 @@
 // Eveholm's order emails. Kept discreet: buyers' emails never say what was bought.
 export type EveOrderMail = {
   ref?: string; amount?: number | string; model?: string; build?: string | null; delivery?: string | null; country?: string | null;
-  currency?: string | null; name?: string | null; ship_to?: string | null; po_box?: boolean | null;
+  currency?: string | null; name?: string | null; ship_to?: string | null; po_box?: boolean | null; full?: number | string | null; pay?: string | null;
   carrier?: string | null; tracking_number?: string | null; tracking_url?: string | null;
 };
 
@@ -42,9 +42,22 @@ export function eveOrderEmail(kind: string, o: EveOrderMail) {
     button: ["Track your order", track],
     note: `It comes in one plain, unmarked box. ${help}`,
   });
+  const cur = /^[a-z]{3}$/i.test(o.currency || "") ? o.currency!.toUpperCase() : "USD";
+  const cash = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: cur }).format(n);
+  const first = (o.name || "").trim().split(/\s+/)[0];
+  if (kind === "order_reserved") {
+    const full = Number(o.full || 0), paid = Number(o.amount || 0);
+    const pay = /^pi_[A-Za-z0-9]{10,60}$/.test(o.pay || "") ? `https://eveholm.com/checkout?reserved=${o.pay}` : "";
+    return build({
+      subject: `Your Eveholm reservation ${o.ref}`,
+      title: first ? `You're reserved, ${first}` : "You're reserved",
+      body: ["Your spot and today's price are held for you. Take the time you need, and pay the rest whenever you're ready."],
+      rows: [["Order", o.ref], ["Reserved with", cash(paid)], ...(full > paid ? [["Locked price", cash(full)], ["Left to pay", cash(full - paid)]] as [string, string][] : [])],
+      button: pay ? ["Pay the rest", pay] : ["Email us to pay the rest", `mailto:hello@eveholm.com?subject=${encodeURIComponent(`Reservation ${o.ref}`)}`],
+      note: `Keep this email, the button above is how you finish your order. You choose delivery then. Changed your mind? Reply before you pay the rest and we refund the ${cash(paid)}. Your card statement shows it as IT FLEW!`,
+    });
+  }
   if (kind === "order_card") {
-    const cur = /^[a-z]{3}$/i.test(o.currency || "") ? o.currency!.toUpperCase() : "USD";
-    const first = (o.name || "").trim().split(/\s+/)[0];
     return build({
       subject: `Your Eveholm order ${o.ref}`,
       title: first ? `Thank you, ${first}` : "Thank you for your order",
@@ -52,7 +65,7 @@ export function eveOrderEmail(kind: string, o: EveOrderMail) {
         "Your payment went through and your order is confirmed. We'll email you the tracking as soon as it ships.",
         ...(o.po_box ? ["We noticed the delivery address is a PO Box. Do you need it sent there, or is there a street address we could use? We'd prefer a street address, since the box is quite large and it makes delivery much easier. Just reply to this email."] : []),
       ],
-      rows: [["Order", o.ref], ["Paid", new Intl.NumberFormat("en-US", { style: "currency", currency: cur }).format(Number(o.amount || 0))], ["Delivery", air ? "Air freight, 2–3 weeks" : "Sea freight, 3–4 weeks"], ["Deliver to", o.ship_to || ""]],
+      rows: [["Order", o.ref], ["Paid", cash(Number(o.amount || 0))], ["Delivery", air ? "Air freight, 2–3 weeks" : "Sea freight, 3–4 weeks"], ["Deliver to", o.ship_to || ""]],
       button: ["Track your order", track],
       note: `It comes in one plain, unmarked box, and IT FLEW! is all your card statement shows. ${help}`,
     });
