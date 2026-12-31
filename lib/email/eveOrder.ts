@@ -54,7 +54,7 @@ export function eveOrderEmail(kind: string, o: EveOrderMail) {
       body: ["Your spot and today's price are held for you. Take the time you need, and pay the rest whenever you're ready."],
       rows: [["Order", o.ref], ["Reserved with", cash(paid)], ...(full > paid ? [["Locked price", cash(full)], ["Left to pay", cash(full - paid)]] as [string, string][] : [])],
       button: pay ? ["Pay the rest", pay] : ["Email us to pay the rest", `mailto:hello@eveholm.com?subject=${encodeURIComponent(`Reservation ${o.ref}`)}`],
-      note: `Keep this email, the button above is how you finish your order. You choose delivery then. Changed your mind? Reply before you pay the rest and we refund the ${cash(paid)}. Your card statement shows it as IT FLEW!`,
+      note: `Keep this email, the button above is how you finish your order. You can still change your options then, and you choose delivery. Changed your mind? Reply before you pay the rest and we refund the ${cash(paid)}. Your card statement shows it as IT FLEW!`,
     });
   }
   if (kind === "order_card") {

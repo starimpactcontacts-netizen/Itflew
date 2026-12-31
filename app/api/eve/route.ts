@@ -138,25 +138,41 @@ const intentView = (pi: PI) => ({
   secret: pi.client_secret, status: pi.status, currency: pi.currency, total: pi.amount,
   price: cents(pi.metadata.price) ?? pi.amount, sea: cents(pi.metadata.ship_sea), air: cents(pi.metadata.ship_air),
   delivery: pi.metadata.delivery === "air" ? "air" : "sea",
-  reserve: pi.metadata.reserve === "yes", full: cents(pi.metadata.full), deposit: cents(pi.metadata.deposit),
+  reserve: pi.metadata.reserve === "yes", full: cents(pi.metadata.full), deposit: cents(pi.metadata.deposit), build: pi.metadata.build,
 });
 
-// Reads an open checkout, or changes its delivery and email. Amounts come from the payment itself.
-async function updateIntent(secret: unknown, delivery: unknown, email: unknown, creator: unknown) {
+// New options on a reserved model: the locked total stays, and only the difference between the options is added or taken off.
+async function rebuild(pi: PI, raw: unknown) {
+  const held = await openReservation(pi.metadata.balance_for);
+  const doc = held ? await loadEve() : null;
+  if (!held || !doc?.products?.[held.metadata.model]) return null;
+  const at = held.currency === "usd" ? "US" : held.metadata.country;
+  const was = priced(doc, held.metadata.model, held.metadata.build), now = priced(doc, held.metadata.model, raw);
+  const [a, b] = await Promise.all([localize(at, was.cents, 0), localize(at, now.cents, 0)]);
+  const full = Number(held.metadata.full) + b.amount - a.amount, price = full - held.amount;
+  if (a.currency !== held.currency || b.currency !== held.currency || !(price >= 100)) return null;
+  return { price, meta: { build: now.build, full: String(full), price: String(price), usd_price: String(now.cents.reduce((x, y) => x + y, 0) / 100) } };
+}
+
+// Reads an open checkout, or changes its delivery, email and (for a reservation) options. Amounts come from the payment itself.
+async function updateIntent(secret: unknown, delivery: unknown, email: unknown, creator: unknown, build: unknown) {
   const pi = await bySecret(secret);
   if (!pi) return NextResponse.json({ error: "This checkout has expired." }, { status: 400 });
   const way = delivery === "air" || delivery === "sea" ? delivery : null;
   const mail = typeof email === "string" && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) ? email.trim().toLowerCase().slice(0, 254) : null;
   // "" takes the creator code off again. Eveholm's database checks that a code is real when it saves the order.
   const by = creator === "" ? "" : creatorOf(creator);
-  if (!way && !mail && by === null) return NextResponse.json(intentView(pi));
+  if (!way && !mail && by === null && typeof build !== "string") return NextResponse.json(intentView(pi));
   if (pi.status !== "requires_payment_method" && pi.status !== "requires_confirmation") return NextResponse.json({ error: "This checkout has already been used." }, { status: 400 });
-  const price = cents(pi.metadata.price);
-  const ship = way ? cents(way === "air" ? pi.metadata.ship_air : pi.metadata.ship_sea) : null;
-  if (way && (price === null || ship === null)) return NextResponse.json({ error: "That delivery option isn't available." }, { status: 400 });
+  const opts = typeof build === "string" ? await rebuild(pi, build) : null;
+  if (typeof build === "string" && !opts) return NextResponse.json({ error: "We couldn't change the options." }, { status: 400 });
+  const to = way ?? pi.metadata.delivery, moved = !!way || !!opts;
+  const price = opts?.price ?? cents(pi.metadata.price);
+  const ship = moved ? cents(to === "air" ? pi.metadata.ship_air : pi.metadata.ship_sea) : null;
+  if (moved && (price === null || ship === null)) return NextResponse.json({ error: "That delivery option isn't available." }, { status: 400 });
   const next = await stripe().paymentIntents.update(pi.id, {
-    ...(way ? { amount: price! + ship! } : {}),
-    metadata: { ...(way ? { delivery: way } : {}), ...(mail ? { email: mail } : {}), ...(by !== null ? { creator: by } : {}) },
+    ...(moved ? { amount: price! + ship! } : {}),
+    metadata: { ...opts?.meta, ...(way ? { delivery: way } : {}), ...(mail ? { email: mail } : {}), ...(by !== null ? { creator: by } : {}) },
   });
   return NextResponse.json(intentView(next));
 }
@@ -164,7 +180,7 @@ async function updateIntent(secret: unknown, delivery: unknown, email: unknown, 
 export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => ({}))) as { slug?: unknown; build?: unknown; adult?: unknown; country?: unknown; plan?: unknown; delivery?: unknown; page?: unknown; secret?: unknown; email?: unknown; code?: unknown; reserve?: unknown; reserved?: unknown; creator?: unknown };
-    if (body.secret !== undefined) return await updateIntent(body.secret, body.delivery, body.email, body.creator);
+    if (body.secret !== undefined) return await updateIntent(body.secret, body.delivery, body.email, body.creator, body.build);
     if (body.adult !== true) return NextResponse.json({ error: "Please confirm you are 18 or older." }, { status: 400 });
     const doc = await loadEve();
     // Paying the rest of a reservation: the model, build and total are the ones that were held.
@@ -264,7 +280,7 @@ type Ship = { name?: string | null; address?: Record<string, string | null> | nu
 // A reservation says what the locked total is. The payment for the rest reports the whole order, reservation included.
 function held(m: Record<string, string> | null, id: string | undefined, amount: number) {
   if (m?.reserve === "yes") return { reserved: true, sid: id ?? null, full: Number(m.full) / 100 };
-  if (m?.balance_for) return { balance: true, amount: (amount + Number(m.deposit)) / 100 };
+  if (m?.balance_for) return { balance: true, amount: (amount + Number(m.deposit)) / 100, full: Number(m.full) / 100 };
   return {};
 }
 function shape(cs: import("stripe").Stripe.Checkout.Session) {
