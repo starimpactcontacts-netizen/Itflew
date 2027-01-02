@@ -20,6 +20,17 @@ function build(m: Mail) {
   };
 }
 
+export function eveAskEmail(o: EveOrderMail & { buyer: string; coin: string }) {
+  return build({
+    subject: `Crypto request: ${o.model}, ${o.coin}`,
+    title: "Someone wants to pay with crypto",
+    body: ["Reply to this email and it goes straight to them."],
+    rows: [["Email", o.buyer], ["Coin", o.coin], ["Model", o.model || ""], ["Build", o.build || ""], ["Delivery", o.delivery === "air" ? "Air freight" : "Sea freight"], ["Total", `$${Number(o.amount || 0).toLocaleString("en-US")}`]],
+    button: ["Reply", `mailto:${encodeURIComponent(o.buyer).replace("%40", "@")}?subject=${encodeURIComponent("Paying with crypto at Eveholm")}`],
+    note: "Nothing is paid yet, and no order has been made.",
+  });
+}
+
 export function eveOrderEmail(kind: string, o: EveOrderMail) {
   if (!o.ref || !/^EH\d{6}$/.test(o.ref)) return null;
   const amount = `${Number(o.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USDT`;
