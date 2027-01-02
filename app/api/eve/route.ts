@@ -118,7 +118,14 @@ async function openReservation(id: unknown): Promise<PI | null> {
   const ch = pi.latest_charge && typeof pi.latest_charge === "object" ? pi.latest_charge : null;
   if (!ch || ch.amount_refunded > 0 || ch.disputed) return null;
   const done = await stripe().paymentIntents.search({ query: `metadata['balance_for']:'${pi.id}' AND status:'succeeded'`, limit: 1 });
-  return done.data.length ? null : pi;
+  if (done.data.length) return null;
+  // A lower total given after the reservation was made, in cents by payment id. It only ever goes down, and if it
+  // can't be read the checkout stops instead of charging the old total.
+  const { data, error } = await admin().from("private_settings").select("value").eq("key", "eve_price_locks").maybeSingle();
+  if (error) throw new Error("price locks");
+  const lock = data?.value ? Number((JSON.parse(data.value) as Record<string, number>)[pi.id]) : NaN;
+  if (Number.isInteger(lock) && lock > pi.amount && lock < Number(pi.metadata.full)) pi.metadata.full = String(lock);
+  return pi;
 }
 
 type PI = import("stripe").Stripe.PaymentIntent;
@@ -359,7 +366,7 @@ export async function GET(req: Request) {
     if (q.has("reserved")) {
       // What the "pay the rest" link is for. No buyer details.
       const pi = await openReservation(q.get("reserved"));
-      return pi ? NextResponse.json({ model: pi.metadata.model, build: pi.metadata.build, country: pi.currency === "usd" ? "US" : pi.metadata.country }) : NextResponse.json({ model: null }, { status: 404 });
+      return pi ? NextResponse.json({ model: pi.metadata.model, build: pi.metadata.build, country: pi.currency === "usd" ? "US" : pi.metadata.country, currency: pi.currency, left: Number(pi.metadata.full) - pi.amount }) : NextResponse.json({ model: null }, { status: 404 });
     }
     if (SECRET.test(s)) {
       const pi = await bySecret(s, ["latest_charge"]);
