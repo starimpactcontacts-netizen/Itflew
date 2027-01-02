@@ -37,7 +37,7 @@ export function eveOrderEmail(kind: string, o: EveOrderMail) {
   if (kind === "order_paid") return build({
     subject: `Payment received for order ${o.ref}`,
     title: "We received your payment",
-    body: ["Thank you. Your order is confirmed and we're getting it ready. We'll email you the tracking as soon as it ships."],
+    body: ["Thank you. Your order is confirmed and we're getting it ready. We'll email you the tracking as soon as it ships. Customized orders can take longer than stated due to production time."],
     rows: [["Order", o.ref], ["Paid", amount], ["Delivery", air ? "Air freight, 2–3 weeks" : "Sea freight, 3–4 weeks"]],
     button: ["Track your order", track],
     note: `It comes in one plain, unmarked box. ${help}`,
@@ -62,7 +62,7 @@ export function eveOrderEmail(kind: string, o: EveOrderMail) {
       subject: `Your Eveholm order ${o.ref}`,
       title: first ? `Thank you, ${first}` : "Thank you for your order",
       body: [
-        "Your payment went through and your order is confirmed. We'll email you the tracking as soon as it ships.",
+        "Your payment went through and your order is confirmed. We'll email you the tracking as soon as it ships. Customized orders can take longer than stated due to production time.",
         ...(o.po_box ? ["We noticed the delivery address is a PO Box. Do you need it sent there, or is there a street address we could use? We'd prefer a street address, since the box is quite large and it makes delivery much easier. Just reply to this email."] : []),
       ],
       rows: [["Order", o.ref], ["Paid", cash(Number(o.amount || 0))], ["Delivery", air ? "Air freight, 2–3 weeks" : "Sea freight, 3–4 weeks"], ["Deliver to", o.ship_to || ""]],
