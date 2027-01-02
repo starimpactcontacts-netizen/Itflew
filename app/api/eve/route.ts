@@ -32,9 +32,30 @@ function priced(doc: Doc | null, slug: string, raw: unknown) {
   const names = p?.builds?.map((b) => b.name) ?? [];
   const picks = (p?.options ?? []).flatMap((o) => { const c = o.choices.find((x) => x.add && parts.includes(x.add)); return c ? [c] : []; });
   return {
-    own: usd > 0, cents: [usd || shop, ...picks.map((c) => Math.round((c.usd ?? 0) * 100))],
+    cents: [usd || shop, ...picks.map((c) => Math.round((c.usd ?? 0) * 100))],
     build: [names.find((n) => parts.includes(n)) ?? names[0] ?? "", ...picks.map((c) => c.add!)].filter(Boolean).join(", "),
   };
+}
+
+// Stripe only gets neutral ids: an order number, a SKU and item_id, the eve_items row with the model and options.
+const SKU: Record<string, string> = { bonnie: "BN", ruby: "RB", onyx: "OX", pearl: "PL" };
+const skuOf = (slug: string) => `EV-${SKU[slug] ?? slug.replace(/[^a-z0-9]/g, "").slice(0, 2).toUpperCase()}-01`;
+
+async function saveItem(ref: string, model: string, build: string): Promise<string> {
+  const { data, error } = await admin().from("eve_items").insert({ order_number: ref, model, build }).select("id").single();
+  if (error) throw new Error(`eve item: ${error.message}`);
+  return data.id as string;
+}
+
+// Puts the model and options back on the metadata in memory. Older payments still carry them in Stripe.
+async function withItem<T extends { metadata: Record<string, string> | null }>(x: T): Promise<T> {
+  const id = x.metadata?.item_id;
+  if (!x.metadata || !id) return x;
+  const { data, error } = await admin().from("eve_items").select("model,build").eq("id", id).single();
+  if (error) throw new Error(`eve item: ${error.message}`);
+  x.metadata.model = data.model;
+  x.metadata.build = data.build;
+  return x;
 }
 
 // Shoppers in these countries pay in their own currency, which is what lets Klarna appear
@@ -125,7 +146,7 @@ async function openReservation(id: unknown): Promise<PI | null> {
   if (error) throw new Error("price locks");
   const lock = data?.value ? Number((JSON.parse(data.value) as Record<string, number>)[pi.id]) : NaN;
   if (Number.isInteger(lock) && lock > pi.amount && lock < Number(pi.metadata.full)) pi.metadata.full = String(lock);
-  return pi;
+  return withItem(pi);
 }
 
 type PI = import("stripe").Stripe.PaymentIntent;
@@ -138,7 +159,7 @@ async function bySecret(secret: unknown, expand: string[] = []): Promise<PI | nu
   const id = typeof secret === "string" ? SECRET.exec(secret)?.[1] : undefined;
   if (!id) return null;
   const pi = await stripe().paymentIntents.retrieve(id, { expand });
-  return pi.client_secret === secret && pi.metadata.product === "eveholm" ? pi : null;
+  return pi.client_secret === secret && pi.metadata.product === "eveholm" ? withItem(pi) : null;
 }
 
 const intentView = (pi: PI) => ({
@@ -158,7 +179,9 @@ async function rebuild(pi: PI, raw: unknown) {
   const [a, b] = await Promise.all([localize(at, was.cents, 0), localize(at, now.cents, 0)]);
   const full = Number(held.metadata.full) + b.amount - a.amount, price = full - held.amount;
   if (a.currency !== held.currency || b.currency !== held.currency || !(price >= 100)) return null;
-  return { price, meta: { build: now.build, full: String(full), price: String(price), usd_price: String(now.cents.reduce((x, y) => x + y, 0) / 100) } };
+  const item = await saveItem(held.metadata.order_number, held.metadata.model, now.build);
+  // Empty values take the old descriptive fields off a checkout opened before item_id existed.
+  return { price, meta: { item_id: item, sku: skuOf(held.metadata.model), model: "", build: "", full: String(full), price: String(price), usd_price: String(now.cents.reduce((x, y) => x + y, 0) / 100) } };
 }
 
 // Reads an open checkout, or changes its delivery, email and (for a reservation) options. Amounts come from the payment itself.
@@ -181,7 +204,7 @@ async function updateIntent(secret: unknown, delivery: unknown, email: unknown, 
     ...(moved ? { amount: price! + ship! } : {}),
     metadata: { ...opts?.meta, ...(way ? { delivery: way } : {}), ...(mail ? { email: mail } : {}), ...(by !== null ? { creator: by } : {}) },
   });
-  return NextResponse.json(intentView(next));
+  return NextResponse.json(intentView(await withItem(next)));
 }
 
 export async function POST(req: Request) {
@@ -203,7 +226,6 @@ export async function POST(req: Request) {
     const build = held ? held.metadata.build : item.build;
     const holdUsd = body.reserve === true ? Math.round(Number(doc?.products?.[slug]?.reserve ?? 0) * 100) : 0;
     if (body.reserve === true && !(holdUsd >= 1000 && holdUsd < amount)) return NextResponse.json({ error: "Reservations aren't open for this model." }, { status: 400 });
-    const about = [item.own ? "" : "Series 1", build].filter(Boolean).join(", ") || name;
     // A code that doesn't work is refused, so nobody pays the full price by mistake.
     const coded = body.code ? await codePrice(body.code) : null;
     if (body.code && !coded) return NextResponse.json({ error: "This code isn't valid any more." }, { status: 400 });
@@ -220,19 +242,18 @@ export async function POST(req: Request) {
     if (held && (whole.currency !== held.currency || !(left >= 100))) throw new Error("balance currency");
     const loc = hold ?? (held ? { ...whole, amount: left } : whole);
     const by = held ? creatorOf(held.metadata.creator) : creatorOf(body.creator);
-    const meta = { product: "eveholm", ...(by ? { creator: by } : {}), model: slug, build, order_number: ref, delivery: air ? "air" : "sea", usd_price: String((coded ?? amount) / 100), ...(coded ? { code: "yes" } : {}),
+    const meta = { product: "eveholm", ...(by ? { creator: by } : {}), order_number: ref, sku: skuOf(slug), item_id: await saveItem(ref, slug, build), delivery: air ? "air" : "sea", usd_price: String((coded ?? amount) / 100), ...(coded ? { code: "yes" } : {}),
       ...(hold ? { reserve: "yes", full: String(whole.amount), country: whole.country } : {}),
       ...(held ? { balance_for: held.id, deposit: String(held.amount), full: held.metadata.full } : {}) };
     // "Payment plan" opens Klarna only; it needs a country where Klarna works in the local currency.
     const eu = String(body.country).toUpperCase() === "EU" && loc.currency === "eur";
     const klarnaOnly = body.plan === true && !hold && !held && (loc.klarna || eu);
-    const what = hold ? `Reservation for ${name}` : held ? `${name}, rest of reservation` : name;
     const open = (klarna: boolean) => stripe().checkout.sessions.create({
       mode: "payment",
       // Charge exactly the currency shown on eveholm.com; no second conversion on Stripe's page.
       adaptive_pricing: { enabled: false },
       ...(klarna ? { allowed_payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const, ...(hold ? ["klarna" as const] : [])] }),
-      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name: what, description: about } } }],
+      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name: `Order ${ref}`, description: meta.sku } } }],
       ...(hold ? {} : {
         shipping_address_collection: { allowed_countries: COUNTRIES },
         shipping_options: [{ shipping_rate_data: { type: "fixed_amount" as const, display_name: air ? AIR_NAME : SEA_NAME, fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
@@ -240,7 +261,7 @@ export async function POST(req: Request) {
       }),
       custom_text: { submit: { message: hold ? "By paying you confirm you are 18 or older. This comes off the total and is refundable until you pay the rest." : "By paying you confirm you are 18 or older. Ships in one plain, unmarked box." } },
       metadata: meta,
-      payment_intent_data: { metadata: meta, description: `${what} order ${ref}` },
+      payment_intent_data: { metadata: meta, description: `Order ${ref}` },
       branding_settings: { display_name: "EVEHOLM", background_color: "#ffffff", button_color: "#111111", border_style: "rounded" },
       success_url: `${EVE}/shop/thanks?s={CHECKOUT_SESSION_ID}`,
       cancel_url: `${EVE}/shop/${slug}`,
@@ -259,10 +280,10 @@ export async function POST(req: Request) {
             amount: loc.amount + loc.ship,
             currency: loc.currency,
             ...(klarnaOnly ? { allowed_payment_method_types: ["klarna" as const] } : { automatic_payment_methods: { enabled: true }, excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const, ...(hold ? ["klarna" as const] : [])] }),
-            description: `${what} order ${ref}`,
+            description: `Order ${ref}`,
             metadata: { ...meta, ...costs },
           });
-          return NextResponse.json({ ...intentView(pi), pk });
+          return NextResponse.json({ ...intentView(pi), build, pk });
         }
       } catch (e) {
         console.error("eve page checkout", (e as Error).message);
@@ -376,7 +397,7 @@ export async function GET(req: Request) {
       if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(s)) return NextResponse.json({ paid: false }, { status: 400 });
       const cs = await stripe().checkout.sessions.retrieve(s, { expand: ["shipping_cost.shipping_rate"] });
       if (cs.metadata?.product !== "eveholm") return NextResponse.json({ paid: false }, { status: 404 });
-      return NextResponse.json(shape(cs));
+      return NextResponse.json(shape(await withItem(cs)));
     }
     const ref = (q.get("ref") ?? "").toUpperCase();
     const email = (q.get("email") ?? "").trim().toLowerCase();
@@ -388,11 +409,11 @@ export async function GET(req: Request) {
     if (!pi) return NextResponse.json({ paid: false }, { status: 404 });
     const cs = (await stripe().checkout.sessions.list({ payment_intent: pi.id, limit: 1, expand: ["data.shipping_cost.shipping_rate"] })).data[0];
     if (!cs) {
-      const o = shapeIntent(pi);
+      const o = shapeIntent(await withItem(pi));
       return o.paid && (o.email ?? "").toLowerCase() === email ? NextResponse.json(o) : NextResponse.json({ paid: false }, { status: 404 });
     }
     if ((cs.customer_details?.email ?? "").toLowerCase() !== email) return NextResponse.json({ paid: false }, { status: 404 });
-    return NextResponse.json(shape(cs));
+    return NextResponse.json(shape(await withItem(cs)));
   } catch {
     return NextResponse.json({ paid: false }, { status: 404 });
   }
