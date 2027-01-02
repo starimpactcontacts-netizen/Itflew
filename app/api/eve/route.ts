@@ -32,7 +32,7 @@ function priced(doc: Doc | null, slug: string, raw: unknown) {
   const names = p?.builds?.map((b) => b.name) ?? [];
   const picks = (p?.options ?? []).flatMap((o) => { const c = o.choices.find((x) => x.add && parts.includes(x.add)); return c ? [c] : []; });
   return {
-    own: usd > 0, cents: [usd || shop, ...picks.map((c) => Math.round((c.usd ?? 0) * 100))],
+    cents: [usd || shop, ...picks.map((c) => Math.round((c.usd ?? 0) * 100))],
     build: [names.find((n) => parts.includes(n)) ?? names[0] ?? "", ...picks.map((c) => c.add!)].filter(Boolean).join(", "),
   };
 }
@@ -226,7 +226,6 @@ export async function POST(req: Request) {
     const build = held ? held.metadata.build : item.build;
     const holdUsd = body.reserve === true ? Math.round(Number(doc?.products?.[slug]?.reserve ?? 0) * 100) : 0;
     if (body.reserve === true && !(holdUsd >= 1000 && holdUsd < amount)) return NextResponse.json({ error: "Reservations aren't open for this model." }, { status: 400 });
-    const about = [item.own ? "" : "Series 1", build].filter(Boolean).join(", ") || name;
     // A code that doesn't work is refused, so nobody pays the full price by mistake.
     const coded = body.code ? await codePrice(body.code) : null;
     if (body.code && !coded) return NextResponse.json({ error: "This code isn't valid any more." }, { status: 400 });
@@ -249,13 +248,12 @@ export async function POST(req: Request) {
     // "Payment plan" opens Klarna only; it needs a country where Klarna works in the local currency.
     const eu = String(body.country).toUpperCase() === "EU" && loc.currency === "eur";
     const klarnaOnly = body.plan === true && !hold && !held && (loc.klarna || eu);
-    const what = hold ? `Reservation for ${name}` : held ? `${name}, rest of reservation` : name;
     const open = (klarna: boolean) => stripe().checkout.sessions.create({
       mode: "payment",
       // Charge exactly the currency shown on eveholm.com; no second conversion on Stripe's page.
       adaptive_pricing: { enabled: false },
       ...(klarna ? { allowed_payment_method_types: ["klarna" as const] } : { excluded_payment_method_types: ["paypal" as const, "amazon_pay" as const, ...(hold ? ["klarna" as const] : [])] }),
-      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name: what, description: about } } }],
+      line_items: [{ quantity: 1, price_data: { currency: loc.currency, unit_amount: loc.amount, product_data: { name: `Order ${ref}`, description: meta.sku } } }],
       ...(hold ? {} : {
         shipping_address_collection: { allowed_countries: COUNTRIES },
         shipping_options: [{ shipping_rate_data: { type: "fixed_amount" as const, display_name: air ? AIR_NAME : SEA_NAME, fixed_amount: { amount: loc.ship, currency: loc.currency } } }],
